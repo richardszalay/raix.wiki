@@ -1,6 +1,6 @@
 Outputs the original value wrapped in a TimeInterval object which adds the amount of time that passed since the previous value was emitted
 
-pre. function timeInterval(scheduler : IScheduler) : IObservable
+pre. function timeInterval(type : Class) : IObservable
 
 h2. Remarks
 
@@ -27,7 +27,7 @@ h2. Examples
 
 <pre><code>Observable.interval(1000).timeInterval()
     .subscribeFunc(
-        function(ti : TimeInterval) : void { trace(ti.value.toString() + " - " + ts.interval.toString()); }
+        function(ti : TimeInterval) : void { trace(ti.value.toString() + " - " + ti.interval.toString()); }
     );
 
     // Trace output is:
