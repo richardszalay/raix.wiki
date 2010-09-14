@@ -1,18 +1,16 @@
-pre.. static function never(observableType : Class = null)
-
-h2. Overview
-
 Creates an observable sequence that never emits a value or an error and does not complete.
 
-h3. Marble Diagrams
-
-pre. ---------------------
+pre. static function never(observableType : Class = null)
 
 h3. Remarks
 
 The returned sequence never completes
 
 The returned sequence does not raise errors
+
+h3. Marble Diagrams
+
+pre. ---------------------
 
 h3. Return Value
 
