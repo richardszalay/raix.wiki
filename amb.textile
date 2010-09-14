@@ -2,7 +2,7 @@ Takes multiple source sequences and returns values from the first sequence to em
 
 pre. static function amb(sources : IObservable) : IObservable
 
-Where _others_ is an array of _IObservable_ sequences. Each sequence should emit the same type of values
+Where _others_ is an array of _IObservable_ sequences. Each sequence should have the same valueClass
 
 h2. Remarks
 
@@ -42,7 +42,7 @@ zs ──────────x
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
