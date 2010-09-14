@@ -1,0 +1,66 @@
+Emits values from the source sequence, excluding consecutive duplicates.
+
+pre. static function distinctUntilChanged(comparer : Function = null)
+
+_comparer_ is @function(valueA : sourceType, valueB : sourceType) : Boolean@
+
+OR
+
+_comparer_ is @function(valueA : sourceType, valueB : sourceType) : int@
+
+h3. Remarks
+
+Values will be emitted from the source, but consecutive duplicates will be skipped. 
+
+If _comparer_ is specified, it will be used to compare the two values to determine if they are duplicates. If the function returns @Boolean@, it should return @true@ if the values are equal. If the function returns @int@, it should return @0@ if the values are equal; non-zero values show inequality.
+
+If _comparer_ is not specified, the values will be compared using the @==@ operator, which will work for numbers, Boolean and String, but will only compare Object _references_ for all other types.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence errors when the source sequences errors or when _comparer_ throws an error.
+
+h3. Marble Diagrams
+
+pre. xs = source
+ys = output
+f(x) = comparer
+"==" = values are equal
+"!=" = values are not equal
+
+pre. xs  --o-----o-----o-----o----/
+      |     |     |     |    |
+      |    f(x1) f(x2) f(x2) |
+      |    false true  true  |
+      |     |                |
+ys  --o-----o----------------/
+
+pre. xs  --o-----o-----o-----o----/
+      |     |     |     |    |
+      |    f(x1) f(x2) f(x2) |
+      |     !=    ==    ==   |
+      |     |                |
+ys  --o-----o----------------/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var source : IObservable = Observable.returnValues([0, 0, 1, 1, 0, 1, 2, 2, 3]);
+
+source.distinctUntilChanged()
+    .subscribe(function(value : int) : void
+    {
+        trace(value);
+    });
+
+// Trace output is:
+// 0
+// 1
+// 0
+// 1
+// 2
+// 3
+</code></pre>
