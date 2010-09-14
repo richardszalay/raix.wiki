@@ -1,6 +1,7 @@
 Converts a method that returns an _AsyncToken_ into an observable sequence.
 
-pre. static function fromEvent(resultType : Class, asyncMethod : Function, args : Array)
+pre. static function fromEvent(valueClass : Class, 
+    asyncMethod : Function, args : Array) : IObservable.<valueClass>
 
 Where _asyncMethod_ is @function(... args) : AsyncToken@
 
@@ -30,7 +31,7 @@ output ───────────────────────x/
 
 h3. Return Value
 
-@IObservable.<resultType>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
