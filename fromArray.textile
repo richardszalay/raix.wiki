@@ -1,7 +1,7 @@
 Creates a sequence of _type_ that emits the values in _values_ then completes.
 
-pre. static function fromArray(type : Class, values : Array /* of type */, 
-    scheduler : IScheduler = null)
+pre. static function fromArray(elementClass : Class, values : Array.<elementClass>, 
+    scheduler : IScheduler = null) : IObservable.<elementClass>
 
 h3. Remarks
 
