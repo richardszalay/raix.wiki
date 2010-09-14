@@ -75,8 +75,8 @@ table(ops).
 | observeOn |(im). IM | |
 | ofType |(im). IM | |
 | onErrorResumeNext |(im). IM | |
-| prune |(ft). FT | |
-| publish |(ft). FT | |
+| prune |(im). IM | |
+| publish |(im). IM | |
 | removeTimeInterval |(im). IM | |
 | removeTimestamp |(im). IM | |
 | repeatValue |(ft). FT | |
