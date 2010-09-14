@@ -24,9 +24,6 @@ h3. Return Value
 
 @IObservable.<int>@
 
-h2. Sources
-* IntervalFixture ([[RxAs.Rx2.ProofTests|ProofTests]])
-
 h2. Examples
 
 <pre><code>Observable.interval(1000)
