@@ -1,0 +1,49 @@
+Creates a custom observable sequence that uses a cancelable resource
+
+@static function create(type : Class, subscribeFunc : Function) : IObservable.<type>@
+
+Where _subscribeFunc_ is @function (observer : IObserver) : ICancelable@
+
+h2. Remarks
+
+When the sequence is subscribed to, subscribeFunc will be called with the observer being subscribed to. The function may call any combination of onNext, onComplete and onError at any point (even asynchronously). However, out of order calls (eg. onComplete -> onNext) will be ignored.
+
+When the sequence completes, errors or is unsubscribed from, the _ICancelable_ returned by _subscribeFunc_ will be canceled.
+
+If _subscribeFunc_ returns null, an _ArgumentError_ will be thrown. If there is no functionality to cleanup, return _Cancelable.empty_.
+
+The sequence completes when _subscribeFunc_ calls _onCompleted_ on the _IObservable_ passed to it
+
+The sequence errors when _subscribeFunc_ calls _onError_ on the _IObservable_ passed to it
+
+h3. Return Value
+
+@IObservable.<type>@
+
+h2. Examples
+
+<pre><code>var source : IObservable = Observable.createWithCancelable(int, 
+    function(observer : IObserver) : ICancelable
+    {
+        var scheduler : IScheduler = Scheduler.asynchronous;
+
+        var value : int = 0;
+
+        return Scheduler.scheduleRecursive(scheduler, function(recurse : Function) : void
+        {
+            observer.onNext(value);
+            value++;
+        });
+    });
+
+source.subscribe(
+    function(value : int) : void { trace(value; },
+    function() : void { trace("Completed!"); }
+);
+
+// Trace output:
+// 0
+// 1
+// 2
+// 3
+// ... (until canceled)</code></pre>
