@@ -15,7 +15,6 @@ h3. Marble Diagrams
 pre(marble).. x = count
 
 xs  ──o──o─────o
-      │  │     │
       1  2 ... n
       │  │     │
 ys  ──o──o─────o/
