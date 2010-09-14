@@ -32,6 +32,10 @@ o2                 ─o───o──/
 
 o3                           ────────────</pre>
 
+_o1_ subscribes to the publish'd sequence before it has been connected and so receives all the live events.
+_o2_ subscribes to the publish'd sequence after it has been connected and so receives all events that happen afterward
+_o3_ subscribes to the publish'd sequence after the source sequences has completed and so never receives any events
+
 h2. Examples
 
 <pre><code>var obs : IConnectableObservable = Observable.interval(2000).take(3).publish();
