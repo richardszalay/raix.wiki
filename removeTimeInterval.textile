@@ -20,7 +20,7 @@ h2. Examples
     .timeInterval()
     .removeTimeInterval()
     .subscribeFunc(
-        function(x : int) : void { trace(x.interval.toString()); }
+        function(x : int) : void { trace(x.toString()); }
     );
 
     // Trace output is:
