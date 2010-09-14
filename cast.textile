@@ -1,18 +1,18 @@
-Changes the type of an observable sequence. If the values in the sequence cannot be cooerced to this type at runtime, an error wil be raised.
+Changes the valueClass of an observable sequence. If the values in the sequence cannot be cooerced to this type at runtime, an error wil be raised.
 
-pre. function cast(type : Class) : IObservable.<type>
+pre. function cast(valueClass : Class) : IObservable.<type>
 
 h2. Remarks
 
-This operator is useful when using an operator that requires all input sequences to be of the same type. In these cases, _cast_ can be used to cast the sequences to a common base class. It can also be used to cast between number types (Boolean, int, uint, Number) since implicit conversions between those types are supported by the runtime.
+This operator is useful when using an operator that requires all input sequences to be of the same valueClass. In these cases, _cast_ can be used to cast the sequences to a common base class. It can also be used to cast between number classes (Boolean, int, uint, Number) since implicit conversions between those classes are supported by the runtime.
 
 The returned sequence completes when the source sequence completes.
 
-The returned sequence raises an error if the source sequence raises an error or if a non-null value cannot be cast to _type_
+The returned sequence raises an error if the source sequence raises an error or if a non-null value cannot be cast to _valueClass_
 
 h3. Return Value
 
-@IObservable.<type>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
