@@ -1,0 +1,42 @@
+Outputs the original value wrapped in a TimeInterval object which adds the amount of time that passed since the previous value was emitted
+
+pre. function timeInterval(scheduler : IScheduler) : IObservable
+
+h2. Remarks
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence raises an error if the source sequence raises an error.
+
+h3. Marble Diagrams
+
+pre(marble).. ts1, ts2 = time between values
+x,<interval> = TimeStamped with x as value and <interval> as interval
+
+xs    ──o─────o─────o───/
+        │ ti1 │ ti2 │   │
+        │-----│-----│---│
+ys    ──o─────o─────o───/
+       x,0  x,ti1 x,ti2
+
+h3. Return Value
+
+@IObservable.<TimeStamped>@
+
+h2. Examples
+
+<pre><code>Observable.range(0, 5)
+    .select(function(v:int) : String { return v.toString() + "!"; })
+    .subscribeFunc(
+        function(value : String) : void { trace(value); },
+        function():void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 0!
+    // 1!
+    // 2!
+    // 3!
+    // 4!
+    // Completed
+</code></pre>
