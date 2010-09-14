@@ -75,7 +75,7 @@ h2. Operator Support
 | selectMany |(pa). PA | |
 | single |(ft). FT | |
 | singleOrDefault |(ft). FT | |
-| skip |(pa). PA | |
+| skip |(im). IM | |
 | skipUntil |(ft). FT | |
 | skipWhile |(ft). FT | |
 | start |(ft). FT | |
