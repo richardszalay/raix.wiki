@@ -15,6 +15,13 @@ h3. Marble Diagrams
 pre. xs = source
 ys = output
 
+pre. other ------------------
+xs    --o--o--o--o--o--/
+        |  |  |
+        |  |  |
+        |  |  |
+ys    --o--o--o--o--o--/
+
 pre. other ----------o
 xs    --o--o--o-|o--o--/
         |  |  | |
