@@ -2,7 +2,7 @@ Concatonates multiple sequences by running each sequence as the previous one fin
 
 pre. function concat(others : Array, scheduler : IScheduler = null) : IObservable
 
-Where _others_ is an array of _IObservable_ sequences. Each sequence should emit the same type of values as the source.
+Where _others_ is an array of _IObservable_ sequences. Each sequence should have the same valueClass as the source sequence.
 
 h2. Remarks
 
@@ -41,7 +41,7 @@ zs ─o──o────o──o──x
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
