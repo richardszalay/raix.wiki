@@ -84,8 +84,8 @@ table(ops).
 | returnValue |(im). IM | |
 | select |(im). IM | |
 | selectMany |(pa). PA | |
-| single |(ft). FT | |
-| singleOrDefault |(ft). FT | |
+| single |(im). IM | |
+| singleOrDefault |(im). IM | |
 | skip |(im). IM | |
 | skipUntil |(im). IM | |
 | skipWhile |(ft). FT | |
