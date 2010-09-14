@@ -85,18 +85,18 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[removeTimeInterval]] | Removes time interval information added with _timeInterval_ |
 | [[timestamp]] | Includes, with every value emitted, the timestamp of when the value was emitted from the source |
 | [[removeTimestamp]] | Removes timestamp information added with _timestamp_ |
-| [[dematerialize]] |
-| [[materialize]] |
+| [[materialize]] | Converts all messages (next, complete, error) into values |
+| [[dematerialize]] | Converts materialized values back into messages |
 |_\2. Repeating |
-| [[repeatValue]] |
-| [[repeat]] |
-| [[replay]] |
-| [[retry]] |
+| [[repeatValue]] | Emits the specified value the specified number of times |
+| [[repeat]] | Repeats the source sequence a specific number of times |
+| [[replay]] | Records the output of the source sequence and replays it to future subscribers |
+| [[retry]] | Repeats the source sequence when an error occurs |
 |_\2. Errors |
-| [[timeout]] |
-| [[catchError]] |
+| [[timeout]] | Raises an error (or a specified sequence) after a certain period of inactivity |
+| [[catchError]] | Runs a specific sequence when an error occurs |
 | [[catchErrors]] |
-| [[catchErrorDefered]] |
+| [[catchErrorDefered]] | Runs a specific sequence, determined at runtime, when an error occurs |
 | [[onErrorResumeNext]] |
 |_\2. Composition |
 | [[doAction]] |
