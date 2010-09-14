@@ -21,7 +21,7 @@ h2. Initialiser Support
 | generate |(ft). FT | |
 | interval |(pa). PA | |
 | never |(im). IM | |
-| range |(ft). FT | |
+| range |(im). IM | |
 | timer |(ft). FT | |
 | throwError |(im). IM | |
 
