@@ -1,6 +1,11 @@
 h2. Overview
 
-Creates an Observable for an event, with the payload of onNext will be the event rasied. For example, the payload of MouseEvent.MOUSE_MOVE will be MouseEvent.
+Converts an event into an Observable sequence.
+
+h3. Marble Diagrams
+
+.pre
+asd
 
 h3. Return Value
 
