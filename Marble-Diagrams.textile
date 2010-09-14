@@ -74,7 +74,7 @@ ys ─────o───o──o──────│──────o─�
       f(x,y)        f(x,y)        │
 zs ─────o─────────────o───────────/
 
-The above diagram shows us that values are not emitted from _zs_ until a value from both _xs_ and _ys_ have been emitted. Furthermore, values are only counted once and are used in a first-in-first-served manner (like a _zip_per).
+The above diagram shows us that values are not emitted from _zs_ until a value from both _xs_ and _ys_ have been emitted. Furthermore, values are only counted once and are used in a first-in-first-served manner (like a _zipper_).
 
 When values from both sources are available, they are passed to the selector _f_ and the output of _f_ is sent to subscribers of the _zip_ sequence.
 
