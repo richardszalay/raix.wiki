@@ -1,0 +1,52 @@
+Pipes a composed sequence to be mapped through a function so it can be used multiple times
+
+@function let(func : Function) : IObservable.<sourceType>@
+
+Where _func_ is @function (input : IObservable.<sourceType>) : IObservable.<sourceType>@
+
+h2. Remarks
+
+Let allows a sequence to be reused without having to assign it to a local variable first.
+
+The returned sequence completes if the source sequence completes
+
+The returned sequence errors if the source sequence errors or if _func_ throws an error
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs ─┐
+   f()
+    └───o─────o──/
+        │     │  │
+zs ─────o─────o──/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>Observable.range(1, 5)
+    .select(function (x: int) : int { return x * 2; })
+    .let(function(source : IObservable) : IObservable
+    {
+        // 'source' is 'range.select()', but we can use it as a unit here
+        return source.zip(source.skip(1), function(x:int, y:int) : int
+        {
+            return x * y;
+        });
+    });
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 8
+    // 24
+    // 48
+    // 80
+    // Completed
+</code></pre>
