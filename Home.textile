@@ -1,6 +1,6 @@
 The RxAs team is [[looking for members|Join the RxAs team]]!
 
-RxAs is a functional, composable, API for AS3 that simplifies development of asynchronous workflows and data.
+Reactive Extenstions for ActionScript (RxAs) is a functional, composable, API for AS3 that simplifies development of asynchronous workflows and data.
 
 Common annoyances like cleanup and the merging or chaining of multiple asynchronous actions are easy with RxAs. Most importantly, all APIs are the same no matter what kind of asynchronous source you are working with, whether it's events, timers or a custom source.
 
