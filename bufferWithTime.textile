@@ -1,3 +1,5 @@
+<style type="text/css">pre.marble { line-height: 100% !important; }</style>
+
 Emits the values from a source sequence in groups on a time interval
 
 pre. function bufferWithTime(timeMs : uint, timeShiftMs : uint = 0, 
@@ -19,7 +21,7 @@ pre. xs = source
 ys = output
 c = count
 
-pre.          timeMs
+pre(marble).          timeMs
     --------
     0  1  2  3  4
 xs -o--o--o--o--o--/
