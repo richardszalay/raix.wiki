@@ -34,18 +34,18 @@ h2. Examples
 var source : IObservable = subject.asObservable();
 
 source.subscribe(
-        function(x:int) : void { trace(x); },
-        function() : void { trace("Completed"); }
-    );
+    function(x:int) : void { trace(x); },
+    function() : void { trace("Completed"); }
+);
 
 subject.onNext(1);
 subject.onNext(2);
 subject.onNext(3);
 subject.onCompleted();
 
-    // Trace output is:
-    // 1
-    // 2
-    // 3
-    // Completed
+// Trace output is:
+// 1
+// 2
+// 3
+// Completed
 </code></pre>
