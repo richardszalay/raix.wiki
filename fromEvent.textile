@@ -1,12 +1,29 @@
+pre.. static function Observable.fromEvent(dispatcher : IEventDispatcher, eventName : String, 
+    eventType : Class = null, useCapture : Boolean = false, priority : int = 0)
+
 h2. Overview
 
 Converts an event into an Observable sequence.
+
+If _eventType_ is specified, the returned sequence will be of that type. Otherwise, the returned sequence will be of type _Event_.
+
+The _useCapture_ and _priority_ arguments will be used when adding an event listener to _dispatcher_.
 
 h3. Marble Diagrams
 
 pre. event source  --o---o---o---o--
                 |   |   |   |
 output        --o---o---o---o--
+
+h3. Remarks
+
+The event listener will be added when a subscription starts and removed if the subscription is cancelled.
+
+The returned sequence is cold, causing it to add an event listener to the event source for each subscriber. To share the subsciption between multiple subscribers, use a sharing operator.
+
+The returned sequence does not complete
+
+The returned sequence does not error
 
 h3. Return Value
 
@@ -17,6 +34,9 @@ h2. Sources
 
 h2. Examples
 
-<pre><code>
-// Work in progress
+<pre><code>Observable.fromEvent(stage, MouseEvent.MOUSE_MOVE)
+    .subscribe(function(event : MouseEvent) : void
+    {
+        trace("Mouse moved");
+    });
 </code></pre>
