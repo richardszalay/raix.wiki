@@ -2,6 +2,10 @@ This page outlines the current level of support for various Rx operators
 
 <style type="text/css">td.st, th.st { text-align: center; } td.im, th.im { background-color: green; color: white; } td.pa, th.pa { background-color: orange; color: white; } td.ft, th.ft { background-color: blue; color: white; } td.ns, th.ns { background-color: red; color: white; } td.iq, th.iq { background-color: #EFE03B; }</style>
 
+p(#perc-container){visibility:hidden}. **Current status:** Roughly %(#perc-complete).??% % complete
+
+<script type="text/javascript">$(function() { var total = $('table.ops tr').length - $('table.ops').length; var compl = $('table.ops td.im').length + $('table.ops td.ns').length; var partial = $('table.ops td.pa').length; var perc = (compl * 2 + partial * 1) / (total * 3); $('#perc-complete').text(Number(perc * 100).toFixed(0)); }); $('#perc-container').css('visibility', 'visible');</script>
+
 h2. Legend
 
 table(legend).
