@@ -1,5 +1,7 @@
 _This page is currently under construction_
 
+For more information on how the documentation is formatted, see [[Documentation Format]]
+
 Operators are organised into separate categories, depending on their purpose. The categories are as follows:
 
 |_. Generate | Creates a new observable sequence |
