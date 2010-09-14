@@ -1,0 +1,105 @@
+_This page is currently under construction_
+
+Operators are organised into separate categories, depending on their purpose. The categories are as follows:
+
+|_. Generate | Creates a new observable sequence |
+|_. Filters | Filters out values of a sequence or provides information based on a filter |
+|_. Calculations | Performs calculations based on all or part of a sequence |
+|_. Merge multiple | Combines multiple observable sequences |
+|_. Sharing | Allows multiple subscribers to observe a single sequence |
+|_. Metadata | Provides additional information about values in a sequence |
+|_. Repeating | Enables a sequence to be repeated without the subscriber being told |
+|_. Errors | Ways to raise or deal with errors |
+|_. Composition | Operators that allow for more composable sequences |
+|_. Scheduling | Operators that override the scheduler |
+|_. Etc | Operators that don't fit into any of the above categories |
+
+|_\2. Generate |
+| generate |
+| interval |
+| range |
+| timer |
+| throwError |
+| returnValue |
+| fromEvent |
+| fromAsyncPattern |
+| empty |
+| never |
+| start |
+|_\2. Filters |
+| any |
+| all |
+| contains |
+| distinctUntilChanged |
+| where |
+| ofType |
+| throttle |
+| delay |
+| delayUntil |
+| first |
+| firstOrDefault |
+| last |
+| lastOrDefault |
+| single |
+| singleOrDefault |
+| skip |
+| skipUntil |
+| skipWhile |
+| take |
+| takeUntil |
+| takeWhile |
+| toAsync |
+|_\2. Mutations |
+| cast |
+| select |
+| selectMany |
+| bufferWithCount |
+| bufferWithTime |
+|_\2. Calculations |
+| aggregate |
+| count |
+| scan |
+| sum |
+| average |
+|_\2. Merge multiple |
+| combineLatest |
+| concat |
+| amb |
+| merge method |
+| merge init |
+| zip |
+| forkJoin |
+| join |
+| and |
+| startWith |
+|_\2. Sharing |
+| prune |
+| publish |
+|_\2. Metadata |
+| timeInterval |
+| removeTimeInterval |
+| timestamp |
+| removeTimestamp |
+| dematerialize |
+| materialize |
+|_\2. Repeating |
+| repeatValue |
+| repeat |
+| replay |
+| retry |
+|_\2. Errors |
+| timeout |
+| catchError |
+| catchErrors |
+| catchErrorDefered |
+| onErrorResumeNext |
+|_\2. Composition |
+| doAction |
+| finallyAction |
+| let |
+|_\2. Etc |
+| defer |
+| asObservable |
+|_\2. Scheduling |
+| observeOn |
+| subscribeOn |
