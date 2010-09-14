@@ -1,3 +1,5 @@
+The RxAs team is [[Join the RxAs team|looking for members]]!
+
 RxAs is a functional, composable, API for AS3 that simplifies development of asynchronous workflows and data.
 
 Common annoyances like cleanup and the merging or chaining of multiple asynchronous actions are easy with RxAs. Most importantly, all APIs are the same no matter what kind of asynchronous source you are working with, whether it's events, timers or a custom source.
@@ -13,6 +15,8 @@ However, if you'd like to jump straight into the code, there's a simple example 
 * [[Extending RxAs]]
 
 When you're ready to explore the framework further, bookmark the [[Operators (Methods) Reference|Operators]]. There's also the live "Test Bed":http://richardszalay.github.com/rxas/RxAsTestBed/index.htm and framework "Unit Tests":http://richardszalay.github.com/rxas/RxAsTests/index.htm
+
+Most importantly, give [[Feedback]]!
 
 h2. Example
 
