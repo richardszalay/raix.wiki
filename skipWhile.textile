@@ -1,6 +1,6 @@
 Ignores values from a source sequence until a condition is no longer met
 
-pre. function skipWhile(predicate : Function = null)
+pre. function skipWhile(predicate : Function)
 
 _predicate_ is @function(value : sourceType) : Boolean@
 
