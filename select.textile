@@ -1,10 +1,10 @@
 Maps values from a source sequence through a function and emits the returned values.
 
-pre. function select(outType : Class, selector : Function)
+pre. function select(valueClass : Class, selector : Function)
 
-Where _outType_ is the output type of _selector_
+Where _valueClass_ is the output type of _selector_
 
-Where _selector_ is: @function (value : sourceType) : outType@
+Where _selector_ is: @function (value : sourceType) : valueClass@
 
 h2. Remarks
 
@@ -24,7 +24,7 @@ ys    ──o────o────o───/
 
 h3. Return Value
 
-@IObservable.<outType>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
