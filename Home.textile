@@ -1,4 +1,4 @@
-RxAs is a [[black-box port]] of the Reactive Extensions framework from Microsoft, though **the project is in no way connected with Microsoft**.
+RxAs is an ActionScript 3.0 [[black-box port]] of the Reactive Extensions framework from Microsoft, though **the project is in no way connected with Microsoft**.
 
 This documentation assumes you are already familiar with the concepts and operators of either Rx or RxJs. Since the subject is difficult to grasp initially, it won't be covered here. Instead, the [[External Resources]] page links to learning resources.
 
