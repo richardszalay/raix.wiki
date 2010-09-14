@@ -1,0 +1,45 @@
+Delays values from the source by a specified amount of time.
+
+pre. function delay(delayMs : uint) : IObservable
+
+h3. Remarks
+
+Each value emitted by the source will emitted after _delayMs_ milliseconds.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence errors when the source sequences errors.
+
+h3. Marble Diagrams
+
+pre. xs = source
+ys = output
+
+pre. xs  --o-----o-----o-----/
+      |     └---┐ └---┐ └---┐
+      | delayMs |     |     |
+      └--------┐└----┐└----┐└----┐
+               |     |     |     |
+ys  --o--------o-----o-----o-----/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var source : IObservable = Observable.range(0, 5)
+    .delay(1000);
+
+source.subscribe(function(value : int) : void
+    {
+        trace(value);
+    });
+
+// Trace output is:
+// 0 (after 1 second)
+// 1
+// 2
+// 3
+// 4
+</code></pre>
