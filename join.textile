@@ -17,9 +17,9 @@ h3. Marble Diagrams
 <style type="text/css">pre.marble { line-height: 110% !important; }</style>
 
 pre(marble).. vs, ws = plan 1
-fa = selector for plan 1
+fa     = selector for plan 1
 xs, ys = plan 2
-fb = selector for plan 2
+fb     = selector for plan 2
 
 │ vs ───o───────────o────────/
 │       └──┐
@@ -34,9 +34,9 @@ fb = selector for plan 2
   zs ──────o───────o───────o────────/
 
 ws, xs = plan 1
-fa = selector for plan 1
+fa     = selector for plan 1
 xs, ys = plan 2
-fb = selector for plan 2
+fb     = selector for plan 2
 
 │ ws ───o────────────────o─────/
 │       └──┐                
