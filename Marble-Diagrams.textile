@@ -1,6 +1,6 @@
 Marble diagrams is a way of visually representing reactive (asynchronous) data streams.
 
-In a marble diagram, the X axis (left to right) represents time. Each horizontal line on the Y axis represents a subscription to a source sequence, and vertical lines represent the effect one sequence has on another. These are usually named "ws", "xs", "ys"; as in "the values of the x source" or "x'es". "zs" is usually reserved for the output sequence.
+In a marble diagram, the X axis (left to right) represents time. Each horizontal line on the Y axis represents a subscription to a source sequence. These are usually named "ws", "xs", "ys"; as in "the values of the x source" or "x'es". "zs" is usually reserved for the output sequence.
 
 The start of a solid line represents the start of a subscription, which can be caused by the user subscribing (which is often the case) or in a situation where the operator causes another subscription to be begin (see Example 2: Concat).
 
