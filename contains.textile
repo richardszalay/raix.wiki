@@ -6,7 +6,7 @@ _value_ is the value to compare
 
 _comparer_ is @function(valueA : sourceType, valueB : sourceType) : Boolean@
 
--OR-
+OR
 
 _comparer_ is @function(valueA : sourceType, valueB : sourceType) : int@
 
