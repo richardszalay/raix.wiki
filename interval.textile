@@ -1,0 +1,37 @@
+pre.. static function interval(intervalMs : uint, scheduler : IScheduler = null)
+
+h2. Overview
+
+Creates an unending observable sequence of integers that are incremented at _intervalMs_ (in milliseconds).
+
+h3. Marble Diagrams
+
+pre. |intervalMs|intervalMs|intervalMs|
+-----------o----------o----------o----------o-->
+           0          1          2          ∞
+
+h3. Remarks
+
+The returned sequence does not complete
+
+The returned sequence does not error
+
+h3. Scheduling
+
+Unless specified, this operator uses @Scheduler.synchronous@.
+
+h3. Return Value
+
+@IObservable.<int>@
+
+h2. Sources
+* IntervalFixture ([[RxAs.Rx2.ProofTests|ProofTests]])
+
+h2. Examples
+
+<pre><code>Observable.interval(1000)
+    .subscribeFunc(function(event : MouseEvent) : void
+    {
+        trace("1 second has elapsed");
+    });
+</code></pre>
