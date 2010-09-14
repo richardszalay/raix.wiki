@@ -62,6 +62,7 @@ h2. Operator Support
 | onErrorResumeNext |(ft). FT | |
 | prune |(ft). FT | |
 | publish |(ft). FT | |
+| removeTimestamp |(im). IM | |
 | repeatValue |(ft). FT | |
 | repeat |(ft). FT | |
 | replay |(ft). FT | |
