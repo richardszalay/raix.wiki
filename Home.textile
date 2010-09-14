@@ -16,14 +16,14 @@ h2. Example
 
 Let's look at a simple example:
 
-pre. var source : IObservable = Observable.fromEvent(stage, MouseEvent.MOUSE_DOWN)
+<pre>var source : IObservable = Observable.fromEvent(stage, MouseEvent.MOUSE_DOWN)
     .throttle(1000)
     .take(3);
-//
+
 source.subscribeFunc(function(event:MouseEvent):void
 {
     trace("The mouse moved!");
-});
+});</pre>
 
 When the above sequence is subscribed to, it will add an event listener to stage. After that, mouse clicks will be accepted at a maximum of one per second (throttle), and only the first three of those will be taken (take). Each value will be sent to the observer's onNext method. After all three have been sent the sequence will complete, calling the observer's onNext and removing the event listener from the stage.
 
