@@ -79,9 +79,8 @@ table(ops).
 | publish |(im). IM | |
 | removeTimeInterval |(im). IM | |
 | removeTimestamp |(im). IM | |
-| repeatValue |(ft). FT | |
-| repeat |(ft). FT | |
-| replay |(ft). FT | |
+| repeat |(im). IM | |
+| replay |(im). IM | |
 | retry |(ft). FT | |
 | returnValue |(im). IM | |
 | scan |(im). IM | |
