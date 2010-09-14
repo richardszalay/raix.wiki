@@ -41,7 +41,6 @@ table(ops).
 |_. Operator |_. Status |_. Notes |
 | any |(ft). FT | |
 | all |(ft). FT | |
-
 | asObservable |(im). IM | |
 | aggregate |(ft). FT | |
 | and |(ft). FT | |
