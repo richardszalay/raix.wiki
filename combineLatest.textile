@@ -1,10 +1,10 @@
 Merges two sequences through a mapping function, using the latest value from either source
 
-pre. function select(outType : Class, other : IObservable, selector : Function) : IObservable
+pre. function combineLatest(valueClass : Class, other : IObservable, selector : Function) : IObservable
 
-Where _outType_ is the output type of _selector_
+Where _valueClass_ is the output class of _selector_
 
-Where _selector_ is @function (x : sourceType, y : otherType) : outType@
+Where _selector_ is @function (x : sourceValueClass, y : otherValueClass) : valueClass@
 
 h2. Remarks
 
@@ -40,7 +40,7 @@ zs ─────o──o──x
 
 h3. Return Value
 
-@IObservable.<outType>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
