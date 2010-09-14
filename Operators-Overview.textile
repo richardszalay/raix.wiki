@@ -68,8 +68,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[combineLatest]] | Merges two sequences through a mapping function, using the latest value from either source |
 | [[concat]] | Concatonates multiple sequences by running each sequence as the previous one finishes |
 | [[amb]] | Takes multiple source sequences and returns values from the first sequence to emit a value |
-| [[merge method]] | Emits the values from multiple sources in the order that they arrive |
-| [[merge init]] | Emits the values from multiple sources in the order that they arrive |
+| [[merge]] | Emits the values from multiple sources in the order that they arrive |
 | [[zip]] | Merges two sequences through a mapping function while only ever using each value once |
 | [[forkJoin]] | Subscribes to multiple source sequence and emits the last values of each after all have completed |
 | [[join]] | Matches join multiple plans (source sequence combinations) in the order they are specified |
