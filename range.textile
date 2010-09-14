@@ -1,19 +1,17 @@
-pre.. static function range(start : int, count : uint, scheduler : IScheduler = null)
-
-h2. Overview
-
 Creates a sequence of integers starting at _start_ and incrementing for _count_ values (including _start_).
 
-h3. Marble Diagrams
-
-pre. ----o----------o----------o----------o--/
-  start     start+1    start+1  start+count-1
+pre. static function range(start : int, count : uint, scheduler : IScheduler = null)
 
 h3. Remarks
 
 The returned sequence completes after _count_ values
 
 The returned sequence does not error
+
+h3. Marble Diagrams
+
+pre. ----o----------o----------o----------o--/
+  start     start+1    start+1  start+count-1
 
 h3. Scheduling
 
