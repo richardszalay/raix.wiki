@@ -25,7 +25,7 @@ Unless specified, @Scheduler.synchronous@ will be used to determine the current 
 
 h3. Return Value
 
-@IObservable.<TimeStamped>@
+@IObservable.<TimeInterval>@
 
 h2. Examples
 
