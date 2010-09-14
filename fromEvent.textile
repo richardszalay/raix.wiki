@@ -19,9 +19,9 @@ The returned sequence does not error
 
 h3. Marble Diagrams
 
-pre. event source  --o---o---o---o--
-                |   |   |   |
-output        --o---o---o---o--
+pre. event source  ──o───o───o───o──
+                │   │   │   │
+output        ──o───o───o───o──
 
 h3. Return Value
 
