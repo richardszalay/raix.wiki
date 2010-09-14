@@ -1,6 +1,6 @@
 Creates an observable sequence that immediately completes.
 
-pre. static function empty(observableType : Class = null, scheduler : IScheduler = null)
+pre. static function empty(valueClass : Class = null, scheduler : IScheduler = null)
 
 h3. Remarks
 
@@ -20,7 +20,7 @@ Unless specified, this operator uses @Scheduler.synchronous@.
 
 h3. Return Value
 
-@IObservable.<observableType>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
