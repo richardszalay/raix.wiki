@@ -18,7 +18,7 @@ h3. Marble Diagrams
 
 <style type="text/css">pre.marble { line-height: 110% !important; }</style>
 
-pre(marble).. xs     = source sequence
+<pre class="marble">xs     = source sequence
 replay = replay (recording) sequence
 obs 1  = first observer subscribed while source was still active
 obs 2,3= subscribed after source completed so receive the events in order
@@ -33,8 +33,7 @@ obs 1             ───o────/
 
 obs 3                      ─o─o─o─/
 
-obs 3                        ─o─o─o─/
-
+obs 3                        ─o─o─o─/</pre>
 
 h3. Return Value
 
