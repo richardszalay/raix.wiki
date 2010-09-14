@@ -5,7 +5,7 @@ pre. static function toAsync(action : Function, type : Class = null,
 
 Where _action_ is @function(... any) : type@
 
-Where _type_ is the type of the value returned by _action_, or _null_ if no value if returned (void).
+Where _type_ is the type of the value returned by _action_, or _null_ if no value is returned (void).
 
 h2. Remarks
 
