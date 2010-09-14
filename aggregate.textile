@@ -48,7 +48,6 @@ h2. Examples
 <pre><code>Observable.range(1, 5)
     .aggregate(function(av : int, x : int) : int
     {
-        trace(av.toString() + " + " + x.toString() + " = " + (av+x).toString());
         return av + x;
     })
     .subscribeFunc(
