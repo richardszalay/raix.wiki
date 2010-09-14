@@ -59,7 +59,7 @@ h2. Operator Support
 | merge |(ft). FT | |
 | mostRecent |(ns). NS | Returning IEnumerable would require blocking which is not possible |
 | observeOn |(ft). FT | |
-| ofType |(IM). IM | |
+| ofType |(im). IM | |
 | onErrorResumeNext |(ft). FT | |
 | prune |(ft). FT | |
 | publish |(ft). FT | |
