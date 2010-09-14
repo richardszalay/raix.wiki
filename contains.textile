@@ -1,0 +1,105 @@
+Determines if all a sequence contains a specific value
+
+pre. static function contains(value : Object, comparer : Function = null)
+
+_value_ is the value to compare
+
+_comparer_ is @function(valueA : sourceType, valueB : sourceType) : Boolean@
+
+-OR-
+
+_comparer_ is @function(valueA : sourceType, valueB : sourceType) : int@
+
+h3. Remarks
+
+_value_ will be compared against each value that comes from the source. If the values are equal, the value _true_ will be emitted and the sequence will immediately complete (unsubscribing from the source).
+
+If the source sequence completes without a matching value (including an empty source sequence), the value _false_ will be emitted and the sequence will immediately complete.
+
+If _comparer_ is specified, it will be used to compare the two values. If the function returns @Boolean@, it should return @true@ if the values are equal. If the function returns @int@, it should return @0@ if the values are equal; non-zero values show inequality.
+
+If _comparer_ is not specified, the values will be compared using the @==@ operator, which will work for numbers, Boolean and String, but will only compare Object _references_ for all other types.
+
+The returned sequence completes either when _comparer_ returns true or when the source sequence completes.
+
+The returned sequence errors when the source sequences errors or when _comparer_ throws an error.
+
+h3. Marble Diagrams
+
+pre. xs  --o-----o-----o-----o-
+      |     |     |     |
+     f(x)  f(x)  f(x)  f(x)
+     false false false true
+                        |
+ys  --------------------o/
+                      true
+
+pre. xs  --o-----o-----o-----/-
+      |     |     |     |
+     f(x)  f(x)  f(x)   |
+     false false false  |
+                        |
+ys  --------------------o/
+                      false
+
+pre. xs  --o-----o-----o-----o-
+      |     |     |     |
+      !=    !=    !=    ==
+                        |
+ys  --------------------o/
+                      true
+
+pre. xs  --o-----o-----o-----/-
+      |     |     |     |
+      !=    !=    !=    |
+                        |
+ys  --------------------o/
+                      false
+
+h3. Return Value
+
+@IObservable.<Boolean>@
+
+h2. Examples
+
+<pre><code>var source : IObservable = Observable.range(0, 10);
+
+source.contains("5", function(a : int, b : int) : Boolean { return a.toString() == b.toString(); })
+    .subscribe(function(contained : Boolean) : void
+    {
+        if (contained)
+        {
+            trace("The range contained a value that had a toString value of '5'");
+        }
+        else
+        {
+            trace("The range did not contain a value '5'");
+        }
+    });
+
+// Trace output is:
+// The range contained a value that had a toString value of '5'
+</code></pre>
+
+<pre><code>var source : IObservable = getObservableListOfPeople();
+
+var personToFind : Person = new Person("John", "Citizen");
+
+source
+    .contains(personToFind, function(a : Person, b : Person) : Boolean
+    {
+        return a.firstName == b.firstName &&
+            a.lastName == b.lastName;
+    })
+    .subscribe(function(contained : Boolean) : void
+    {
+        if (contained)
+        {
+            trace("John Citizen was found in the source");
+        }
+        else
+        {
+            trace("John Citizen was not found in the source");
+        }
+    });
+</code></pre>
