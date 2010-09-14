@@ -27,7 +27,7 @@ or
 h2. Examples
 
 <pre><code>Observable.throwError(new Error("Something went wrong!"))
-    .subscribeFunc(
+    .subscribe(
         null,
         null,
         function(e:Error):void { trace(e.message); }
