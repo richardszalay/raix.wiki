@@ -1,5 +1,3 @@
-*This page is in development*
-
 This page documents the use of several operators ([[xml]], [[forkJoin]], [[timeout]], [[catchError]]) to create a typed configuration object from several asynchronous sources.
 
 h3. Scenario
@@ -57,3 +55,98 @@ pre.. Observable.forkJoin([
     Observable.xml(new URLRequest("products.xml"))
     ])
     .select(Configuration, createConfigurationFromXMLDocuments);
+
+p. While I'll leave the implementation of _createConfigurationFromXMLDocuments_ to your imagination, you can imagine that it accepts an Array (of XML) and return a _Configuration_ object by using E4X calls to the three entries in the Array.
+
+h4. The issues
+
+First up, we need to support *server-config.xml* raising an error. We'll do this with [[catchError]] and use [[returnValue]] to return our default value:
+
+pre.. Observable.xml(new URLRequest("server-config.xml"))
+    .catchError(Observable.returnValue(defaultServerConfig))
+
+p. Where _defaultServerConfig_ would likely be a private static XML instance.
+
+Next, we need to support *product-categories.xml* timing out. We can do that with [[timeout]]. By default, _timeout_ will raise an _rx.TimeoutError_ when it times out but we can replace that with any sequence we want. In this case, we'll have it use [[returnValue]], which isn't an error sequence at all:
+
+pre.. Observable.xml(new URLRequest("product-categories.xml"))
+    .timeout(10000, Observable.returnValue(defaultProductCategories))
+
+h4. Adding logging
+
+While it's all well and good that we are handling errors and timeouts, but we still probably want to log them. To do that, we're going to use [[doAction]] which can be thought of as a _listen_ operator_. It can peek at onNext, onError and onCompleted messages at any point in the chain:
+
+pre.. Observable.xml(new URLRequest("product-categories.xml"))
+    .timeout(10000, 
+        Observable.returnValue(defaultProductCategories)
+            .doAction(null, null, function(e:Error) : void
+            {
+                trace("Loading product categories timed out");
+            })
+    )
+
+h2. Final implementation
+
+In the final implementation, we'll split out the three XML Observables into their own methods to keep things readable. While you may format things a little differently to me, it's very obvious that there is very little plumbing code like state or adding/removing event handlers; it's all simply describing the output.
+
+If you are very into unit testing, you could easily abstract Observable.xml() behind an interface that could be replaced with something that tests the output in various scenarios. It could return [[returnValue]], [[throwError]], or [[never]] to test the various scenarios.
+
+Something important to note here is that _load_ returns a cold observable which means that, even after it has returned, it has not submitted a web request. Everything "kicks off" once _subscribe_ is called on the returned _IObservable_. Visit [[Hot vs Cold Observables]] to read more.
+
+<pre><code>public class ConfigurationLoader implements IConfigurationLoader
+{
+    public function load() : IObservable
+    {
+        return Observable.forkJoin([
+            loadServerConfig(),
+            loadProductCategories(),
+            loadProducts()
+            ])
+            .select(Configuration, createConfigurationFromXMLDocuments);
+    }
+
+    private function loadServerConfig() : IObservable
+    {
+        return Observable.xml(new URLRequest(SERVER_CONFIG_URL))
+            .catchError(Observable.returnValue(defaultServerConfig)
+                .doAction(null, null, function(e:Error) : void
+                {
+                    trace("Error loading server config: " + e.toString());
+                })
+            );
+    }
+
+    private function loadProductCategories() : IObservable
+    {
+        return Observable.xml(new URLRequest(PRODUCT_CATEGORIES_URL))
+            .timeout(10000, Observable.returnValue(defaultProductCategories)
+                .doAction(null, null, function(e:Error) : void
+                {
+                    trace("Loading product categories timed out");
+                })
+            );
+    }
+
+    private function loadProducts() : IObservable
+    {
+        return Observable.xml(new URLRequest(PRODUCTS_URL));
+    }
+
+    private function createConfigurationFromXMLDocuments(configs : XML) : Configuration
+    {
+        var serverConfig : XML = configs[0];
+        var productCategories : XML = configs[1];
+        var products : XML = configs[2];
+
+        return new Configuration(serverConfig.fee, productCategories.foo,
+                products.faa);
+    }
+
+    private static const SERVER_CONFIG_URL : String = "server-config.xml";
+    private static const PRODUCT_CATEGORIES_URL : String = "product-categories.xml";
+    private static const PRODUCTS_URL : String = "products.xml";
+
+    private static defaultServerConfig : XML = <serverconfig>...</serverconfig>;
+    private static defaultProductCategories : XML = <categories>...</categories>;
+}
+</code></pre>
