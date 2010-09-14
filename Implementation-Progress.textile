@@ -20,6 +20,8 @@ h2. Initialiser Support
 
 table(ops).
 |_. Initialiser |_. Status |_. Notes |
+| any |(ft). FT | |
+| all |(ft). FT | |
 | amb |(im). IM | |
 | catchErrors |(im). IM | |
 | defer |(im). IM | |
