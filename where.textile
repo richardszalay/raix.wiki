@@ -1,8 +1,8 @@
 Emits values that match against a predicate.
 
-pre. function distinctUntilChanged(predicate : Function = null)
+pre. function where(predicate : Function = null)
 
-_comparer_ is @function(value : sourceType) : Boolean@
+_predicate_ is @function(value : sourceType) : Boolean@
 
 h3. Remarks
 
