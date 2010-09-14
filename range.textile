@@ -1,0 +1,44 @@
+pre.. static function range(start : int, count : uint, scheduler : IScheduler = null)
+
+h2. Overview
+
+Creates a sequence of integers starting at _start_ and incrementing for _count_ values (including _start_).
+
+h3. Marble Diagrams
+
+pre. ----o----------o----------o----------o--/
+  start     start+1    start+1  start+count-1
+
+h3. Remarks
+
+The returned sequence completes after _count_ values
+
+The returned sequence does not error
+
+h3. Scheduling
+
+Unless specified, this operator uses @Scheduler.synchronous@.
+
+h3. Return Value
+
+@IObservable.<int>@
+
+h2. Sources
+* IntervalFixture ([[RxAs.Rx2.ProofTests|ProofTests]])
+
+h2. Examples
+
+<pre><code>Observable.range(0, 4)
+    .subscribeFunc(
+        function(value:int) : void { trace(value); },
+        function():void { trace("Completed!"); }
+     );
+
+    // Trace output is:
+    // 0
+    // 1
+    // 2
+    // 3
+    // 4
+    // Completed!
+</code></pre>
