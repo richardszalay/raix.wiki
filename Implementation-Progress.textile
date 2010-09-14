@@ -1,88 +1,90 @@
 This page outlines the current level of support for various Rx operators
 
+<style type="text/css">td.st { text-align: center; } td.im { background-color: green; color: white; } td.pa { background-color: orange; color: white; } td.ft { background-color: blue; color: white; } td.ns { background-color: red; color: white; } td.iq { background-color: #EFE03B; }</style>
+
 h2. Legend
 
-|._ Status |._ Meaning |
-| IM | *Implemented* |
-| PA | *Partial* implemented with working examples, but may not function correctly on onError/onComplete or on thrown errors |
-| FT | *Future* planned but not yet implemented |
-| NS | *Not supported* due to not being applicable to the platform |
-| IQ | *Information required* before it can be considered for implementation |
+|_. Status |_. Meaning |
+|(im). IM | *Implemented* |
+|(pa). PA | *Partial* implemented with working examples, but may not function correctly on onError/onComplete or on thrown errors |
+|(ft). FT | *Future* planned but not yet implemented |
+|(ns). NS | *Not supported* due to not being applicable to the platform |
+|(iq). IQ | *Information required* before it can be considered for implementation |
 
 h2. Initialiser Support
 
 |_. Initialiser |_. Status |_. Notes |
-| empty | FT | |
-| fromEvent | PA | Signature changed to match addEventListener |
-| fromAsyncPattern | IQ | Considering the best equivalent |
-| generate | FT | |
-| interval | PA | |
-| range | FT | |
-| timer | FT | |
+| empty |(ft). FT | |
+| fromEvent |(pa). PA | Signature changed to match addEventListener |
+| fromAsyncPattern |(iq). IQ | Considering the best equivalent |
+| generate |(ft). FT | |
+| interval |(pa). PA | |
+| range |(ft). FT | |
+| timer |(ft). FT | |
 
 h2. Operator Support
 
 |_. Operator |_. Status |_. Notes |
-| asObservable | FT | |
-| aggregate | FT | |
-| amb | FT | |
-| and | FT | |
-| bufferWithCount | PA | |
-| bufferWithTime | FT | |
-| catchError | FT | |
-| combineLatest | FT | |
-| contains | FT | |
-| concat | PA | |
-| count | FT | |
-| defer | FT | |
-| delay | PA | |
-| delayUntil | FT | |
-| dematerialize | FT | |
-| doAction | FT | |
-| finallyAction | FT | |
-| first | FT | |
-| firstOrDefault | FT | |
-| forkJoin | FT | |
-| fromAsyncPattern | IQ | Need to investigate a good equivalent |
-| distinctUntilChanged | FT | |
-| join | FT | |
-| last | FT | |
-| lastOrDefault | FT | |
-| latest | FT | |
-| latestValue | FT | |
-| let | PA | |
-| materialize | FT | |
-| merge | FT | |
-| mostRecent | FT | |
-| mostRecentValue | FT | |
-| observeOn | FT | |
-| onErrorResumeNext | FT | |
-| prune | FT | |
-| publish | FT | |
-| repeatValue | FT | |
-| repeat | FT | |
-| replay | FT | |
-| retry | FT | |
-| returnValue | FT | |
-| select | PA | |
-| selectMany | PA | |
-| single | FT | |
-| singleOrDefault | FT | |
-| skip | PA | |
-| skipUntil | FT | |
-| skipWhile | FT | |
-| start | FT | |
-| startWith | FT | |
-| sum | FT | |
-| take | PA | |
-| takeUntil | PA | |
-| takeWhile | FT | |
-| throttle | PA | |
-| throwError | FT | |
-| timeInterval | FT | |
-| timeout | FT | |
-| timestamp | PA | |
-| toAsync | IQ | Potentially just it through an alternate scheduler |
-| using | IQ | Is this applicable with the absence of IDisposable in AS3? |
-| where | PA | |
-| zip | PA | |
+| asObservable |(ft). FT | |
+| aggregate |(ft). FT | |
+| amb |(ft). FT | |
+| and |(ft). FT | |
+| bufferWithCount |(pa). PA | |
+| bufferWithTime |(ft). FT | |
+| catchError |(ft). FT | |
+| combineLatest |(ft). FT | |
+| contains |(ft). FT | |
+| concat |(pa). PA | |
+| count |(ft). FT | |
+| defer |(ft). FT | |
+| delay |(pa). PA | |
+| delayUntil |(ft). FT | |
+| dematerialize |(ft). FT | |
+| doAction |(ft). FT | |
+| finallyAction |(ft). FT | |
+| first |(ft). FT | |
+| firstOrDefault |(ft). FT | |
+| forkJoin |(ft). FT | |
+| fromAsyncPattern |(iq). IQ | Need to investigate a good equivalent |
+| distinctUntilChanged |(ft). FT | |
+| join |(ft). FT | |
+| last |(ft). FT | |
+| lastOrDefault |(ft). FT | |
+| latest |(ft). FT | |
+| latestValue |(ft). FT | |
+| let |(pa). PA | |
+| materialize |(ft). FT | |
+| merge |(ft). FT | |
+| mostRecent |(ft). FT | |
+| mostRecentValue |(ft). FT | |
+| observeOn |(ft). FT | |
+| onErrorResumeNext |(ft). FT | |
+| prune |(ft). FT | |
+| publish |(ft). FT | |
+| repeatValue |(ft). FT | |
+| repeat |(ft). FT | |
+| replay |(ft). FT | |
+| retry |(ft). FT | |
+| returnValue |(ft). FT | |
+| select |(pa). PA | |
+| selectMany |(pa). PA | |
+| single |(ft). FT | |
+| singleOrDefault |(ft). FT | |
+| skip |(pa). PA | |
+| skipUntil |(ft). FT | |
+| skipWhile |(ft). FT | |
+| start |(ft). FT | |
+| startWith |(ft). FT | |
+| sum |(ft). FT | |
+| take |(pa). PA | |
+| takeUntil |(pa). PA | |
+| takeWhile |(ft). FT | |
+| throttle |(pa). PA | |
+| throwError |(ft). FT | |
+| timeInterval |(ft). FT | |
+| timeout |(ft). FT | |
+| timestamp |(pa). PA | |
+| toAsync |(iq). IQ | Potentially just it through an alternate scheduler |
+| using |(iq). IQ | Is this applicable with the absence of IDisposable in AS3? |
+| where |(pa). PA | |
+| zip |(pa). PA | |
