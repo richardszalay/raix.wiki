@@ -1,4 +1,4 @@
-The Rx project has an [[End User License Agreement|External Resources]] for that specifies that the licensee may not:
+The Rx project has an [[End User License Agreement|External Resources]] that specifies that the licensee may not:
 
 bq. reverse engineer, decompile or disassemble the software, except and only to the extent that applicable law expressly permits, despite this limitation;
 
