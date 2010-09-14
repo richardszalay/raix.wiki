@@ -28,7 +28,6 @@ xs ─o──o──o──o──o──/
 ys ───────o────────o
        [0,1,c]   [3,4]
 
-
 h3. Return Value
 
 @IObservable.<Array>@
