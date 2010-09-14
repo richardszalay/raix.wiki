@@ -64,7 +64,6 @@ table(ops).
 | first |(im). IM | A non-blocking equivalent |
 | firstOrDefault |(im). IM | A non-blocking equivalent |
 | forkJoin |(ft). FT | |
-| fromAsyncPattern |(iq). IQ | Need to investigate a good equivalent |
 | join |(ft). FT | |
 | last |(im). IM | A non-blocking equivalent |
 | lastOrDefault |(im). IM | A non-blocking equivalent |
