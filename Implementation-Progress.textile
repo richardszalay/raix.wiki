@@ -77,8 +77,8 @@ h2. Operator Support
 | start |(ft). FT | |
 | startWith |(ft). FT | |
 | sum |(ft). FT | |
-| take |(pa). PA | |
-| takeUntil |(pa). PA | |
+| take |(im). IM | |
+| takeUntil |(im). IM | |
 | takeWhile |(ft). FT | |
 | throttle |(pa). PA | |
 | throwError |(ft). FT | |
