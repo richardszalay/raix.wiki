@@ -53,7 +53,7 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.interval(String, 5,
+<pre><code>Observable.generate(String, 5,
         function(s:int):Boolean { return s <= 20; },
         function(s:int):String { return s.toString() + "!"; },
         function(s:int):int { return s + 5; }
