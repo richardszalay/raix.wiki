@@ -4,9 +4,9 @@ The first thing to come to grips with is that everything in RxAs is asynchronous
 
 RxAs, and Rx before it, is an implementation of the observer pattern and involves two components: an _observable_ sequence and an _observer_.
 
-An *observer* (_rx.IObserver_) is the "receiver" of messages, and does so by exposing three methods: onNext(value), onComplete() and onError(error)
+An *observer* (_rx.IObserver_) is the "receiver" of messages, and does so by exposing three methods: onNext(value), onCompleted() and onError(error)
 
-An *observable* sequence (_rx.IObservable_) exposes a _subscribe_ method to accept new observers, and calls the observers' onNext, onComplete and onError methods at some future time (which might be immediately).
+An *observable* sequence (_rx.IObservable_) exposes a _subscribe_ method to accept new observers, and calls the observers' onNext, onCompleted and onError methods at some future time (which might be immediately).
 
 An observable sequence can also be thought of as a stream of data, which may or may not complete and which can error. In fact, it may or may not contain any data if it is empty or errors immediately. 
 
@@ -17,7 +17,7 @@ An observable sequence can also be thought of as a stream of data, which may or 
 * An [[array|returnValues]] could be a stream of objects, which completes after the last one
 * A web request is a stream containing one item (the response data) or an error
 
-There is a usage contract that subscribers can rely on: onNext may be called zero or more times followed by a call to onComplete or onError. Once onComplete or onError have been called, no more calls will be received. All built in operators follow this contract, even if they are attached to a custom source that does not.
+There is a usage contract that subscribers can rely on: onNext may be called zero or more times followed by a call to onCompleted or onError. Once onCompleted or onError have been called, no more calls will be received. All built in operators follow this contract, even if they are attached to a custom source that does not.
 
 Furthermore, _IObservable.subscribe_ returns an _ICancelable_ which can be used to cancel the subscription and clean up any resources created by them (event listeners, for example). However, if the sequence completes or raises an error, the built in operators will automatically clean up.
 
