@@ -10,8 +10,8 @@ The returned sequence does not error
 
 h3. Marble Diagrams
 
-pre. ----o--/
-  value
+pre(marble).   ─o/
+ value
 
 h3. Scheduling
 
