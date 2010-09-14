@@ -1,0 +1,16 @@
+h2. Overview
+
+Creates an Observable for an event, with the payload of onNext will be the event rasied. For example, the payload of MouseEvent.MOUSE_MOVE will be MouseEvent.
+
+h3. Return Value
+
+@IObservable.<Event>@
+
+h2. Sources
+* FromEventFixture ([[RxAs.Rx2.ProofTests|ProofTests]])
+
+h2. Examples
+
+<pre><code>
+// Work in progress
+</code></pre>
