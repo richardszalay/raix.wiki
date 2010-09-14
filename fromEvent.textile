@@ -4,8 +4,9 @@ Converts an event into an Observable sequence.
 
 h3. Marble Diagrams
 
-.pre
-asd
+pre. event source  --o---o---o---o--
+                |   |   |   |
+output        --o---o---o---o--
 
 h3. Return Value
 
