@@ -12,13 +12,13 @@ pre.. <serverconfig>
     <name>server name</name>
 </serverconfig>
 
-*product-categories.xml* contains the name of the product categories:
+p. *product-categories.xml* contains the name of the product categories:
 
 pre.. <categories>
     <category id=">Category 1</category>
 </categories>
 
-*products.xml* contains the name of the product categories:
+p. *products.xml* contains the name of the product categories:
 
 pre.. <categories>
     <category id=">Category 1</category>
