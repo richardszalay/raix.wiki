@@ -1,0 +1,49 @@
+Defers selection of the sequence to be looked up from a dictionary
+
+@function lookup(valueClass : Class, keySelector : Function, dictionary : Dictionary) : IObservable.<valueClass>@
+
+Where _keySelector_ is @function () : Object@
+
+h2. Remarks
+
+Similar to [[defer]] and [[ifElse]], lookup allows the selection of the actual sequence to be defered until the point of subscription. At this point, _keySelector_ will be called and the return value will be used as a key into _dictionary_. The _IObservable_ found in the dictionary will be subscribed to.
+
+The returned sequence completes when the approprate sequence completes.
+
+The returned sequence errors if the looked up sequence errors or if _keySelector_ throws an error
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. k() = keySelector
+
+xs     ─┐
+       k()
+       key
+d[key]  └───o─────o──/
+            │     │  │
+zs     ─────o─────o──/
+
+
+h3. Return Value
+
+@IObservable.<valueClass>@
+
+h2. Examples
+
+<pre><code>var dictionary : Dictionary = new Dictionary();
+dictionary["keyA"] = Observable.returnValue(int, 1);
+dictionary["keyB"] = Observable.returnValue(int, 2);
+dictionary["keyC"] = Observable.returnValue(int, 3);
+
+Observable.lookup(int, function():String { return "keyB"; }, dictionary)
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 2
+    // Completed
+</code></pre>
