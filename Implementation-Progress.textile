@@ -14,6 +14,7 @@ h2. Legend
 h2. Initialiser Support
 
 |_. Initialiser |_. Status |_. Notes |
+| defer |(pa). PA | |
 | empty |(im). IM | |
 | [[fromEvent]] |(im). IM | Signature changed to match addEventListener |
 | fromAsyncPattern |(iq). IQ | Considering the best equivalent |
@@ -38,7 +39,6 @@ h2. Operator Support
 | contains |(im). IM | |
 | concat |(pa). PA | |
 | count |(ft). FT | |
-| defer |(ft). FT | |
 | delay |(pa). PA | |
 | delayUntil |(ft). FT | |
 | dematerialize |(ft). FT | |
