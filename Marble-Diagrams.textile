@@ -12,9 +12,9 @@ Vertical lines that go from a higher sequence to the bottom sequence represent t
 
 On a subscription line, various symbols are used to represent the output of a sequence:
 
-* "o" represents a value (onNext). This value will be an instance of the type returned by the _type_ property of _rx.IObservable_.
-* "/" represents a completion (onCompleted).
-* "x" represents an error (onError)
+* "o" represents a value (a call to IObserver.onNext). This value will be an instance of the type returned by the _type_ property of _rx.IObservable_.
+* "/" represents a completion (IObserver.onCompleted).
+* "x" represents an error (IObserver.onError)
 
 If there is a label below a symbol (usually "o"), it can mean several things:
 * Usually it represents the value of "o" (see Example 1)
