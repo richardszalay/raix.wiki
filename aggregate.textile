@@ -3,11 +3,11 @@ Runs calculation functions over every value in the source sequence and emits the
 pre. static function aggregate(accumulator : Function, outputType : Class = null, 
     initialValue : Object = null) : IObservable
 
-Where _accumulator_ is @function (accumulatedValue : sourceType, value : sourceType) : sourceType@ if _outputType_ is null.
+Where _accumulator_ is @function (accumulatedValue : valueClass, value : valueClass) : valueClass@ if _outputType_ is null.
 
 OR
 
-Where _accumulator_ is @function (accumulatedValue : outputType, value : sourceType) : outputType@ if _outputType_ is not null.
+Where _accumulator_ is @function (accumulatedValue : outputType, value : valueClass) : outputType@ if _outputType_ is not null.
 
 h2. Remarks
 
@@ -43,7 +43,7 @@ h3. Return Value
 
 @IObservable.<outputType>@ if _outputType_ is not null
 
-@IObservable.<sourceType>@ if _outputType_ is null
+@IObservable.<valueClass>@ if _outputType_ is null
 
 h2. Examples
 
