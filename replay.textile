@@ -46,7 +46,7 @@ obs 3                        ─o─o─o─/</pre>
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IConnectableObservable.<sourceType>@
 
 h2. Examples
 
