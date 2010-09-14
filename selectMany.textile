@@ -37,7 +37,7 @@ h3. Return Value
 h2. Examples
 
 <pre><code>Observable.range(0, 5)
-    .selectMany(function(v:int) : IObservable { return Observable.range(v, v + 2); })
+    .selectMany(function(v:int) : IObservable { return Observable.range(v, 2); })
     .subscribeFunc(
         function(value : String) : void { trace(value); },
         function():void { trace("Completed"); }
