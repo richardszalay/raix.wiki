@@ -50,7 +50,7 @@ h2. Examples
     {
         return (x+1)*100 + y;
     })
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
