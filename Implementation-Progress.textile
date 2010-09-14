@@ -20,6 +20,7 @@ h2. Initialiser Support
 
 table(ops).
 |_. Initialiser |_. Status |_. Notes |
+| amb |(im). IM | |
 | catchErrors |(im). IM | |
 | defer |(im). IM | |
 | empty |(im). IM | |
@@ -27,8 +28,9 @@ table(ops).
 | fromAsyncPattern |(iq). IQ | Considering the best equivalent |
 | generate |(ft). FT | |
 | interval |(pa). PA | |
-| onErrorResumeNext |(im). IM | |
+| merge |(im). IM | |
 | never |(im). IM | |
+| onErrorResumeNext |(im). IM | |
 | range |(im). IM | |
 | timer |(ft). FT | |
 | throwError |(im). IM | |
@@ -39,7 +41,6 @@ table(ops).
 |_. Operator |_. Status |_. Notes |
 | asObservable |(im). IM | |
 | aggregate |(ft). FT | |
-| amb |(ft). FT | |
 | and |(ft). FT | |
 | bufferWithCount |(im). IM | |
 | bufferWithTime |(ft). FT | |
@@ -68,7 +69,7 @@ table(ops).
 | latest |(ns). NS | Returning IEnumerable would require blocking which is not possible |
 | let |(im). IM | |
 | materialize |(im). IM | |
-| merge |(ft). FT | |
+| merge |(im). IM | |
 | mostRecent |(ns). NS | Returning IEnumerable would require blocking which is not possible |
 | observeOn |(im). IM | |
 | ofType |(im). IM | |
@@ -83,7 +84,7 @@ table(ops).
 | retry |(ft). FT | |
 | returnValue |(im). IM | |
 | select |(im). IM | |
-| selectMany |(pa). PA | |
+| selectMany |(im). IM | |
 | single |(im). IM | |
 | singleOrDefault |(im). IM | |
 | skip |(im). IM | |
