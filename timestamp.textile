@@ -1,0 +1,47 @@
+Outputs the original value wrapped in a TimeStamped object which adds the time at which value was emitted
+
+pre. function timestamp(scheduler : IScheduler = null) : IObservable
+
+h2. Remarks
+
+The _timestamp_ property of TimeStamped is a Number. To work with a _Date_ object, pass the _timestamp_ value to the _Date_ constructor.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence raises an error if the source sequence raises an error.
+
+h3. Marble Diagrams
+
+pre(marble).. x,now = TimeStamped with x as value and the current time as _timestamp_
+
+xs    ──o─────o─────o───/
+        │     │     │   │
+        │     │     │   │
+ys    ──o─────o─────o───/
+       x,now x,now x,now
+
+h3. Scheduling
+
+Unless specified, @Scheduler.synchronous@ will be used to determine the current time
+
+h3. Return Value
+
+@IObservable.<TimeStamped>@
+
+h2. Examples
+
+<pre><code>Observable.interval(1000).timestamp()
+    .subscribe(
+        function(ts : TimeStamped) : void { trace(ts.value.toString() + " - " + ts.timestamp.toString()); }
+    );
+
+    // Trace output is:
+    // 0 - 1277838171417
+    // 1 - 1277838172417
+    // 2 - 1277838173417
+    // 3 - 1277838174417
+    // 4 - 1277838175417
+    // 5 - 1277838176417
+    // 6 - 1277838177417
+    // ...
+</code></pre>
