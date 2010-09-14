@@ -31,7 +31,7 @@ zs ───────────────o/
 
 h3. Return Value
 
-@IObservable.<int>
+@IObservable.<int>@
 
 h2. Examples
 
