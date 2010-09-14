@@ -1,5 +1,7 @@
 This page documents the use of several operators ([[xml]], [[forkJoin]], [[timeout]], [[catchError]]) to create a typed configuration object from several asynchronous sources.
 
+If you are new to RxAs, it is recommended that you read the [[Documentation Format]] and especially [[Marble Diagrams]].
+
 h2. Scenario
 
 It's the configuration setup from hell. In a system you cannot change, your application's configuration comes from three XML documents: server-config.xml, product-categories.xml, products.xml.
