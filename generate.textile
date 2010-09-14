@@ -1,3 +1,5 @@
+Creates a custom observable sequence that is controlled by methods supplied as arguments.
+
 pre. static function interval(type : Class, initialState : Object, predicate : Function, 
     resultMap : Function, iterate : Function, scheduler : IScheduler = null)
 
@@ -15,15 +17,17 @@ Where iterate is:
 
 pre. function(state : stateType) : stateType
 
-h2. Overview
-
-Creates a custom observable sequence that is controlled by methods supplied as arguments.
+h2. Remarks
 
 Starting with _initialState_, values go through the following cycle:
 # The current state is passed to _predicate_
 ** If _predicate_ returns false, the sequence completes
 # The current state is passed to _resultMap_ and the return value is emitted as a value
 # The current state is passed to _iterate_ and the return value replaces the current state
+
+The returned sequence completes when _predicate_ returns false
+
+The returned sequence raises an error if _iterate_, _predicate_ or _resultMap_ throw an error.
 
 h3. Marble Diagrams
 
@@ -38,12 +42,6 @@ state  -o--p(s)--it(s)--p(s)--it(s)--p(s)-
           map(s)       map(s)         |
             |            |            |
 output -----o------------o------------/
-
-h3. Remarks
-
-The returned sequence completes when _predicate_ returns false
-
-The returned sequence raises an error if _iterate_, _predicate_ or _resultMap_ throw an error.
 
 h3. Scheduling
 
