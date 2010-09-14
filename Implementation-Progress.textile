@@ -63,7 +63,7 @@ table(ops).
 | finallyAction |(im). IM | **finally** is a reserved keyword in AS3 |
 | first |(im). IM | A non-blocking equivalent |
 | firstOrDefault |(im). IM | A non-blocking equivalent |
-| forkJoin |(ft). FT | |
+| forkJoin |(im). IM | |
 | join |(im). IM | |
 | last |(im). IM | A non-blocking equivalent |
 | lastOrDefault |(im). IM | A non-blocking equivalent |
