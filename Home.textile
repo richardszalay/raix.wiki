@@ -1,4 +1,6 @@
-RxAs is a library that simplifies asynchronous development by providing a consistant, composable, API. Common annoyances like cleanup and the merging or chaining of multiple asynchronous actions are easy with RxAs. Most importantly, all APIs are the same no matter what kind of asynchronous source you are working with, whether it's events, timers or a custom source.
+RxAs is a functional, composable, API that simplifies development of asynchronous workflows and data.
+
+Common annoyances like cleanup and the merging or chaining of multiple asynchronous actions are easy with RxAs. Most importantly, all APIs are the same no matter what kind of asynchronous source you are working with, whether it's events, timers or a custom source.
 
 RxAs is based on the Reactive Extensions from Microsoft. However, the project is a [[black-box port]] and *is in no way connected with Microsoft*
 
