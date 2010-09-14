@@ -42,7 +42,7 @@ h2. Examples
     .take(3)
     .prune();
 
-    obs.subscribeFunc(
+    obs.subscribe(
         function(coords : String) : void { trace("Live: " + coords); }
     );
 
@@ -50,7 +50,7 @@ h2. Examples
 
     // Some time later, after 3 mouse movements
 
-    obs.subscribeFunc(
+    obs.subscribe(
         function(coords : String) : void { trace("Later: " + coords); }
     );
 
