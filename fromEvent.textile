@@ -19,7 +19,9 @@ The returned sequence does not error
 
 h3. Marble Diagrams
 
-pre. event source  ──o───o───o───o──
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble). event source  ──o───o───o───o──
                 │   │   │   │
 output        ──o───o───o───o──
 
