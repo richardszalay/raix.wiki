@@ -4,6 +4,4 @@ This documentation assumes you are already familiar with the concepts and operat
 
 The project is very new and far from production worthy, but a number of Rx operators have already been implemented and they are sampled on the "test bed page":http://richardszalay.github.com/rxas/RxAsTestBed/index.htm. The "unit tests":http://richardszalay.github.com/rxas/RxAsTests/index.htm can also be run online.
 
-The initial code will be pushed into the repository once I'm certain that I'm not breaking the Rx EULA.
-
 For more information on the status of the project, see [[Implementation Progress]]
