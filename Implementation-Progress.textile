@@ -51,7 +51,7 @@ table(ops).
 **catch** is a reserved keyword in AS3 |
 | catchErrorDefered |(im). IM | Implementation of Action overload of Catch.
 **catch** is a reserved keyword in AS3 |
-| combineLatest |(ft). FT | |
+| combineLatest |(im). IM | |
 | contains |(im). IM | |
 | concat |(im). IM | |
 | count |(im). IM | |
