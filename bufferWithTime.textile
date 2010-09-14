@@ -1,5 +1,3 @@
-<style type="text/css">pre.marble { line-height: 100% !important; }</style>
-
 Emits the values from a source sequence in groups on a time interval
 
 pre. function bufferWithTime(timeMs : uint, timeShiftMs : uint = 0, 
@@ -17,19 +15,22 @@ The returned sequence raises an error if the source sequence raises an error err
 
 h3. Marble Diagrams
 
-pre. xs = source
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs = source
 ys = output
 c = count
 
-pre(marble).          timeMs
-    --------
+     timeMs   timeMs
+    ────────┴────────
     0  1  2  3  4
-xs -o--o--o--o--o--/
-    |  |  └| |  └--|
-    |  └---| └-----|
-    └------|       |
-ys --------o-------o
+xs ─o──o──o──o──o──/
+    │  │  └┤ │  └──┤
+    │  └───┤ └─────┤
+    └──────┤       │
+ys ────────o───────o
        [0,1,c]   [3,4]
+
 
 h3. Return Value
 
