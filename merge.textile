@@ -58,7 +58,7 @@ h2. Examples
         Observable.range(10, 3),
         Observable.range(20, 3)
     ])
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
