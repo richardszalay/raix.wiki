@@ -97,9 +97,9 @@ Operators are organised into separate categories, depending on their purpose. Th
 |_\2. Errors |
 | [[timeout]] | Raises an error (or a specified sequence) after a certain period of inactivity |
 | [[catchError]] | Runs a specific sequence when an error occurs |
-| [[catchErrors]] |
-| [[catchErrorDefered]] | Runs a specific sequence, determined at runtime, when an error occurs |
-| [[onErrorResumeNext]] |
+| [[catchErrors]] | Subscribes down a list of sequences as each one errors |
+| [[catchErrorDefer]] | Runs a specific sequence, determined at runtime, when an error occurs |
+| [[onErrorResumeNext]] | Subscribes down a list of sequence as each one errors or complete |
 |_\2. Composition |
 | [[doAction]] |
 | [[finallyAction]] |
