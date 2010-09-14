@@ -1,6 +1,6 @@
 Emits the last value from a source sequence
 
-pre. function first() : IObservable
+pre. function last() : IObservable
 
 h3. Remarks
 
