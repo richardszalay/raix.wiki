@@ -25,18 +25,15 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(0, 5)
-    .select(function(v:int) : String { return v.toString() + "!"; })
+<pre><code>Observable.interval(1000).timeInterval()
     .subscribeFunc(
-        function(value : String) : void { trace(value); },
-        function():void { trace("Completed"); }
+        function(ti : TimeInterval) : void { trace(ti.value.toString() + " - " + ts.interval.toString()); }
     );
 
     // Trace output is:
-    // 0!
-    // 1!
-    // 2!
-    // 3!
-    // 4!
-    // Completed
+    // 0 - 1000
+    // 1 - 1000
+    // 2 - 1000
+    // 3 - 1000
+    // ...
 </code></pre>
