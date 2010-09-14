@@ -6,13 +6,9 @@ Common annoyances like cleanup and the merging or chaining of multiple asynchron
 
 RxAs is based on the Reactive Extensions from Microsoft. However, the project is a [[black-box port]] and *is in no way connected with Microsoft*. Users of Rx or RxJs might be interested in the [[API differences|Changes from Rx]].
 
-If you are new to Rx, it is recommend that you start with the Overview as it describes the model. Don't worry, there are only two interfaces.
+If you are new to Rx, it is recommend that you start with the [[Overview]] as it describes the model. Don't worry, there are only two interfaces.
 
 However, if you'd like to jump straight into the code, there's a simple example below.
-
-* [[Overview]]
-* [[Working with multiple sequences]]
-* [[Extending RxAs]]
 
 When you're ready to explore the framework further, bookmark the [[Operators (Methods) Reference|Operators]]. There's also the live "Test Bed":http://richardszalay.github.com/rxas/RxAsTestBed/index.htm and framework "Unit Tests":http://richardszalay.github.com/rxas/RxAsTests/index.htm
 
