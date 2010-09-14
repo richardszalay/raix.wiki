@@ -58,6 +58,8 @@ pre.. Observable.forkJoin([
 
 p. While I'll leave the implementation of _createConfigurationFromXMLDocuments_ to your imagination, you can imagine that it accepts an Array (of XML) and return a _Configuration_ object by using E4X calls to the three entries in the Array.
 
+Its worth noting, here at the first use of a composite/decorator operator, that errors (onError) are "bubbled". Not within the UI, but down a stack of observable. If an error should occur loading *products.xml* the subscriber at the end will receive the error (even though they are technically subscribing to [[select]], since its at the bottom). Furthermore, [[forkJoin]] will cancel all of its contained sequences. In practice, this simply means removing the event listeners from a URLLoader, but if URLLoader were made cancelable in the future it would terminate all the existing connections.
+
 h4. The issues
 
 First up, we need to support *server-config.xml* raising an error. We'll do this with [[catchError]] and use [[returnValue]] to return our default value:
