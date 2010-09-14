@@ -55,7 +55,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[takeLast]] | Takes only the last set number of values from a source sequence |
 | [[takeUntil]] | Takes values from a source sequence until a value is received from a specified sequence |
 | [[takeWhile]] | Takes values from a source sequence until a condition is no longer met |
-| [[toAsync]] | |
+| [[toAsync]] | Converts a function into an observable sequence |
 |_\2. Mutations |
 | [[cast]] | Forces values from a source sequence to be of a specific type |
 | [[select]] | Maps the values from a source sequence through a function to change their value |
