@@ -42,8 +42,10 @@ table(ops).
 | bufferWithCount |(im). IM | |
 | bufferWithTime |(ft). FT | |
 | cast |(im). IM | |
-| catchError |(im). IM | Implementation of IObservable overload of Catch. **catch** is a reserved keyword in AS3 |
-| catchErrorDefered |(im). IM | Implementation of Action overload of Catch. **catch** is a reserved keyword in AS3 |
+| catchError |(im). IM | Implementation of IObservable overload of Catch.
+**catch** is a reserved keyword in AS3 |
+| catchErrorDefered |(im). IM | Implementation of Action overload of Catch.
+**catch** is a reserved keyword in AS3 |
 | combineLatest |(ft). FT | |
 | contains |(im). IM | |
 | concat |(pa). PA | |
