@@ -1,6 +1,6 @@
 Determines if all value in the sequences matches against _predicate_
 
-pre. static function all(predicate : Function)
+pre. function all(predicate : Function)
 
 _predicate_ is @function(value : sourceType) : Boolean@
 
