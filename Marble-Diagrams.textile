@@ -86,4 +86,4 @@ ys ─────o──o──│
       f(x,y)  │
 zs ─────o──o──x
 
-This diagram shows that an error from one source sequence (_xs_) will cause other source sequqences to be unsubscribed from.
+This diagram shows that an error from one source sequence (_xs_) will cause other source sequqences to be unsubscribed from and the error passed to the observer.
