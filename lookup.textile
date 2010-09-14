@@ -1,6 +1,7 @@
 Defers selection of the sequence to be looked up from a dictionary
 
-@function lookup(valueClass : Class, keySelector : Function, dictionary : Dictionary) : IObservable.<valueClass>@
+@function lookup(valueClass : Class, keySelector : Function, 
+    dictionary : Dictionary) : IObservable.<valueClass>@
 
 Where _keySelector_ is @function () : Object@
 
