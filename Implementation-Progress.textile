@@ -61,13 +61,13 @@ table(ops).
 | distinctUntilChanged |(im). IM | |
 | doAction |(im). IM | **do** is a reserved keyword in AS3 |
 | finallyAction |(im). IM | **finally** is a reserved keyword in AS3 |
-| first |(im). IM | |
-| firstOrDefault |(im). IM | |
+| first |(im). IM | A non-blocking equivalent |
+| firstOrDefault |(im). IM | A non-blocking equivalent |
 | forkJoin |(ft). FT | |
 | fromAsyncPattern |(iq). IQ | Need to investigate a good equivalent |
 | join |(ft). FT | |
-| last |(im). IM | |
-| lastOrDefault |(im). IM | |
+| last |(im). IM | A non-blocking equivalent |
+| lastOrDefault |(im). IM | A non-blocking equivalent |
 | latest |(ns). NS | Returning IEnumerable would require blocking which is not possible |
 | let |(im). IM | |
 | materialize |(im). IM | |
@@ -87,8 +87,8 @@ table(ops).
 | returnValue |(im). IM | |
 | select |(im). IM | |
 | selectMany |(im). IM | |
-| single |(im). IM | |
-| singleOrDefault |(im). IM | |
+| single |(im). IM | A non-blocking equivalent |
+| singleOrDefault |(im). IM | A non-blocking equivalent |
 | skip |(im). IM | |
 | skipUntil |(im). IM | |
 | skipWhile |(im). IM | |
