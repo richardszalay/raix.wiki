@@ -4,7 +4,7 @@ The first thing to come to grips with is that everything in RxAs is asynchronous
 
 RxAs, and Rx before it, is an implementation of the observer pattern and involves two components: an _observable_ sequence and an _observer_.
 
-An *observer* (_rx.IObserver_) is the "receiver" of messages, and does so by exposing three methods: onNext, onComplete and onError
+An *observer* (_rx.IObserver_) is the "receiver" of messages, and does so by exposing three methods: onNext(value), onComplete() and onError(error)
 
 An *observable* sequence (_rx.IObservable_) exposes a _subscribe_ method to accept new observers, and calls onNext, onComplete and onError at some future time (which might be immediately).
 
