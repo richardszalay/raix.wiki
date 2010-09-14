@@ -42,11 +42,11 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[where]] | Filters out values from a source sequence |
 | [[ofType]] | Filters out values from a source sequence that are not of a specific type |
 | [[throttle]] | Limits how often values from a source sequence will be accepted from a source |
-| [[delay]] | Delays values from a source sequence for a specified amount of time |
 | [[first]] | Emits the first item from a source sequence |
 | [[firstOrDefault]] | Emits the first item from a source sequence or a default value if the sequence is empty |
 | [[last]] | Emits the last item from a source sequence |
 | [[lastOrDefault]] | Emits the last item from a source sequence or a default value if the sequence is empty |
+| [[sample]] | Emits the latest value on a time interval from a source sequence |
 | [[single]] | Emits the only item from a source sequence |
 | [[singleOrDefault]] | Emits the only item from a source sequence or a default value if the sequence is empty |
 | [[skip]] | Ignores a set number of values from the start of the source sequence |
@@ -60,11 +60,11 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[toAsync]] | Converts a function into an observable sequence |
 |_\2. Mutations |
 | [[cast]] | Forces values from a source sequence to be of a specific type |
+| [[delay]] | Delays values from a source sequence for a specified amount of time |
 | [[select]] | Maps the values from a source sequence through a function to change their value |
 | [[selectMany]] | Starts a new sequence for every value in the source sequence and merges their values |
 | [[bufferWithCount]] | Emits the values from a source sequence in groups of a specific size |
 | [[bufferWithTime]] | Emits the values from a source sequence in groups on a time interval |
-| [[sample]] | Emits the latest value on a time interval from a source sequence |
 |_\2. Calculations |
 | [[aggregate]] | Runs calculation functions over every value in the source sequence and emits the final result |
 | [[count]] | Returns the number of elements in the source sequence |
@@ -86,6 +86,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[prune]] | Creates a shared sequence that emits the last value of the source sequence |
 | [[publish]] | Creates a connectable sequence that can be shared by multiple observers |
 | [[refCount]] | Creates a self-managing _rx.IConnectableObservable_ that is based on number of subscribers |
+| [[replay]] | Records the output of the source sequence and replays it to future subscribers |
 |_\2. Metadata |
 | [[timeInterval]] | Includes, with every value emitted, the amount of time passed since the previous value |
 | [[removeTimeInterval]] | Removes time interval information added with _timeInterval_ |
@@ -96,7 +97,6 @@ Operators are organised into separate categories, depending on their purpose. Th
 |_\2. Repeating |
 | [[repeatValue]] | Emits the specified value the specified number of times |
 | [[repeat]] | Repeats the source sequence a specific number of times |
-| [[replay]] | Records the output of the source sequence and replays it to future subscribers |
 | [[retry]] | Repeats the source sequence when an error occurs |
 |_\2. Errors |
 | [[timeout]] | Raises an error (or a specified sequence) after a certain period of inactivity |
