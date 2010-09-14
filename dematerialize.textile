@@ -28,6 +28,10 @@ xs    ──o─────o─────o────o/
         │     │     │    │
 ys    ──o─────o─────o────x
 
+h3. Return Value
+
+@IObservable.<type>@
+
 h2. Examples
 
 <pre><code>Observable.fromArray([
