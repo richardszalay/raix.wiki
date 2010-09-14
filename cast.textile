@@ -1,4 +1,4 @@
-Changes the type of an observable sequence. If the values in the sequence cannot be cooerced to this type at runtime, an error wil be thrown.
+Changes the type of an observable sequence. If the values in the sequence cannot be cooerced to this type at runtime, an error wil be raised.
 
 pre. function cast(type : Class) : IObservable.<type>
 
