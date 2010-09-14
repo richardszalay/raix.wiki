@@ -18,26 +18,26 @@ Operators are organised into separate categories, depending on their purpose. Th
 
 |_\2. Generate |
 | [[generate]] | Creates a custom observable sequence that is controlled by methods supplied as arguments |
-| [[interval]] | Creates an unending observable sequence of integers that are incremented at a regular interval
-| [[range]] | Creates a sequence of consecutive integers
-| [[timer]] | Creates an unending observable sequence of integers that begin after a delay and are incremented at a regular interval
-| [[throwError]] | Creates a sequence that immediately throws an Error
-| [[returnValue]] | Create a sequence consisting of exactly one value
-| [[returnValues]] | Creates a sequence consisting of the values in an Array
-| [[fromEvent]] | Creates a sequence of events from an _IEventDispatcher_
-| [[fromAsyncPattern]] | Creates a sequence based on a method that returns an _AsyncToken_
-| [[empty]] | Creates a sequence that immediately completes
-| [[never]] | Creates a sequence that never interacts with observers
-| [[start]] | Creates a sequence based on a call to a function
+| [[interval]] | Creates an unending observable sequence of integers that are incremented at a regular interval |
+| [[range]] | Creates a sequence of consecutive integers |
+| [[timer]] | Creates an unending observable sequence of integers that begin after a delay and are incremented at a regular interval |
+| [[throwError]] | Creates a sequence that immediately throws an Error |
+| [[returnValue]] | Create a sequence consisting of exactly one value |
+| [[returnValues]] | Creates a sequence consisting of the values in an Array |
+| [[fromEvent]] | Creates a sequence of events from an _IEventDispatcher_ |
+| [[fromAsyncPattern]] | Creates a sequence based on a method that returns an _AsyncToken_ |
+| [[empty]] | Creates a sequence that immediately completes |
+| [[never]] | Creates a sequence that never interacts with observers |
+| [[start]] | Creates a sequence based on a call to a function |
 |_\2. Filters |
-| [[any]] | Determines if the source sequence contains a value that satisfies a condition
-| [[all]] | Determines if all values in the source sequence satisfy a condition
-| [[contains]] | Determines if the source sequence contains a specific value
-| [[distinctUntilChanged]] | Filters out consecutive duplicates from a source sequence
-| [[where]] | Filters out values from a source sequence
-| [[ofType]] | Filters out values from a source sequence that are not of a specific type
-| [[throttle]] | How often values from a source sequence will be accepted from a source to prevent an overload
-| [[delay]] | Delays values from a source sequence for a specified amount of time
+| [[any]] | Determines if the source sequence contains a value that satisfies a condition |
+| [[all]] | Determines if all values in the source sequence satisfy a condition |
+| [[contains]] | Determines if the source sequence contains a specific value |
+| [[distinctUntilChanged]] | Filters out consecutive duplicates from a source sequence |
+| [[where]] | Filters out values from a source sequence |
+| [[ofType]] | Filters out values from a source sequence that are not of a specific type |
+| [[throttle]] | How often values from a source sequence will be accepted from a source to prevent an overload |
+| [[delay]] | Delays values from a source sequence for a specified amount of time |
 | [[delayUntil]] | 
 | [[first]] |
 | [[firstOrDefault]] |
