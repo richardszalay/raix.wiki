@@ -1,6 +1,6 @@
-_This page is currently under construction_
+For more information on how the documentation is formatted, see [[Documentation Format]].
 
-For more information on how the documentation is formatted, see [[Documentation Format]]
+Users of Rx or RxJs might be interested in the [[API differences|Changes from Rx]].
 
 Operators are organised into separate categories, depending on their purpose. The categories are as follows:
 
