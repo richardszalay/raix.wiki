@@ -1,11 +1,11 @@
 Converts a function into an observable sequence
 
-pre. static function start(action : Function, type : Class = null, 
-    scheduler : IScheduler = null) : IObservable
+pre. static function start(action : Function, valueClass : Class = null, 
+    scheduler : IScheduler = null) : IObservable.<valueClass>
 
-Where _action_ is @function() : type@
+Where _action_ is @function() : valueClass@
 
-Where _type_ is the type of the value returned by _action_, or _null_ if no value is returned (void).
+Where _valueClass_ is the type of the value returned by _action_, or _null_ if no value is returned (void).
 
 h2. Remarks
 
@@ -13,7 +13,7 @@ _start_ can be thought of as a _callLater_ equivalent. It is similar to [[toAsyn
 
 Subscribing to the returned sequence calls the original _action_ and emits the return value of the function as a value and then completes.
 
-If _type_ is null, no value will be emitted but the sequence will still complete after the function is executed.
+If _valueClass_ is null, no value will be emitted but the sequence will still complete after the function is executed.
 
 h3. Scheduling
 
@@ -21,7 +21,11 @@ Unless specified, @Scheduler.asynchronous@ will be used to schedule the call to 
 
 h3. Return Value
 
-@IObservable.<type>@
+@IObservable.<valueClass>@
+
+Or, if _valueClass_ is null:
+
+@IObservable.<Unit>@
 
 h2. Examples
 
