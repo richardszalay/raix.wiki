@@ -29,7 +29,7 @@ h2. Examples
 <pre><code>var elapsedTime : uint = 0;
 
 Observable.timer(500, 1000)
-    .subscribeFunc(function(index : int) : void
+    .subscribe(function(index : int) : void
     {
         elapsedTime += index;
         trace(elapsedTime + " - " + index);
