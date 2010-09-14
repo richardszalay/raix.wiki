@@ -22,7 +22,7 @@ Let's look at a simple example:
     .throttle(1000)
     .take(3);
 
-source.subscribeFunc(function(event:MouseEvent):void
+source.subscribe(function(event:MouseEvent):void
 {
     trace("The mouse moved!");
 });</pre>
