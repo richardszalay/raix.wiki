@@ -12,7 +12,7 @@ The returned sequence raises an error if the source sequence raises an error.
 
 h3. Marble Diagrams
 
-pre(marble).. x,now = TimeStamped with x as value and the current time as _timestamp_
+pre(marble).. x,now = TimeStamped with x as value and the current time as timestamp
 
 xs    ──o─────o─────o───/
         │     │     │   │
