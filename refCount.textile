@@ -41,13 +41,13 @@ h2. Examples
     .publish().refCount();
 
     obs.take(4)
-        .subscribeFunc(
+        .subscribe(
             function(v:int):void { trace("Observer A: " + i.toString()); },
             function():void { trace("Observer A: Completed"); }
         );
 
     obs.skip(2).take(3)
-        .subscribeFunc(
+        .subscribe(
             function(v:int):void { trace("Observer B: " + i.toString()); },
             function():void { trace("Observer B: Completed"); }
         );
