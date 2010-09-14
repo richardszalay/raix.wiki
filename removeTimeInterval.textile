@@ -1,6 +1,6 @@
 Removed the TimeInterval wrapper created by a call to timeInterval.
 
-pre. function removeTimeInterval(type : Class) : IObservable
+pre. function removeTimeInterval(valueClass : Class) : IObservable.<valueClass>
 
 h2. Remarks
 
@@ -12,7 +12,7 @@ The returned sequence raises an error if the source sequence raises an error.
 
 h3. Return Value
 
-@IObservable.<type>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
