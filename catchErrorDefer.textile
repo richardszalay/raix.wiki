@@ -1,6 +1,7 @@
 Runs a specific sequence, determined at runtime, when an error occurs 
 
-pre. function catchErrorDefered(errorClass : Class, deferFunc : Function) : IObservable.<sourceValueClass>
+pre. function catchErrorDefered(errorClass : Class, 
+    deferFunc : Function) : IObservable.<sourceValueClass>
 
 Where _errorClass_ is the class of error to filter on. Errors not of this class (or a subclass) will not trigger the deferFunc.
 
