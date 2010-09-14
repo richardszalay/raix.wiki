@@ -28,7 +28,7 @@ h2. Initialiser Support
 h2. Operator Support
 
 |_. Operator |_. Status |_. Notes |
-| asObservable |(ft). FT | |
+| asObservable |(im). IM | |
 | aggregate |(ft). FT | |
 | amb |(ft). FT | |
 | and |(ft). FT | |
