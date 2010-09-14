@@ -10,10 +10,12 @@ The returned sequence errors when the source sequences errors
 
 h3. Marble Diagrams
 
-pre. xs  --o--o--o--o--/
-      0  1  2  3  |
-                  |
-ys  --------------o-o-o-/
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble). xs  ──o──o──o──o──/
+      0  1  2  3  │
+                  │
+ys  ──────────────o─o─o─/
                   0 1 2
 
 h3. Return Value
