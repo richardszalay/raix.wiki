@@ -16,24 +16,26 @@ The returned sequence errors when the source sequences errors or when _predicate
 
 h3. Marble Diagrams
 
-pre. xs = source
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs = source
 ys = output
 f(x) = predicate
 
-pre. xs  --o-----o-----o-----o-
-      |     |     |     |
+xs  ──o─────o─────o─────o
+      │     │     │     │
      f(x)  f(x)  f(x)  f(x)
      true  true  true false
-                        |
-ys  --------------------o/
+                        │
+ys  ────────────────────o/
                       false
 
-pre. xs  --o-----o-----o-----/-
-      |     |     |     |
-     f(x)  f(x)  f(x)   |
-     true  true  true   |
-                        |
-ys  --------------------o/
+xs  ──o─────o─────o─────/
+      │     │     │     │
+     f(x)  f(x)  f(x)   │
+     true  true  true   │
+                        │
+ys  ────────────────────o/
                       true
 
 h3. Return Value
