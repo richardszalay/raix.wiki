@@ -1,6 +1,7 @@
 Allows custom code to be run when messages arrive without affecting the observer.
 
-@function doNext(nextAction:Function = null, completedAction:Function = null, errorAction:Function = null) : IObservable.<sourceType>@
+pre. function doNext(nextAction:Function = null, completedAction:Function = null, 
+    errorAction:Function = null) : IObservable.<sourceType>
 
 Where _nextAction_ is @function (value : sourceType) : void@
 
