@@ -13,18 +13,18 @@ The returned sequence raises an error if the source sequence raises an error.
 h3. Marble Diagrams
 
 pre.. xs = source
-ys = output
+zs = output
 
-xs ---o---o---o---o-/
-      2 + 4 + 6 + 8 |
-                    |
-ys -----------------o/
+xs ───o───o───o───o─/
+      2 + 4 + 6 + 8 │
+                    │
+zs ─────────────────o/
                    20
 
-xs ---------------/
-                  |
-                  |
-ys ---------------o/
+xs ───────────────/
+                  │
+                  │
+zs ───────────────o/
                   0
 
 h3. Return Value
