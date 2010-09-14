@@ -35,7 +35,7 @@ ys    ──o─────o───────────────o─o�
 
 h3. Scheduling
 
-Unless specified, @Scheduler.synchronous@ will be used to schedule each message to subscribers while replaying.
+Unless specified, @Scheduler.synchronous@ will be used to schedule the timeout
 
 h3. Return Value
 
