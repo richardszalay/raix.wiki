@@ -29,9 +29,16 @@ h2. Sources
 
 h2. Examples
 
-<pre><code>Observable.interval(1000)
-    .subscribeFunc(function(event : MouseEvent) : void
+<pre><code>Observable.range(0, 4)
+    .subscribeFunc(function(value:int) : void
     {
-        trace("1 second has elapsed");
+        trace(value);
     });
+
+    // Trace output is:
+    // 0
+    // 1
+    // 2
+    // 3
+    // 4
 </code></pre>
