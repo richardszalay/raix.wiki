@@ -52,7 +52,7 @@ h2. Examples
     {
         return av + x;
     })
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
@@ -71,7 +71,7 @@ h2. Examples
     {
         return av + x.toString();
     }, String, "!")
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
