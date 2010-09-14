@@ -6,6 +6,20 @@ Gives a one line overview, the signature of the method and a description of any 
 
 Unless otherwise specified, operators with a @static@ method signatures are static methods of the @rx.Observable@ class; operators with an instance method signature are method of the @rx.IObservable@ interface.
 
+h3. Generics Syntax
+
+The documentation often uses generics syntax (like Vector.<*>). This syntax is not supported by ActionScript; it is only used to describe a class with more detail.
+
+@IObservable.<int>@ refers to an IObservable with a _valueClass_ property of class _int_. It also means that values sent to an IObserver's onNext method will be of class _int_.
+
+@Array.<int>@ refers to an array of int values.
+
+h3. The "source" of a sequence
+
+Many operators refer to it's "source", and even the "sourceValueClass". These operators are always _instance_ methods of _IObservable_, and _source_ refers to the _IObservable_ instance the method was called on.
+
+For example, given @Observable.range(1, 3).take(2)@, the "source" of take is _range_ and the "sourceValueClass" is _int_ because that's what [[range]] returns.
+
 h2. Remarks
 
 Provides an overview of how the operator works, including situations that will cause it to complete or error.
