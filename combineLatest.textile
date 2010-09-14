@@ -42,7 +42,7 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.interval(500).take(5)
+<pre><code>Observable.interval(500).take(2)
     .combineLatest(int, Observable.interval(100), function(x:int, y:int) : int
     {
         return (x+1)*100 + y;
