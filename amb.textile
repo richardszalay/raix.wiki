@@ -14,29 +14,31 @@ The returned sequence raises an error if any of the sequences raises an error.
 
 h3. Marble Diagrams
 
-pre.. ws, xs, yz = sources
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. ws, xs, yz = sources
 zs = output
 
-ws -----|
-        |
-xs -----o--o--o--/
-        |  |  |  |
-ys -----|  |  |  |
-        |  |  |  |
-zs -----o--o--o--/
+ws ─────│
+        │
+xs ─────o──o──o──/
+        │  │  │  │
+ys ─────│  │  │  │
+        │  │  │  │
+zs ─────o──o──o──/
 
-ws ----------/
-xs ---------------/
-ys -------------/ |
-zs ---------------/
+ws ──────────/
+xs ───────────────/
+ys ─────────────/ │
+zs ───────────────/
 
-ws ----------|
-             |
-xs ----------x
-             |
-ys ----------|
-             |
-zs ----------x
+ws ──────────│
+             │
+xs ──────────x
+             │
+ys ──────────│
+             │
+zs ──────────x
 
 
 h3. Return Value
