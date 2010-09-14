@@ -13,7 +13,7 @@ Below are a list of operators that are different in RxAs:
 | CreateWithDisposable | [[createWithCancelable]] | See _Disposable_ |
 | If | [[ifElse]] | _if_ is a reserved keyword in ActionScript |
 | FromEvent | [[fromEvent]] | Signature is different because events work differently |
-| Catch(second : IObservable<T>) | [[catchError]] || _catch_ is a reserved keyword in ActionScript |
+| Catch(second : IObservable<T>) | [[catchError]] | _catch_ is a reserved keyword in ActionScript |
 | Catch(Func<Exception,IObservable<T>>) | [[catchErrorDefer]] | _catch_ is a reserved keyword; overloads are not supported |
 | Catch (static) | [[catchErrors]] | _catch_ is a reserved keyword and catchError did not make sense |
 | Subscribe(IObserver) | [[subscribeWith]] | Overloads are not supported |
