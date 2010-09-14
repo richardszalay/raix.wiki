@@ -92,7 +92,7 @@ table(ops).
 | skipUntil |(im). IM | |
 | skipWhile |(im). IM | |
 | start |(ft). FT | |
-| startWith |(ft). FT | |
+| startWith |(pa). PA | |
 | sum |(ft). FT | |
 | take |(im). IM | |
 | takeUntil |(im). IM | |
@@ -101,7 +101,7 @@ table(ops).
 | timeInterval |(im). IM | |
 | timeout |(im). IM | |
 | timestamp |(im). IM | |
-| toAsync |(iq). IQ | Potentially just it through an alternate scheduler |
+| toAsync |(pa). PA | Potentially just it through an alternate scheduler |
 | using |(ns). NS | No IDisposable equivalent in AS3 |
 | where |(im). IM | |
 | zip |(pa). PA | |
