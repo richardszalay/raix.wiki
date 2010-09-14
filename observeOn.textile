@@ -1,0 +1,49 @@
+Defers messages to subscribers through a scheduler 
+
+@function observeOn(scheduler : IScheduler) : IObservable.<sourceType>@
+
+h2. Remarks
+
+_observeOn_ should only be used when the scheduler must be changed and the source operator does not accept a custom scheduler.
+
+The returned sequence completes if the source sequence completes
+
+The returned sequence errors if the source sequence errors
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. sch = scheduler
+
+xs  ──o─────o─────/
+      │     │     │
+sch --└─┐---└─┐---└─┐
+        │     │     │
+zs  ────o─────o─────/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var subject : Subject = new Subject(int);
+
+subject.observeOn(Scheduler.asynchronous)
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); }
+    );
+
+subject.onNext(1);
+subject.onNext(2);
+subject.onNext(3);
+
+// Trace output is:
+// (Sometime in the future)
+// 1
+// 2
+// 3
+// Completed
+</code></pre>
