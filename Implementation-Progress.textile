@@ -52,13 +52,11 @@ h2. Operator Support
 | join |(ft). FT | |
 | last |(im). IM | |
 | lastOrDefault |(im). IM | |
-| latest |(ft). FT | |
-| latestValue |(ft). FT | |
+| latest |(ns). NS | Returning IEnumerable would require blocking which is not possible |
 | let |(pa). PA | |
 | materialize |(im). IM | |
 | merge |(ft). FT | |
-| mostRecent |(ft). FT | |
-| mostRecentValue |(ft). FT | |
+| mostRecent |(ns). NS | Returning IEnumerable would require blocking which is not possible |
 | observeOn |(ft). FT | |
 | onErrorResumeNext |(ft). FT | |
 | prune |(ft). FT | |
