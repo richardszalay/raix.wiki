@@ -1,0 +1,66 @@
+Runs a specific sequence, determined at runtime, when an error occurs 
+
+pre. function catchErrorDefered(errorType : Class, deferFunc : Function) : IObservable.<sourceType>
+
+Where _errorType_ is the type of error to filter on. Errors not of this type (or a subclass) will not trigger the deferFunc.
+
+Where _deferFunc_ @function(error : Error) : IObservable.<sourceType>@
+
+h2. Remarks
+
+If an error occurs in the source sequence, _deferFunc_ will be called with the error as an argument. The IObservable return value from _deferFunc_ will then be subscribed to.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence errors if _deferFunc_ throws an error or if the sequence returned by _deferFunc_ errors.
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. f(e) = deferFunc(error)
+
+xs ──o─────o─────x
+     │     │     │
+     │     │    f(e)
+     │     │     └─o─o─/
+     │     │       │ │ │
+zs ──o─────o───────o─o─/
+
+xs ──o─────o─────x
+     │     │     │
+     │     │    f(e)
+     │     │     └─o─o─x
+     │     │       │ │ │
+zs ──o─────o───────o─o─x
+
+ws ──o─────o─────/
+     │     │     │
+     │     │     │
+     │     │     │
+     │     │     │
+zs ──o─────o─────/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>Observable.throwError(new ArgumentError())
+    .catchErrorDefer(function(e:Error) : void
+    {
+        return (e is ArgumentError)
+            ? Observable.returnValue(1)
+            ? Observable.returnValue(2);
+    })
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); },
+        function(e:Error) : void { trace("Error: " + e.message); }
+    );
+
+    // Trace output is:
+    // 1
+   // Completed
+</code></pre>
