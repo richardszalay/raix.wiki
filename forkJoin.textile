@@ -1,19 +1,55 @@
+Subscribes to multiple source sequences and emits an array of the last value of sequence after all have completed
+
+@static function forkJoin(sources : Array) : IObservable@
+
+h2. Remarks
+
+If any sequence completes with no value, the sequence will complete but no values will be emitted.
+
+The returned sequence completes when the all the sequences in _sources_ complete.
+
+The returned sequence raises an error if any of the sequences raises an error.
+
 h3. Marble Diagrams
 
-pre.. ws --o--o--o-/
-           |
-xs -----o--|-o---/
-           | └---┤
-ys --o-/   └-----┤
-     └-----------┤
-                 |
-zs --------------o/
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
 
+pre(marble). ws, xs, ys = sources
+zs = output
 
-ws --o--o--o-/
--        
-xs -----o------x
-               |
-ys --o-/       |
-               |
-zs ------------x
+pre(marble). ws ──o──o──o─/
+           │
+xs ─────o──│─o───/
+           │ └───┤
+ys ──o─/   └─────┤
+     └───────────┤
+                 │
+zs ──────────────o/
+
+<pre class="marble">ws ──o──o──o─/
+
+xs ─────o──────x
+               │
+ys ──o─/       │
+               │
+zs ────────────x</pre>
+
+h3. Return Value
+
+@IObservable.<Array>@
+
+h2. Examples
+
+<pre><code>Observable.forkJoin([
+        Observable.interval(500).take(2),
+        Observable.range(1, 10000, Scheduler.asynchronous)
+    ])
+    .subscribeFunc(
+        function(values : Array) : void { trace(values.join(", ")); },
+        function():void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 1, 10000 (after 1 second or the count to 10000 completes, whichever completes last)
+    // Completed
+</code></pre>
