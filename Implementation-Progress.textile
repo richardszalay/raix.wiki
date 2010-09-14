@@ -34,6 +34,7 @@ h2. Operator Support
 | and |(ft). FT | |
 | bufferWithCount |(im). IM | |
 | bufferWithTime |(ft). FT | |
+| cast |(im). IM | |
 | catchError |(ft). FT | |
 | combineLatest |(ft). FT | |
 | contains |(im). IM | |
@@ -53,11 +54,12 @@ h2. Operator Support
 | last |(im). IM | |
 | lastOrDefault |(im). IM | |
 | latest |(ns). NS | Returning IEnumerable would require blocking which is not possible |
-| let |(pa). PA | |
+| let |(im). IM | |
 | materialize |(im). IM | |
 | merge |(ft). FT | |
 | mostRecent |(ns). NS | Returning IEnumerable would require blocking which is not possible |
 | observeOn |(ft). FT | |
+| ofType |(IM). IM | |
 | onErrorResumeNext |(ft). FT | |
 | prune |(ft). FT | |
 | publish |(ft). FT | |
