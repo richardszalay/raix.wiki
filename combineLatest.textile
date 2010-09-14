@@ -1,0 +1,64 @@
+Merges two sequences through a mapping function, using the latest value from either source
+
+pre. function select(outType : Class, other : IObservable, selector : Function) : IObservable
+
+Where _outType_ is the output type of _selector_
+
+Where _selector_ is @function (x : sourceType, y : otherType) : outType@
+
+h2. Remarks
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence raises an error if the source sequence raises an error or if selector throws an error.
+
+h3. Marble Diagrams
+
+pre.. xs = source
+ys = other
+zs = output
+f = selector
+
+xs --o----------------o------------
+     └--┬------┐ ____/|\____
+        |      |/     |     \
+ys -----o------o------|------o----/
+        |      |      |      |    |
+      f(x,y) f(x,y) f(x,y) f(x,y) |
+zs -----o------o------o------o----/
+
+
+xs --o--------x
+     └--┬--┐  |
+        |  |  |
+ys -----o--o--|
+        |  |  |
+      f(x,y)  |
+zs -----o--o--x
+
+h3. Return Value
+
+@IObservable.<outType>@
+
+h2. Examples
+
+<pre><code>Observable.interval(500).take(5)
+    .combineLatest(int, Observable.interval(100), function(x:int, y:int) : int
+    {
+        return (x+1)*100 + y;
+    })
+    .subscribeFunc(
+        function(value : int) : void { trace(value); },
+        function():void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 104
+    // 105
+    // 106
+    // 107
+    // 108
+    // 109
+    // 210
+    // Completed
+</code></pre>
