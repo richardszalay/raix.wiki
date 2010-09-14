@@ -50,7 +50,6 @@ h2. Operator Support
 | firstOrDefault |(im). IM | |
 | forkJoin |(ft). FT | |
 | fromAsyncPattern |(iq). IQ | Need to investigate a good equivalent |
-| distinctUntilChanged |(ft). FT | |
 | join |(ft). FT | |
 | last |(im). IM | |
 | lastOrDefault |(im). IM | |
