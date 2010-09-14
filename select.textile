@@ -1,6 +1,6 @@
 Maps values from a source sequence through a function and emits the returned values.
 
-pre. function select(valueClass : Class, selector : Function)
+pre. function select(valueClass : Class, selector : Function) : IObservable.<valueClass>
 
 Where _valueClass_ is the output type of _selector_
 
