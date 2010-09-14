@@ -1,6 +1,7 @@
 Converts a function into an observable sequence
 
-@static function toAsync(action : Function, type : Class = null, scheduler : IScheduler = null) : Function@
+pre. static function toAsync(action : Function, type : Class = null, 
+    scheduler : IScheduler = null) : Function
 
 Where _action_ is @function(... any) : type@
 
