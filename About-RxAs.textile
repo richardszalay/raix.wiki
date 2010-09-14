@@ -1,7 +1,9 @@
+(This page contains an overview of the project, for an overview of the API see [[Overview]])
+
 RxAs is an ActionScript 3.0 [[black-box port]] of the Reactive Extensions framework from Microsoft, though **the project is in no way connected with Microsoft**.
 
-This documentation assumes you are already familiar with the concepts and operators of either Rx or RxJs. Since the subject is difficult to grasp initially, it won't be covered here. Instead, the [[External Resources]] page links to learning resources.
+The credit of the framework really belongs to Erik Meijer, Jeffrey van Gogh, Wes Dyer and the rest of the Rx team. My only credit is the continued tenacity to bring the framework to a platform that sorely needs it.
 
-The project is very new and far from production worthy, but a number of Rx operators have already been implemented and they are sampled on the "test bed page":http://richardszalay.github.com/rxas/RxAsTestBed/index.htm. The "unit tests":http://richardszalay.github.com/rxas/RxAsTests/index.htm can also be run online.
+While the documentation on this wiki attempts to introduce the concepts as well as possible, there are official learnings coming that will be linked via the [[External Resources]].
 
-For more information on the status of the project, see [[Implementation Progress]]
+A number of Rx operators can be samples live via the "test bed page":http://richardszalay.github.com/rxas/RxAsTestBed/index.htm. The "unit tests":http://richardszalay.github.com/rxas/RxAsTests/index.htm can also be run online.
