@@ -41,7 +41,7 @@ h2. Operator Support
 | count |(ft). FT | |
 | delay |(pa). PA | |
 | delayUntil |(ft). FT | |
-| dematerialize |(ft). FT | |
+| dematerialize |(im). IM | |
 | doAction |(ft). FT | |
 | finallyAction |(ft). FT | |
 | first |(im). IM | |
