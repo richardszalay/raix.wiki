@@ -36,7 +36,7 @@ h2. Examples
 
 <pre><code>Observable.range(0, 10)
     .bufferWithCount(5)
-    .subscribeFunc(
+    .subscribe(
         function(values : Array) : void
         {
             trace(values.join(", "));
@@ -49,7 +49,7 @@ h2. Examples
 
 <pre><code>Observable.range(0, 10)
     .bufferWithCount(5, 3)
-    .subscribeFunc(
+    .subscribe(
         function(values : Array) : void
         {
             trace(values.join(", "));
