@@ -31,7 +31,7 @@ h3. Return Value
 h2. Examples
 
 <pre><code>Observable.returnValue(1)
-    .finally(
+    .finallyAction(
         function():void { trace("Finally!"); }
     )
     .subscribe(
@@ -47,7 +47,7 @@ h2. Examples
 </code></pre>
 
 <pre><code>Observable.throwError(new Error("Boo!"))
-    .finally(
+    .finallyAction(
         function():void { trace("Finally!"); }
     )
     .subscribe(
