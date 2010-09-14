@@ -1,0 +1,73 @@
+Emits an error, canceling the sequence, after a period of inactivity.
+
+pre. function timeout(timeoutMs:uint, other:IObservable=null, 
+    scheduler:IScheduler=null) : IObservable.<sourceType>
+
+Where _source_ is the observable sequence to subscribe to when a timeout occurs
+
+h2. Remarks
+
+After _timeoutMs_ milliseconds of inactivity from the source sequence (ie. no onNext values), an _rx.TimeoutError_ will be raised. If _other_ is specified, that sequence will be subscribed to after the timeout instead of raising an error.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence errors if the source sequence errors, if _source_ is not specified and a timeout occurs, or if _source_ is specified and raises an error after a timeout occurs.
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs ──o─────o─────────────┐
+     │     │   timeout   │
+     │     │-------------│
+ys ──o─────o─────────────x
+
+xs ──o─────o────/
+     │     │    │
+     │     │    │
+ys ──o─────o────/
+
+xs    ──o─────o─────────────┐
+        │     │             │
+other   │     │   timeout   └─o─o─/
+        │     │-------------  │ │ │
+ys    ──o─────o───────────────o─o─/
+
+h3. Scheduling
+
+Unless specified, @Scheduler.synchronous@ will be used to schedule each message to subscribers while replaying.
+
+h3. Return Value
+
+@IConnectableObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>Observable.never(int)
+    .timeout(1000)
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); },
+        function(e:Error) : void { trace("Error: " + e.message); }
+    );
+
+    // Trace output is:
+    // (After 1 second)
+    // Error: Sequence timed out
+</code></pre>
+
+<pre><code>Observable.never(int)
+    .timeout(1000, Observable.fromArray([1, 2, 3]))
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); },
+        function(e:Error) : void { trace("Error: " + e.message); }
+    );
+
+    // Trace output is:
+    // (After 1 second)
+    // 1
+    // 2
+    // 3
+    // Completed
+</code></pre>
