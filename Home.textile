@@ -10,7 +10,7 @@ However, if you'd like to jump straight into the code, there's a simple example 
 * [[Working with multiple sequences]]
 * [[Extending RxAs]]
 
-When you're ready to explore the framework further, bookmark the [[Operators (Methods) Reference|Operators Overview]].
+When you're ready to explore the framework further, bookmark the [[Operators (Methods) Reference|Operators Overview]]. There's also the live "Test Bed":http://richardszalay.github.com/rxas/RxAsTestBed/index.htm and framework "Unit Tests":http://richardszalay.github.com/rxas/RxAsTests/index.htm
 
 h2. Example
 
