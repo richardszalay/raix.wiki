@@ -1,4 +1,4 @@
-pre.. static function Observable.fromEvent(dispatcher : IEventDispatcher, eventName : String, 
+pre.. static function fromEvent(dispatcher : IEventDispatcher, eventName : String, 
     eventType : Class = null, useCapture : Boolean = false, priority : int = 0)
 
 h2. Overview
