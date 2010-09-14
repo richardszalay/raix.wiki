@@ -21,11 +21,11 @@ o1,o2,o3 = observers
 pre(marble). source      ──o─────o───o─  ──o─────o───o──/
               │     │   │     │     │   │  │
 refCount    ──o─────o───o─  ──o─────o───o──/
-              │     ├┐  │     │     │   │
-o1          ──o─────o│─ │     │     │   │
-                    ┌┘  │     │     │   │
-o2                 ─o───o─    │     │   │
-                              │     │   │
+              │     ├┐  │     │     │   │  │
+o1          ──o─────o│─ │     │     │   │  │
+                    ┌┘  │     │     │   │  │
+o2                 ─o───o─    │     │   │  │
+                              │     │   │  │
 o3                          ──o─────o───o──/
 
 # _o1_ subscribes to the refCount sequence, causing a connection to the source sequence
@@ -33,6 +33,7 @@ o3                          ──o─────o───o──/
 # _o1_ cancels its subscription shortly after the second value
 # _o2_ cancels its subscription shortly after the third value. As there are no subscriptions left, the subscription to the source sequence is canceled
 # _o3_ subscribes to the refCount sequence, causing a _new_ connection to the source sequence
+# _o3_ never cancels it's subscription, so the subscriptions end when the source sequence completes.
 
 h2. Examples
 
