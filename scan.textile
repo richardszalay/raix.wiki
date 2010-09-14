@@ -1,6 +1,6 @@
 Runs calculation functions over every value in the source sequence and emits the value as it is calculated
 
-pre. static function aggregate(accumulator : Function, outputType : Class = null, 
+pre. static function scan(accumulator : Function, outputType : Class = null, 
     initialValue : Object = null) : IObservable
 
 Where _accumulator_ is @function (accumulatedValue : sourceType, value : sourceType) : sourceType@ if _outputType_ is null.
