@@ -44,7 +44,7 @@ h2. Examples
         Observable.interval(500).take(2),
         Observable.range(1, 10000, Scheduler.asynchronous)
     ])
-    .subscribeFunc(
+    .subscribe(
         function(values : Array) : void { trace(values.join(", ")); },
         function():void { trace("Completed"); }
     );
