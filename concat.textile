@@ -4,8 +4,6 @@ pre. function concat(others : Array, scheduler : IScheduler = null) : IObservabl
 
 Where _others_ is an array of _IObservable_ sequences. Each sequence should emit the same type of values as the source.
 
-Where _selector_ is @function (x : sourceType, y : otherType) : outType@
-
 h2. Remarks
 
 When each sequence (starting with the source sequence) completes, the next sequence in the array is subscribed to. When the final sequence completes, onCompleted is called.
