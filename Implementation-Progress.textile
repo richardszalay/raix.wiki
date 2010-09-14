@@ -32,7 +32,7 @@ table(ops).
 | never |(im). IM | |
 | onErrorResumeNext |(im). IM | |
 | range |(im). IM | |
-| timer |(ft). FT | |
+| timer |(im). IM | |
 | throwError |(im). IM | |
 
 h2. Operator Support
@@ -45,7 +45,7 @@ table(ops).
 | aggregate |(im). IM | |
 | and |(ft). FT | |
 | bufferWithCount |(im). IM | |
-| bufferWithTime |(pa). PA | |
+| bufferWithTime |(im). IM | |
 | cast |(im). IM | |
 | catchError |(im). IM | Implementation of IObservable overload of Catch.
 **catch** is a reserved keyword in AS3 |
