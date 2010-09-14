@@ -1,6 +1,6 @@
 Emits values from the source sequence, excluding consecutive duplicates.
 
-pre. static function distinctUntilChanged(comparer : Function = null)
+pre. function distinctUntilChanged(comparer : Function = null)
 
 _comparer_ is @function(valueA : sourceType, valueB : sourceType) : Boolean@
 
