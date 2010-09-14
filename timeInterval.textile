@@ -30,7 +30,7 @@ h3. Return Value
 h2. Examples
 
 <pre><code>Observable.interval(1000).timeInterval()
-    .subscribeFunc(
+    .subscribe(
         function(ti : TimeInterval) : void { trace(ti.value.toString() + " - " + ti.interval.toString()); }
     );
 
