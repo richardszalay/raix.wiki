@@ -30,17 +30,27 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(1, 3).startWith([500, 501])
-    .subscribeFunc(
-        function(value : int) : void { trace(value); },
-        function():void { trace("Completed"); }
+<pre><code>var obs : IConnectableObservable Observable.fromEvent(stage, MouseEvent.MOUSE_MOVE)
+    .select(String, function(ev:MouseEvent) : String { return ev.x.toString() + "," + ev.y.toString(); })
+    .take(3)
+    .prune();
+
+    obs.subscribeFunc(
+        function(coords : String) : void { trace("Live: " + coords); }
+    );
+
+    obs.connect();
+
+    // Some time later, after 3 mouse movements
+
+    obs.subscribeFunc(
+        function(coords : String) : void { trace("Later: " + coords); }
     );
 
     // Trace output is:
-    // 500
-    // 501
-    // 1
-    // 2
-    // 3
-    // Completed
+    // Live: 50,50
+    // Live: 50,51
+    // Live: 52,51
+    // (some time later)
+    // Later: 52,51
 </code></pre>
