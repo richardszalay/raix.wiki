@@ -34,7 +34,7 @@ h2. Operator Support
 | bufferWithTime |(ft). FT | |
 | catchError |(ft). FT | |
 | combineLatest |(ft). FT | |
-| contains |(ft). FT | |
+| contains |(im). IM | |
 | concat |(pa). PA | |
 | count |(ft). FT | |
 | defer |(ft). FT | |
