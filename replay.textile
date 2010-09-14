@@ -1,0 +1,58 @@
+_In progress_
+
+Retries a source sequence, by resubscribing to it when it errors
+
+@function retry(retryCount : uint = 0) : IObservable.<sourceType>@
+
+Where _retryCount_ is the number of times to retry (after the first error), or 0 to retry indefinitely.
+
+h2. Remarks
+
+If the source sequence errors, it will be resubscribed to.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence errors if the source sequence has been re-subscribed to _retryCount_ number of times and errors. If _retryCount_ is 0, the returned sequence never completes
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs     = source sequence
+replay = replay (recording) sequence
+obs 1  = first observer subscribed while source was still active
+obs 2,3= subscribed after source completed so receive the events in order
+
+
+xs     ──o─────o─────o────/
+         │     │     │    │
+         │     │     │    │
+replay ──o─────o─────o────/
+                     │    │
+obs 1             ───o────/
+
+obs 3                      ─o─o─o─/
+
+obs 3                        ─o─o─o─/
+
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>Observable.returnValue(1, int)
+    .concat([Observable.throwError(new Error("boo"))])
+    .retry(1)
+    .subscribe(
+        function(x : int) : void { trace(x); },
+        function():void { trace("Completed"); },
+        function(e:Error):void { trace("Retries failed - " + e.message); }
+    );
+
+    // Trace output is:
+    // 1
+    // 1
+    // Retries failed - boo
+</code></pre>
