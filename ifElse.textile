@@ -1,6 +1,6 @@
 Defers selection of one of two sequences until the sequence is subscribed to 
 
-@function defer(valueClass : Class, predicate : Function, ifTrue : IObservable, ifFalse : IObservable) : IObservable.<valueClass>@
+@function ifElse(valueClass : Class, predicate : Function, ifTrue : IObservable, ifFalse : IObservable) : IObservable.<valueClass>@
 
 Where _predicate_ is @function () : Boolean@
 
