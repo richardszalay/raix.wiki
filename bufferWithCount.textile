@@ -1,10 +1,12 @@
 Emits the values from a source sequence in groups of a specific size
 
-pre. function bufferWithCount(count : uint) : IObservable
+pre. function bufferWithCount(count : uint, skip : uint = 0) : IObservable
 
 h2. Remarks
 
 Values are emitted as arrays in groups of _count_. If the sequence finishes before the buffer is filled, the current buffer will be emited.
+
+If _skip_ is specified, only the first _skip_ items in the buffer will be discarded after being emitted. By default, the entire buffer is discarded after _count_ values.
 
 The returned sequence completes when the source sequence completes
 
@@ -30,17 +32,29 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(0, 5)
+<pre><code>Observable.range(0, 10)
     .bufferWithCount(5)
     .subscribeFunc(
         function(values : Array) : void
         {
-            trace(values[0]);
-            trace(values[2]);
-            trace(values[4]);
+            trace(values.join(", "));
         });
 
     // Trace output is:
-    // 0
-    // 2
-    // 4</code></pre>
+    // 0, 1, 2, 3, 4
+    // 5, 6, 7, 8, 9
+</code></pre>
+
+<pre><code>Observable.range(0, 10)
+    .bufferWithCount(5, 3)
+    .subscribeFunc(
+        function(values : Array) : void
+        {
+            trace(values.join(", "));
+        });
+
+    // Trace output is:
+    // 0, 1, 2, 3, 4
+    // 3, 4, 5, 6, 7
+    // 6, 7, 8, 9
+</code></pre>
