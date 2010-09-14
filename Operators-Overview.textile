@@ -17,6 +17,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 |_. Etc | Operators that don't fit into any of the above categories |
 
 |_\2. Generate |
+| [[create]] | Creates a custom observable sequence from a function |
 | [[generate]] | Creates a custom observable sequence that is controlled by methods supplied as arguments |
 | [[interval]] | Creates an unending observable sequence of integers that are incremented at a regular interval |
 | [[range]] | Creates a sequence of consecutive integers |
