@@ -1,0 +1,85 @@
+Runs calculation functions over every value in the source sequence and emits the value as it is calculated
+
+pre. static function aggregate(accumulator : Function, outputType : Class = null, 
+    initialValue : Object = null) : IObservable
+
+Where _accumulator_ is @function (accumulatedValue : sourceType, value : sourceType) : sourceType@ if _outputType_ is null.
+
+OR
+
+Where _accumulator_ is @function (accumulatedValue : outputType, value : sourceType) : outputType@ if _outputType_ is not null.
+
+h2. Remarks
+
+If _outputClass_ is not null, _accumulator_ is called with _initialValue_ and the first value with the return value becoming the new _accumulatedValue_. The new _accumulatedValue_ is given to _accumulator_ with the second value, and so on. _accumulatedValue_ is emitted after each call to _accumulator_.
+
+If _outputClass_ is null, _accumulator_ is not called for the first value, instead the first value is used as the _accumulatedValue_ for the second value.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence raises an error if the source sequence raises an error or if _accumulator_ throws an error.
+
+h3. Marble Diagrams
+
+pre.. a = accumulator
+av = accumulated value
+xs = source
+ys = output
+
+xs ----o--------o--------o-----/
+    a(av,x)  a(av,x)  a(av,x)  |
+       |        |        |     |
+ys ----o--------o--------o-----/
+      av       av       av
+
+xs ---------------/
+                  |
+                  |
+ys ---------------/
+
+h3. Return Value
+
+@IObservable.<outputType>@ if _outputType_ is not null
+
+@IObservable.<sourceType>@ if _outputType_ is null
+
+h2. Examples
+
+<pre><code>Observable.range(1, 5)
+    .scan(function(av : int, x : int) : int
+    {
+        return av + x;
+    })
+    .subscribeFunc(
+        function(value : int) : void { trace(value); },
+        function():void { trace("Completed"); }
+    );
+
+    // accumulator is called 4 times, starting with 1 as accumulatedValue
+    // Trace output is:
+    // 3
+    // 6
+    // 10
+    // 15
+    // Completed
+</code></pre>
+
+<pre><code>Observable.range(1, 5)
+    .aggregate(function(av : String, x : int) : String
+    {
+        return av + x.toString();
+    }, String, "!")
+    .subscribeFunc(
+        function(value : int) : void { trace(value); },
+        function():void { trace("Completed"); }
+    );
+
+    // accumulator is called 5 times, starting with "!" as accumulatedValue
+    // Trace output is:
+    // !1
+    // !12
+    // !123
+    // !1234
+    // !12345
+    // Completed
+</code></pre>
