@@ -18,7 +18,7 @@ h3. Marble Diagrams
 
 <style type="text/css">pre.marble { line-height: 110% !important; }</style>
 
-pre(marble).. (o,x,/) = xs    ──o─────o─────o────/
+pre(marble).. xs    ──o─────o─────o────/
         │     │     │    └──o─────o─────o────/
         │     │     │       │     │     │    │
 ys    ──o─────o─────o───────o─────o─────o────/
