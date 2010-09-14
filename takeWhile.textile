@@ -1,0 +1,48 @@
+Takes values from a source sequence until a condition is no longer met
+
+pre. function takeWhile(predicate : Function)
+
+_predicate_ is @function(value : sourceType) : Boolean@
+
+h3. Remarks
+
+Each value emitted by the source will be sent to _predicate_. If _predicate_ returns @true@, the value will be emitted; otherwise the value will be skipped and the sequence will complete.
+
+The returned sequence completes when the source sequence completes or _predicate_ returns @false@
+
+The returned sequence errors when the source sequences errors or when _predicate_ throws an error.
+
+h3. Marble Diagrams
+
+pre. xs = source
+ys = output
+p(x) = predicate
+
+pre. xs  --o-----o-----o
+      |     |     |
+     p(x)  p(x)  p(x)
+     true  true false
+      |     |     |
+ys  --o-----o-----/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var source : IObservable = Observable.range(0, 10)
+    .takeWhile(function(v:int) : Boolean { return v < 5; });
+
+source.subscribe(function(value : int) : void
+    {
+        trace(value);
+    });
+
+// Trace output is:
+// 0
+// 1
+// 2
+// 3
+// 4
+</code></pre>
