@@ -1,0 +1,46 @@
+Emits the values from a source sequence in groups of a specific size
+
+pre. function bufferWithCount(count : uint) : IObservable
+
+h2. Remarks
+
+Values are emitted as arrays in groups of _count_. If the sequence finishes before the buffer is filled, the current buffer will be emited.
+
+The returned sequence completes when the source sequence completes
+
+The returned sequence raises an error if the source sequence raises an error error.
+
+h3. Marble Diagrams
+
+pre. xs = source
+ys = output
+c = count
+
+pre.     0  1  c  3  4
+xs -o--o--o--o--o--/
+    |  └--|  |  └--|
+    └-----|  └-----|
+          |        |
+ys -------o--------o
+       [0,1,c]   [3,4]
+
+h3. Return Value
+
+@IObservable.<Array>@
+
+h2. Examples
+
+<pre><code>Observable.range(0, 5)
+    .bufferWithCount(5)
+    .subscribeFunc(
+        function(values : Array) : void
+        {
+            trace(values[0]);
+            trace(values[2]);
+            trace(values[4]);
+        });
+
+    // Trace output is:
+    // 0
+    // 2
+    // 4</code></pre>
