@@ -6,7 +6,7 @@ h2. Remarks
 
 Joins are very similar to [[zip]] in many ways, albeit on a greater scale. Joins allow a subscriber to react different depending on the order in which it received input.
 
-A join is made up of one or more [[then|plans]], which are made from a [[and|pattern]] (one or more IObservable sequences) and a selector. Much like the selector in [[zip]] accepts two values and returns the output value, so must a plan's selector accept one value for each sequence in the pattern.
+A join is made up of one or more [[plans|then]], which are made from a [[pattern|and]] (one or more IObservable sequences) and a selector. Much like the selector in [[zip]] accepts two values and returns the output value, so must a plan's selector accept one value for each sequence in the pattern.
 
 Everytime a value is received from any sequence from a plan being joined, the plans are checked for a match in a top-down fashion. A plan is a "match" if at least one value is available for every sequence in it's pattern. The sequences within a plan can be received in any order.
 
