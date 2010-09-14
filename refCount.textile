@@ -14,11 +14,11 @@ h3. Marble Diagrams
 
 <style type="text/css">pre.marble { line-height: 110% !important; }</style>
 
-pre(marble).. source   = a cold observable
+pre(marble). source   = a cold observable
 publish  = the publish sequence (when connected)
 o1,o2,o3 = observers
 
-source      ──o─────o───o─  ──o─────o───o──/
+pre(marble). source      ──o─────o───o─  ──o─────o───o──/
               │     │   │     │     │   │  │
 refCount    ──o─────o───o─  ──o─────o───o──/
               │     ├┐  │     │     │   │
@@ -28,7 +28,7 @@ o2                 ─o───o─    │     │   │
                               │     │   │
 o3                          ──o─────o───o──/
 
-p. # _o1_ subscribes to the refCount sequence, causing a connection to the source sequence
+# _o1_ subscribes to the refCount sequence, causing a connection to the source sequence
 # _o2_ subscribes shortly after the first value
 # _o1_ cancels its subscription shortly after the second value
 # _o2_ cancels its subscription shortly after the third value. As there are no subscriptions left, the subscription to the source sequence is canceled
