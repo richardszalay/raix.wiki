@@ -81,7 +81,7 @@ table(ops).
 | repeat |(ft). FT | |
 | replay |(ft). FT | |
 | retry |(ft). FT | |
-| returnValue |(ft). FT | |
+| returnValue |(im). IM | |
 | select |(im). IM | |
 | selectMany |(pa). PA | |
 | single |(ft). FT | |
