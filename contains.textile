@@ -26,6 +26,12 @@ The returned sequence errors when the source sequences errors or when _comparer_
 
 h3. Marble Diagrams
 
+pre. xs = source
+ys = output
+f(x) = comparer
+"==" = values are equal
+"!=" = values are not equal
+
 pre. xs  --o-----o-----o-----o-
       |     |     |     |
      f(x)  f(x)  f(x)  f(x)
