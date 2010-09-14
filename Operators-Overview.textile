@@ -24,7 +24,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[timer]] | Creates an unending observable sequence of integers that begin after a delay and are incremented at a regular interval |
 | [[throwError]] | Creates a sequence that immediately throws an Error |
 | [[returnValue]] | Create a sequence consisting of exactly one value |
-| [[returnValues]] | Creates a sequence consisting of the values in an Array |
+| [[fromArray]] | Creates a sequence consisting of the values in an Array |
 | [[fromEvent]] | Creates a sequence of events from an _IEventDispatcher_ |
 | [[fromAsyncPattern]] | Creates a sequence based on a method that returns an _AsyncToken_ |
 | [[empty]] | Creates a sequence that immediately completes |
