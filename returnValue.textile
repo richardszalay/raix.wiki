@@ -1,19 +1,17 @@
-pre.. static function returnValue(type : Class, value : Object, scheduler : IScheduler = null)
-
-h2. Overview
-
 Creates a sequence of _type_ that returns _value_ and immediately completes.
 
-h3. Marble Diagrams
-
-pre. ----o--/
-  value
+pre. static function returnValue(type : Class, value : Object, scheduler : IScheduler = null)
 
 h3. Remarks
 
 The returned sequence completes after emitting _value_
 
 The returned sequence does not error
+
+h3. Marble Diagrams
+
+pre. ----o--/
+  value
 
 h3. Scheduling
 
