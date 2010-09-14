@@ -2,11 +2,11 @@ Emits values from the source sequence, excluding consecutive duplicates.
 
 pre. function distinctUntilChanged(comparer : Function = null)
 
-_comparer_ is @function(valueA : sourceType, valueB : sourceType) : Boolean@
+_comparer_ is @function(valueA : sourceValueClass, valueB : sourceValueClass) : Boolean@
 
 OR
 
-_comparer_ is @function(valueA : sourceType, valueB : sourceType) : int@
+_comparer_ is @function(valueA : sourceValueClass, valueB : sourceValueClass) : int@
 
 h3. Remarks
 
@@ -46,7 +46,7 @@ ys  ──o─────o────────────────/
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
