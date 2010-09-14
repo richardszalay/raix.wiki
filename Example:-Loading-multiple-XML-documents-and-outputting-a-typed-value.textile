@@ -76,7 +76,7 @@ pre.. Observable.xml(new URLRequest("product-categories.xml"))
 
 h3. Adding logging
 
-While it's all well and good that we are handling errors and timeouts, but we still probably want to log them. To do that, we're going to use [[doAction]] which can be thought of as a _listen_ operator_. It can peek at onNext, onError and onCompleted messages at any point in the chain:
+While it's all well and good that we are handling errors and timeouts, but we still probably want to log them. To do that, we're going to use [[doAction]] which can be thought of as a _listen_ operator. It can peek at onNext, onError and onCompleted messages at any point in the chain:
 
 pre.. Observable.xml(new URLRequest("product-categories.xml"))
     .timeout(10000, 
