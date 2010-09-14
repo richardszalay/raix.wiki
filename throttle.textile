@@ -1,6 +1,6 @@
 Restricts how often values from a source sequence will be accepted from a source to prevent an overload.
 
-pre. function throttle(dueTimeMs : uint) : IObservable
+pre. function throttle(dueTimeMs : uint, scheduler : IScheduler = null) : IObservable
 
 h3. Remarks
 
@@ -21,6 +21,10 @@ pre. xs  --o--o--o--o--o-oo-o------/
       |-----------|-----------|
       |           |           |
 ys  --o-----------o-----------/
+
+h3. Scheduling
+
+Unless specified, this operator uses @Scheduler.synchronous@ to determine time
 
 h3. Return Value
 
