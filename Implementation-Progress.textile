@@ -77,7 +77,7 @@ table(ops).
 | onErrorResumeNext |(im). IM | |
 | prune |(im). IM | |
 | publish |(im). IM | |
-| refCount |(fu). FU | |
+| refCount |(ft). FT | |
 | removeTimeInterval |(im). IM | |
 | removeTimestamp |(im). IM | |
 | repeat |(im). IM | |
