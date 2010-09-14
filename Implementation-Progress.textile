@@ -52,7 +52,7 @@ table(ops).
 | contains |(im). IM | |
 | concat |(pa). PA | |
 | count |(im). IM | |
-| delay |(pa). PA | |
+| delay |(im). IM | |
 | delayUntil |(ft). FT | |
 | dematerialize |(im). IM | |
 | distinctUntilChanged |(im). IM | |
@@ -75,6 +75,7 @@ table(ops).
 | onErrorResumeNext |(im). IM | |
 | prune |(ft). FT | |
 | publish |(ft). FT | |
+| removeTimeInterval |(im). IM | |
 | removeTimestamp |(im). IM | |
 | repeatValue |(ft). FT | |
 | repeat |(ft). FT | |
@@ -95,7 +96,7 @@ table(ops).
 | takeUntil |(pa). PA | |
 | takeWhile |(im). IM | |
 | throttle |(im). IM | |
-| timeInterval |(ft). FT | |
+| timeInterval |(im). IM | |
 | timeout |(ft). FT | |
 | timestamp |(im). IM | |
 | toAsync |(iq). IQ | Potentially just it through an alternate scheduler |
