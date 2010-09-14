@@ -77,14 +77,14 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[then]] | Creates a plan from a pattern by mapping the source values through a function |
 | [[startWith]] | Emits the specified value at the start of a sequence |
 |_\2. Sharing |
-| [[prune]] |
-| [[publish]] |
-| [[refCount]] |
+| [[prune]] | Creates a shared sequence that emits the last value of the source sequence |
+| [[publish]] | Creates a connectable sequence that can be shared by multiple obvservers |
+| [[refCount]] | Creates a self-managing _rx.IConnectableObservable_ that is based on number of subscribers |
 |_\2. Metadata |
-| [[timeInterval]] |
-| [[removeTimeInterval]] |
-| [[timestamp]] |
-| [[removeTimestamp]] |
+| [[timeInterval]] | Includes, with every value emitted, the amount of time passed since the previous value |
+| [[removeTimeInterval]] | Removes time interval information added with _timeInterval_ |
+| [[timestamp]] | Includes, with every value emitted, the timestamp of when the value was emitted from the source |
+| [[removeTimestamp]] | Removes timestamp information added with _timestamp_ |
 | [[dematerialize]] |
 | [[materialize]] |
 |_\2. Repeating |
