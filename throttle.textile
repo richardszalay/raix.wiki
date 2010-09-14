@@ -1,6 +1,7 @@
 Limits how often values from a source sequence will be accepted from a source
 
-pre. function throttle(dueTimeMs : uint, scheduler : IScheduler = null) : IObservable
+pre. function throttle(dueTimeMs : uint, 
+    scheduler : IScheduler = null) : IObservable.<sourceValueClass>
 
 h3. Remarks
 
@@ -30,7 +31,7 @@ Unless specified, this operator uses @Scheduler.synchronous@ to determine time
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
