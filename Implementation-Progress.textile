@@ -20,6 +20,7 @@ h2. Initialiser Support
 
 table(ops).
 |_. Initialiser |_. Status |_. Notes |
+| catchErrors |(im). IM | |
 | defer |(im). IM | |
 | empty |(im). IM | |
 | [[fromEvent]] |(im). IM | Signature changed to match addEventListener |
