@@ -10,7 +10,7 @@ h2. Remarks
 
 The returned sequence completes when the source sequence completes.
 
-The returned sequence raises an error if the source sequence completes.
+The returned sequence raises an error if the source sequence raises an error.
 
 h3. Marble Diagrams
 
