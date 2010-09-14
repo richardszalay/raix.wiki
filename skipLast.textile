@@ -26,7 +26,7 @@ h2. Examples
 
 <pre><code>Observable.range(0, 5)
     .skipLast(3)
-    .subscribeFunc(function(value : int) : void
+    .subscribe(function(value : int) : void
     {
         trace(value);
     });
