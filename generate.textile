@@ -54,7 +54,7 @@ h2. Examples
         function(s:int):String { return s.toString() + "!"; },
         function(s:int):int { return s + 5; }
     )
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
