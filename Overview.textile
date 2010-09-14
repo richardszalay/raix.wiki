@@ -1,0 +1,11 @@
+_This page is under construction_
+
+The first thing to come to grips with is that everything in RxAs is asynchronous. That is, values are always "pushed" to the calling code, including errors.
+
+RxAs, and Rx before it, is an implementation of the observer pattern and involves two components: an _observable_ sequence and an _observer_.
+
+An *observer* is the "receiver" of messages, and does so by exposing three methods: onNext, onComplete and onError
+
+An *observable* sequence (_rx.IObservable_) exposes a _subscribe_ method to accept new observers, and calls onNext, onComplete and onError at some future time (which might be immediately).
+
+There is a usage contract that subscribers can rely on: onNext may be called zero or more times followed by a call to onComplete or onError. Once onComplete or onError have been called, no more calls will be received. All built in operators follow this contract, even if they are attached to a custom source that does not.
