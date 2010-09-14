@@ -30,7 +30,7 @@ h2. Examples
 
 <pre><code>Observable.range(0, 5)
     .select(function(v:int) : String { return v.toString() + "!"; })
-    .subscribeFunc(
+    .subscribe(
         function(value : String) : void { trace(value); },
         function():void { trace("Completed"); }
     );
