@@ -1,1 +1,111 @@
-See [[Implementation Progress]]
+For more information on how the documentation is formatted, see [[Documentation Format]].
+
+Users of Rx or RxJs might be interested in the [[API differences|Changes from Rx]].
+
+Operators are organised into separate categories, depending on their purpose. The categories are as follows:
+
+|_. Generate | Creates a new observable sequence |
+|_. Filters | Filters out values of a sequence or provides information based on a filter |
+|_. Calculations | Performs calculations based on all or part of a sequence |
+|_. Merge multiple | Combines multiple observable sequences |
+|_. Sharing | Allows multiple subscribers to observe a single sequence |
+|_. Metadata | Provides additional information about values in a sequence |
+|_. Repeating | Enables a sequence to be repeated without the subscriber being told |
+|_. Errors | Ways to raise or deal with errors |
+|_. Composition | Operators that allow for more composable sequences |
+|_. Scheduling | Operators that override the scheduler |
+
+|_\2. Generate |
+| [[create]] | Creates a custom observable sequence |
+| [[createWithCancelable]] | Creates a custom observable sequence that uses cancelable resources |
+| [[generate]] | Creates a custom observable sequence that is controlled by methods supplied as arguments |
+| [[interval]] | Creates an unending observable sequence of integers that are incremented at a regular interval |
+| [[range]] | Creates a sequence of consecutive integers |
+| [[timer]] | Creates an unending observable sequence of integers that begin after a delay and are incremented at a regular interval |
+| [[throwError]] | Creates a sequence that immediately throws an Error |
+| [[returnValue]] | Create a sequence consisting of exactly one value |
+| [[fromArray]] | Creates a sequence consisting of the values in an Array |
+| [[fromEvent]] | Creates a sequence of events from an _IEventDispatcher_ |
+| [[fromAsyncPattern]] | Creates a sequence based on a method that returns an _AsyncToken_ |
+| [[empty]] | Creates a sequence that immediately completes |
+| [[never]] | Creates a sequence that never interacts with observers |
+| [[start]] | Creates a sequence based on a call to a function |
+| [[defer]] | Defers selection of a sequence until the sequence is subscribed to |
+| [[asObservable]] | Hides the source sequence so it cannot be cast back to it's concrete implementation |
+|_\2. Filters |
+| [[any]] | Determines if the source sequence contains a value that satisfies a condition |
+| [[all]] | Determines if all values in the source sequence satisfy a condition |
+| [[contains]] | Determines if the source sequence contains a specific value |
+| [[distinctUntilChanged]] | Filters out consecutive duplicates from a source sequence |
+| [[where]] | Filters out values from a source sequence |
+| [[ofType]] | Filters out values from a source sequence that are not of a specific type |
+| [[throttle]] | How often values from a source sequence will be accepted from a source to prevent an overload |
+| [[delay]] | Delays values from a source sequence for a specified amount of time |
+| [[first]] | Emits the first item from a source sequence |
+| [[firstOrDefault]] | Emits the first item from a source sequence or a default value if the sequence is empty |
+| [[last]] | Emits the last item from a source sequence |
+| [[lastOrDefault]] | Emits the last item from a source sequence or a default value if the sequence is empty |
+| [[single]] | Emits the only item from a source sequence |
+| [[singleOrDefault]] | Emits the only item from a source sequence or a default value if the sequence is empty |
+| [[skip]] | Ignores a set number of values from the start of the source sequence |
+| [[skipLast]] | Ignores a set number of values from the end of the source sequence |
+| [[skipUntil]] | Ignores values from a source sequence until a value is received from a specified sequence |
+| [[skipWhile]] | Ignores values from a source sequence until a condition is no longer met |
+| [[take]] | Takes only the first set number of values from a source sequence |
+| [[takeLast]] | Takes only the last set number of values from a source sequence |
+| [[takeUntil]] | Takes values from a source sequence until a value is received from a specified sequence |
+| [[takeWhile]] | Takes values from a source sequence until a condition is no longer met |
+| [[toAsync]] | |
+|_\2. Mutations |
+| [[cast]] | Forces values from a source sequence to be of a specific type |
+| [[select]] | Maps the values from a source sequence through a function to change their value |
+| [[selectMany]] | Starts a new sequence for every value in the source sequence and merges their values |
+| [[bufferWithCount]] | Emits the values from a source sequence in groups of a specific size |
+| [[bufferWithTime]] | Emits the values from a source sequence in groups on a time interval |
+| [[sample]] | Emits the latest value on a time interval from a source sequence |
+|_\2. Calculations |
+| [[aggregate]] | Runs calculation functions over every value in the source sequence and emits the final result |
+| [[count]] | Returns the number of elements in the source sequence |
+| [[scan]] | Runs calculation functions over every value in the source sequence and emits the value as it is calculated |
+| [[sum]] | Returns the summed value of all the elements in the source sequence |
+| [[average]] | Returns the average value of all the elements in the source sequence |
+|_\2. Merge multiple |
+| [[combineLatest]] | Merges two sequences through a mapping function, using the latest value from either source |
+| [[concat]] | Concatonates multiple sequences by running each sequence as the previous one finishes |
+| [[amb]] | Takes multiple source sequences and returns values from the first sequence to emit a value |
+| [[merge]] | Emits the values from multiple sources in the order that they arrive |
+| [[zip]] | Merges two sequences through a mapping function while only ever using each value once |
+| [[forkJoin]] | Subscribes to multiple source sequence and emits the last values of each after all have completed |
+| [[join]] | Matches join multiple plans (source sequence combinations) in the order they are specified |
+| [[and]] | Creates a pattern to be used by _join_ |
+| [[then]] | Creates a plan from a pattern by mapping the source values through a function |
+| [[startWith]] | Emits the specified value at the start of a sequence |
+|_\2. Sharing |
+| [[prune]] | Creates a shared sequence that emits the last value of the source sequence |
+| [[publish]] | Creates a connectable sequence that can be shared by multiple observers |
+| [[refCount]] | Creates a self-managing _rx.IConnectableObservable_ that is based on number of subscribers |
+|_\2. Metadata |
+| [[timeInterval]] | Includes, with every value emitted, the amount of time passed since the previous value |
+| [[removeTimeInterval]] | Removes time interval information added with _timeInterval_ |
+| [[timestamp]] | Includes, with every value emitted, the timestamp of when the value was emitted from the source |
+| [[removeTimestamp]] | Removes timestamp information added with _timestamp_ |
+| [[materialize]] | Converts all messages (next, complete, error) into values |
+| [[dematerialize]] | Converts materialized values back into messages |
+|_\2. Repeating |
+| [[repeatValue]] | Emits the specified value the specified number of times |
+| [[repeat]] | Repeats the source sequence a specific number of times |
+| [[replay]] | Records the output of the source sequence and replays it to future subscribers |
+| [[retry]] | Repeats the source sequence when an error occurs |
+|_\2. Errors |
+| [[timeout]] | Raises an error (or a specified sequence) after a certain period of inactivity |
+| [[catchError]] | Runs a specific sequence when an error occurs |
+| [[catchErrors]] | Subscribes down a list of sequences as each one errors |
+| [[catchErrorDefer]] | Runs a specific sequence, determined at runtime, when an error occurs |
+| [[onErrorResumeNext]] | Subscribes down a list of sequence as each one errors or complete |
+|_\2. Composition |
+| [[doAction]] | Allows custom code to be run when messages arrive without affecting the observer |
+| [[finallyAction]] | Executes a function when the sequence completes or errors |
+| [[let]] | Pipes a composed sequence to be mapped through a function so it can be used multiple times |
+|_\2. Scheduling |
+| [[observeOn]] | Defers messages to subscribers through a scheduler |
+| [[subscribeOn]] | Defers subscription to the source through a scheduler |
