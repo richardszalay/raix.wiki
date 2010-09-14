@@ -11,7 +11,7 @@ The returned sequence raises an error if the source sequence raises an error.
 h3. Marble Diagrams
 
 pre(marble).. ts1, ts2 = time between values
-x,<interval> = TimeStamped with x as value and <interval> as interval
+x,<interval> = TimeInterval with x as value and <interval> as interval
 
 xs    ──o─────o─────o───/
         │ ti1 │ ti2 │   │
