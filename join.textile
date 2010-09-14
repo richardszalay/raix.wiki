@@ -2,9 +2,9 @@ _In progress_
 
 h3. Marble Diagrams
 
-pre.. ws, xs, ys = input streams
+pre{marble}.. ws, xs, ys = input streams
 
-│ vs ───x───────────x────────/
+| vs ───x───────────x────────/
 │       └──┐
 │ ws ──────x───────────────────/
            │                
