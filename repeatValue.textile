@@ -1,6 +1,7 @@
 Repeats a value a specification number of times
 
-@function repeatValue(value : Object, type : Class, repeatCount : uint = 0, scheduler : IScheduler = null) : IObservable.<sourceType>@
+<pre><code>static function repeatValue(value : Object, type : Class, repeatCount : uint = 0, 
+    scheduler : IScheduler = null) : IObservable.<sourceType></code></pre>
 
 Where _value_ is of type _type_.
 
