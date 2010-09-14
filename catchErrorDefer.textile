@@ -1,10 +1,10 @@
 Runs a specific sequence, determined at runtime, when an error occurs 
 
-pre. function catchErrorDefered(errorType : Class, deferFunc : Function) : IObservable.<sourceType>
+pre. function catchErrorDefered(errorClass : Class, deferFunc : Function) : IObservable.<sourceValueClass>
 
-Where _errorType_ is the type of error to filter on. Errors not of this type (or a subclass) will not trigger the deferFunc.
+Where _errorClass_ is the class of error to filter on. Errors not of this class (or a subclass) will not trigger the deferFunc.
 
-Where _deferFunc_ @function(error : Error) : IObservable.<sourceType>@
+Where _deferFunc_ @function(error : Error) : IObservable.<sourceValueClass>@
 
 h2. Remarks
 
@@ -43,7 +43,7 @@ zs ──o─────o─────/
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
