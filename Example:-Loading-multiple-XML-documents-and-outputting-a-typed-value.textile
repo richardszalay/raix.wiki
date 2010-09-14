@@ -1,6 +1,6 @@
 This page documents the use of several operators ([[xml]], [[forkJoin]], [[timeout]], [[catchError]]) to create a typed configuration object from several asynchronous sources.
 
-h3. Scenario
+h2. Scenario
 
 It's the configuration setup from hell. In a system you cannot change, your application's configuration comes from three XML documents: server-config.xml, product-categories.xml, products.xml.
 
@@ -25,7 +25,7 @@ pre.. <products>
     </product>
 </products>
 
-h4. The issues
+h3. The issues
 
 The world of networking is never perfect, and our configuration files have a few problems.
 
@@ -35,7 +35,7 @@ The world of networking is never perfect, and our configuration files have a few
 
 *products.xml* should always work. If there is a server error, we cannot continue.
 
-h3. The implementation
+h2. The implementation
 
 The first operator we need is [[xml]] to load the XML document:
 
@@ -60,7 +60,7 @@ p. While I'll leave the implementation of _createConfigurationFromXMLDocuments_ 
 
 Its worth noting, here at the first use of a composite/decorator operator, that errors (onError) are "bubbled". Not within the UI, but up a stack of observables (xml :: forkJoin :: select). If an error should occur loading *products.xml* the subscriber at the end will receive the error (even though they are technically subscribing to [[select]], since its at the bottom). Furthermore, [[forkJoin]] will cancel all of its contained sequences. In practice, this simply means removing the event listeners from a URLLoader, but if URLLoader were made cancelable in the future it would terminate all the existing connections.
 
-h4. The issues
+h3. The issues
 
 First up, we need to support *server-config.xml* raising an error. We'll do this with [[catchError]] and use [[returnValue]] to return our default value:
 
@@ -74,7 +74,7 @@ Next, we need to support *product-categories.xml* timing out. We can do that wit
 pre.. Observable.xml(new URLRequest("product-categories.xml"))
     .timeout(10000, Observable.returnValue(defaultProductCategories))
 
-h4. Adding logging
+h3. Adding logging
 
 While it's all well and good that we are handling errors and timeouts, but we still probably want to log them. To do that, we're going to use [[doAction]] which can be thought of as a _listen_ operator_. It can peek at onNext, onError and onCompleted messages at any point in the chain:
 
