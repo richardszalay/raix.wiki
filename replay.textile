@@ -1,7 +1,7 @@
 Replays a sequence to future subscribers after the source finishes, but without resubscribing to the original source.
 
-@function replay(bufferSize : uint = 0, windowMs : uint = 0, 
-    scheduler : IScheduler = null) : IConnectableObservable.<sourceType>@
+pre. function replay(bufferSize : uint = 0, windowMs : uint = 0, 
+    scheduler : IScheduler = null) : IConnectableObservable.<sourceType>
 
 Where _bufferSize_ is the number of maximum number of values at the end of the sequence to emit when replaying.
 
