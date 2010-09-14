@@ -1,10 +1,14 @@
 Subscribes to a second sequence when he source sequence completes or errors
 
-pre. function onErrorResumeNext(second : IObservable) : IObservable.<sourcesType>
+pre. function onErrorResumeNext(second : IObservable) : IObservable.<sourceValueClass>
+
+Where _second_ must have the same valueClass as the source sequence
 
 Given an array of sequences, subscribes to each after the previous one completes or errors.
 
-pre. static function onErrorResumeNext(sources : Array.<IObservable>) : IObservable.<sourcesType>
+pre. static function onErrorResumeNext(sources : Array.<IObservable>) : IObservable.<sourcesValueClass>
+
+Where _sources_ must all have the same valueClass
 
 h2. Remarks
 
@@ -55,7 +59,7 @@ Unless specified, @Scheduler.synchronous@ will be used to schedule the subscript
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
