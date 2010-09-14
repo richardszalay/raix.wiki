@@ -1,0 +1,3 @@
+Creates a pattern, which can then be converted into a plan using [[then]]. The plan can then be used with [[join]].
+
+@function and(right : Array) : Plan@
