@@ -17,7 +17,7 @@ If _outputClass_ is null, _accumulator_ is not called for the first value, inste
 
 The returned sequence completes when the source sequence completes.
 
-The returned sequence raises an error if the source sequence raises an error or if the source sequence completes with no values.
+The returned sequence raises an error if the source sequence raises an error, if the source sequence completes with no values, or if _accumulator_ throws an error
 
 h3. Marble Diagrams
 
