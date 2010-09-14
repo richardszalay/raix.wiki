@@ -14,15 +14,19 @@ The returned sequence emits an error if the returned AsyncToken calls _IResponde
 
 h3. Marble Diagrams
 
-pre. AsyncToken returned by f(args)
-       -----------------------o
-                              |
-output -----------------------o-/
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
 
-pre. AsyncToken returned by f(args)
-       -----------------------x
-                              |
-output -----------------------x-/
+pre(marble).. token = AsyncToken returned by f(args)
+
+                            result
+token  ───────────────────────o
+                              │
+output ───────────────────────o/
+
+                            fault
+token  ───────────────────────x
+                              │
+output ───────────────────────x/
 
 h3. Return Value
 
