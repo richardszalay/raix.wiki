@@ -1,6 +1,6 @@
 Creates a custom observable sequence that is controlled by methods supplied as arguments.
 
-pre. static function interval(type : Class, initialState : Object, predicate : Function, 
+pre. static function generate(type : Class, initialState : Object, predicate : Function, 
     resultMap : Function, iterate : Function, scheduler : IScheduler = null)
 
 Where _type_ is the type of the values that will be emitted by the observable sequence. That is, the type of the return value of _resultMap_ but not necessarily the type of _initialState_.
