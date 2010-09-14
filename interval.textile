@@ -14,7 +14,7 @@ h3. Marble Diagrams
 
 pre(marble). │intervalMs│intervalMs│intervalMs│
 ───────────o──────────o──────────o──────────o──>
-           0          1          2          ∞
+           0          1          2   ...    ∞
 
 h3. Scheduling
 
