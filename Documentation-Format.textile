@@ -22,6 +22,8 @@ If the operator uses a scheduler, this section describes what it is used for and
 
 If you are new to the framework you can ignore them; all operators that use schedulers accept them as optional arguments and will use a default.
 
+For more information on the subject, see [[Schedulers]]
+
 h2. Return Value
 
 Describes the return value, usually in the "generic" format @IObservable.<type>@ where _type_ is the type of values that the observable will send to _onNext_.
