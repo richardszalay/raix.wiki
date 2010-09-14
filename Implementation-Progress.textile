@@ -25,9 +25,9 @@ table(ops).
 | defer |(im). IM | |
 | empty |(im). IM | |
 | [[fromEvent]] |(im). IM | Signature changed to match addEventListener |
-| fromAsyncPattern |(iq). IQ | Considering the best equivalent |
-| generate |(ft). FT | |
-| interval |(pa). PA | |
+| fromAsyncPattern |(im). IM | Works against methods returning AsyncToken (Flex only) |
+| generate |(im). IM | |
+| interval |(im). IM | |
 | merge |(im). IM | |
 | never |(im). IM | |
 | onErrorResumeNext |(im). IM | |
