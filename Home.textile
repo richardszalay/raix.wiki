@@ -1,3 +1,7 @@
 RxAs is a black-box port of the Reactive Extensions framework.
 
-[[Operator Support]]
+The project is very new and far from production worthy, but a number of Rx operators have already been implemented and they are sampled on the "test bed page":http://richardszalay.github.com/rxas/TestBed.html
+
+The initial code will be pushed into the repository once I'm certain that I'm not breaking the Rx EULA.
+
+For more information on the status of the project, see [[Implementation Progress]]
