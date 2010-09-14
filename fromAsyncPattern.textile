@@ -1,0 +1,50 @@
+pre.. static function fromEvent(resultType : Class, asyncMethod : Function, args : Array)
+
+Where _asyncMethod_ is @function(... args) : AsyncToken@
+
+h2. Overview
+
+Converts a method that returns an _AsyncToken_ into an observable sequence.
+
+h3. Marble Diagrams
+
+pre. AsyncToken returned by f(args)
+       -----------------------o
+                              |
+output -----------------------o-/
+
+pre. AsyncToken returned by f(args)
+       -----------------------x
+                              |
+output -----------------------x-/
+
+h3. Remarks
+
+The returned sequence is cold, causing it to execute _asyncMethod_ for each subscriber. To share the subsciption between multiple subscribers, use a sharing operator.
+
+The returned sequence completes after emitting the result value if the AsyncToken calls _IResponder.result_
+
+The returned sequence emits an error if the returned AsyncToken calls _IResponder.fault_
+
+h3. Return Value
+
+@IObservable.<resultType>@
+
+h2. Examples
+
+<pre><code>var service : WebService = new WebService();
+
+Observable.fromAsyncToken(PayloadType, service.serviceMethod, [1, 2])
+    .subscribe(
+        function(payload : PayloadType) : void { trace("Service method returned"); },
+        function():void { trace("Completed!"); },
+        function(e:Error):void { trace("Service raised a fault: " + e.message); }
+    );
+
+// If successful, trace output is:
+// Service method returned
+// Completed!
+
+// If unsuccessful, trace output is:
+// Service raised a fault: <error message>
+</code></pre>
