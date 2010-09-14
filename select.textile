@@ -4,7 +4,7 @@ pre. function select(outType : Class, selector : Function)
 
 Where _outType_ is the output type of _selector_
 
-Where _selector_ is: @function (value : sourceType) : outType
+Where _selector_ is: @function (value : sourceType) : outType@
 
 h2. Remarks
 
