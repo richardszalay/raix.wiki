@@ -1,0 +1,76 @@
+Determines if any value in the sequences matches against _predicate_
+
+pre. static function any(predicate : Function = null)
+
+If _predicate_ is not specified, the sequence will emit true if the source sequence contains any values
+
+_predicate_ is @function(value : sourceType) : Boolean@
+
+h3. Remarks
+
+_predicate_ will be called for each value that comes from the source. If _predicate_ returns true, the value _true_ will be emitted and the sequence will immediately complete (unsubscribing from the source). 
+
+If the source sequence completes without _predicate_ ever returning _true_ (including an empty source sequence), the value _false_ will be emitted and the sequence will immediately complete.
+
+The returned sequence completes either when _predicate_ returns true or when the source sequence completes.
+
+The returned sequence errors when the source sequences errors or when _predicate_ throws an error.
+
+h3. Marble Diagrams
+
+pre. xs  --o-----o-----o-----o-
+      |     |     |     |
+     f(x)  f(x)  f(x)  f(x)
+    false false false true
+                        |
+ys  --------------------o/
+                      true
+
+pre. xs  --o-----o-----o-----/
+      |     |     |     |
+     f(x)  f(x)  f(x)   |
+    false false false   |
+                        |
+ys  --------------------o/
+                      false
+
+h3. Return Value
+
+@IObservable.<Boolean>@
+
+h2. Examples
+
+<pre><code>Observable.fromEvent(stage, KeyboardEvent.KEY_DOWN)
+    .take(5)
+    .any(function(event : KeyboardEvent) : Boolean { return event.altKey; })
+    .subscribe(function(any : Boolean) : void
+    {
+        if (any)
+        {
+            trace("You pressed the alt key");
+        }
+        else
+        {
+            trace("You pressed 5 keys without pressing alt");
+        }
+    });
+</code></pre>
+
+<pre><code>var source : IObservable = Observable.range(0, 10);
+
+source.any(function(i : int) : Boolean { return i > 5; })
+    .subscribe(function(any : Boolean) : void
+    {
+        if (any)
+        {
+            trace("The range contains a value that is > 5");
+        }
+        else
+        {
+            trace("The range does not contain a value that is > 5");
+        }
+    });
+
+// Trace output is:
+// The range contains a value that is > 5
+</code></pre>
