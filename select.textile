@@ -14,11 +14,13 @@ The returned sequence raises an error if the source sequence raises an error.
 
 h3. Marble Diagrams
 
-pre.. xs    --o----o----o---/
-        |    |    |   |
-       s(x) s(x) s(x) |
-        |    |    |   |
-ys    --o----o----o---/
+pre(marble).. s = selector
+
+xs    ──o────o────o───/
+        │    │    │   │
+       s(x) s(x) s(x) │
+        │    │    │   │
+ys    ──o────o────o───/
 
 h3. Return Value
 
