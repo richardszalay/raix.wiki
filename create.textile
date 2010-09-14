@@ -1,6 +1,7 @@
 Creates a custom observable sequence
 
-@static function create(valueClass : Class, subscribeFunc : Function) : IObservable.<valueClass>@
+pre. static function create(valueClass : Class, 
+    subscribeFunc : Function) : IObservable.<valueClass>
 
 Where _subscribeFunc_ is @function (observer : IObserver) : Function@
 
