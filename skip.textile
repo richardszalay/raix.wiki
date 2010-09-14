@@ -1,6 +1,6 @@
 Ignores a set number or values from the start of the source sequence
 
-pre. function skip(count : uint)
+pre. function skip(count : uint) : IObservable.<sourceValueClass>
 
 h3. Remarks
 
@@ -22,7 +22,7 @@ ys  ──────────────o──o──/
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
