@@ -1,0 +1,37 @@
+pre.. static function returnValue(type : Class, value : Object, scheduler : IScheduler = null)
+
+h2. Overview
+
+Creates a sequence of _type_ that returns _value_ and immediately completes.
+
+h3. Marble Diagrams
+
+pre. ----o--/
+  value
+
+h3. Remarks
+
+The returned sequence completes after emitting _value_
+
+The returned sequence does not error
+
+h3. Scheduling
+
+Unless specified, this operator uses @Scheduler.defaultScheduler@.
+
+h3. Return Value
+
+@IObservable.<type>@
+
+h2. Examples
+
+<pre><code>Observable.returnValue(int, 5)
+    .subscribeFunc(
+        function(value:int) : void { trace(value); },
+        function():void { trace("Completed!"); }
+     );
+
+    // Trace output is:
+    // 5
+    // Completed!
+</code></pre>
