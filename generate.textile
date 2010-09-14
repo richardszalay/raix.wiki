@@ -1,0 +1,74 @@
+pre. static function interval(type : Class, initialState : Object, predicate : Function, 
+    resultMap : Function, iterate : Function, scheduler : IScheduler = null)
+
+Where _type_ is the type of the values that will be emitted by the observable sequence. That is, the type of the return value of _resultMap_ but not necessarily the type of _initialState_.
+
+Where predicate is:
+
+pre. function(state : stateType) : Boolean
+
+Where resultMap is:
+
+pre. function(state : stateType) : type
+
+Where iterate is:
+
+pre. function(state : stateType) : stateType
+
+h2. Overview
+
+Creates a custom observable sequence that is controlled by methods supplied as arguments.
+
+Starting with _initialState_, values go through the following cycle:
+# The current state is passed to _predicate_
+** If _predicate_ returns false, the sequence completes
+# The current state is passed to _resultMap_ and the return value is emitted as a value
+# The current state is passed to _iterate_ and the return value replaces the current state
+
+h3. Marble Diagrams
+
+pre.. p = predicate
+map = resultMap
+it = iterate
+s = state
+
+state  -o--p(s)--it(s)--p(s)--it(s)--p(s)-
+           true         true         false
+            |            |            |
+          map(s)       map(s)         |
+            |            |            |
+output -----o------------o------------/
+
+h3. Remarks
+
+The returned sequence completes when _predicate_ returns false
+
+The returned sequence raises an error if _iterate_, _predicate_ or _resultMap_ throw an error.
+
+h3. Scheduling
+
+Unless specified, this operator uses @Scheduler.synchronous@.
+
+h3. Return Value
+
+@IObservable.<type>@
+
+h2. Examples
+
+<pre><code>Observable.interval(String, 5,
+        function(s:int):Boolean { return s <= 20; },
+        function(s:int):String { return s.toString() + "!"; },
+        function(s:int):int { return s + 5; }
+    )
+    .subscribeFunc(
+        function(value : int) : void { trace(value); },
+        function():void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 5!
+    // 10!
+    // 15!
+    // 20!
+    // Completed
+</code></pre>
