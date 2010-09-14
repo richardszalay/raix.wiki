@@ -5,7 +5,7 @@ This page outlines the current level of support for various Rx operators
 h2. Legend
 
 |_. Status |_. Meaning |
-|(im). IM | *Implemented* |
+|(im). IM | *Implemented* including unit tests |
 |(pa). PA | *Partial* implemented with working examples, but may not function correctly on onError/onComplete or on thrown errors |
 |(ft). FT | *Future* planned but not yet implemented |
 |(ns). NS | *Not supported* due to not being applicable to the platform |
