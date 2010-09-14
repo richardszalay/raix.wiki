@@ -45,10 +45,12 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[lastOrDefault]] | Emits the last item from a source sequence or a default value if the sequence is empty |
 | [[single]] | Emits the only item from a source sequence |
 | [[singleOrDefault]] | Emits the only item from a source sequence or a default value if the sequence is empty |
-| [[skip]] | Ignores a set number or values from the start of the source sequence |
+| [[skip]] | Ignores a set number of values from the start of the source sequence |
+| [[skipLast]] | Ignores a set number of values from the end of the source sequence |
 | [[skipUntil]] | Ignores values from a source sequence until a value is received from a specified sequence |
 | [[skipWhile]] | Ignores values from a source sequence until a condition is no longer met |
 | [[take]] | Takes only the first set number of values from a source sequence |
+| [[takeLast]] | Takes only the last set number of values from a source sequence |
 | [[takeUntil]] | Takes values from a source sequence until a value is received from a specified sequence |
 | [[takeWhile]] | Takes values from a source sequence until a condition is no longer met |
 | [[toAsync]] | |
@@ -58,6 +60,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[selectMany]] | Starts a new sequence for every value in the source sequence and merges their values |
 | [[bufferWithCount]] | Emits the values from a source sequence in groups of a specific size |
 | [[bufferWithTime]] | Emits the values from a source sequence in groups on a time interval |
+| [[sample]] | Emits the latest value on a time interval from a source sequence |
 |_\2. Calculations |
 | [[aggregate]] | Runs calculation functions over every value in the source sequence and emits the final result |
 | [[count]] | Returns the number of elements in the source sequence |
