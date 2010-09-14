@@ -1,0 +1,36 @@
+Takes only the last set number of values from a source sequence
+
+pre. function takeLast(count : uint)
+
+h3. Remarks
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence errors when the source sequences errors
+
+h3. Marble Diagrams
+
+pre. xs  --o--o--o--o--/
+      0  1  2  3  |
+                  |
+ys  --------------o-o-o-/
+                  1 2 3
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>Observable.range(0, 5)
+    .takeLast(3)
+    .subscribeFunc(function(value : int) : void
+    {
+        trace(value);
+    });
+
+    // Trace output is:
+    // 2
+    // 3
+    // 4
+</code></pre>
