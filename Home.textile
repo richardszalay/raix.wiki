@@ -7,6 +7,7 @@ Common annoyances like cleanup and the merging or chaining of multiple asynchron
 h3. Getting Started
 
 * [[About RxAs]]
+* "Download RxAs":http://github.com/richardszalay/rxas/downloads
 * [[Overview]]
 * [[Reference|Operators]] ([[Documentation Format]])
 * [[API differences from Rx.NET|Changes from Rx]]
