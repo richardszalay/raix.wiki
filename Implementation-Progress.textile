@@ -43,6 +43,7 @@ h2. Operator Support
 | delay |(pa). PA | |
 | delayUntil |(ft). FT | |
 | dematerialize |(im). IM | |
+| distinctUntilChanged |(im). IM | |
 | doAction |(ft). FT | |
 | finallyAction |(ft). FT | |
 | first |(im). IM | |
