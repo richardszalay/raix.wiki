@@ -1,6 +1,6 @@
 Runs a specific sequence when an error occurs, and prevents the original error message from being emitted
 
-pre. function catchError(second : IObservable.<sourceType>) : IObservable.<sourceType>
+pre. function catchError(second : IObservable.<sourceValueClass>) : IObservable.<sourceValueClass>
 
 Where _second_ is the observable sequence to subscribe to when an error in the source sequence occurs.
 
@@ -34,7 +34,7 @@ ys    ──o─────o─────/
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
