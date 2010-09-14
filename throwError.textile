@@ -12,8 +12,9 @@ The returned sequence raises an error immediately after subscription
 
 h3. Marble Diagrams
 
-pre. --------x---
-      error   
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble). ─x
 
 h3. Return Value
 
