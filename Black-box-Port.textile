@@ -1,0 +1,7 @@
+The Rx project has an [[End User License Agreement|External Resources]] for that specifies that the licensee may not:
+
+bq. reverse engineer, decompile or disassemble the software, except and only to the extent that applicable law expressly permits, despite this limitation;
+
+In order to comply with this RxAs is being developed based only on documentation, public APIs, forums, videos, and custom unit tests. This process is called black-box porting.
+
+Where possible, each [operators|operator] will have it's own wiki page that will describe the functionality implemented as well as a source for where this information was found. Any custom unit tests written to prove functionality in the original framework will be included in the master repository.
