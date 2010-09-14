@@ -41,4 +41,4 @@ h2. Examples
 // Trace output is:
 // (After the next frame)
 // 500
-// Completed
+// Completed</code></pre>
