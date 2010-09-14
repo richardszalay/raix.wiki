@@ -1,6 +1,6 @@
 Emits the first value from a source sequence as long it is the only value in the sequence. Emits the default value if the sequence is empty.
 
-pre. function singleOrDefault() : IObservable
+pre. function singleOrDefault() : IObservable.<sourceValueClass>
 
 h3. Remarks
 
@@ -38,7 +38,7 @@ ys  ─────────────x
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
