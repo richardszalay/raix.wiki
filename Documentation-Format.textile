@@ -14,16 +14,18 @@ h2. Marble Diagrams
 
 Marble diagrams is a way of visually representing reactive (asynchronous) data streams. To my knowledge, it was invented by the Rx team at Microsoft.
 
-In a marble diagram, the X axis (left to right) represents time. Each horizontal line represents a subscription to a source sequence, and vertical lines represent the effect one sequence has on another.
+For more information on how to read marble diagrams, see [[Marble Diagrams]].
 
-The bottom-most line always represents the output of the sequence. That is, what your code will see if you subscribe to the operator in question. Sometimes there is only one line ([[interval]]). When there is two ([[skip]], [[take]]) it usually is for an operator that changes another sequence.
+h2. Scheduler
 
-... TODO
+If the operator uses a scheduler, this section describes what it is used for and which scheduler is used by default.
+
+If you are new to the framework you can ignore them; all operators that use schedulers accept them as optional arguments and will use a default.
 
 h2. Return Value
 
-TODO
+Describes the return value, usually in the "generic" format @IObservable.<type>@ where _type_ is the type of values that the observable will send to _onNext_.
 
 h2. Examples
 
-TODO
+One or more example uses of the operator. Some examples are real life scenarios, but most try to only use the more common (and less complex) operators in order to keep things simple.
