@@ -12,7 +12,7 @@ h3. Marble Diagrams
 
 <style type="text/css">pre.marble { line-height: 110% !important; }</style>
 
-pre(marble). n = count
+pre(marble).. n = count
 
 xs  ──o──o─────o──o──o──/
                   │  │
