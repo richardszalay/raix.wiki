@@ -1,4 +1,4 @@
-The RxAs team is [[Join the RxAs team|looking for members]]!
+The RxAs team is [[looking for members|Join the RxAs team]]!
 
 RxAs is a functional, composable, API for AS3 that simplifies development of asynchronous workflows and data.
 
