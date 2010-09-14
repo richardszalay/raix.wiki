@@ -4,11 +4,11 @@ pre. static function contains(value : Object, comparer : Function = null)
 
 _value_ is the value to compare
 
-_comparer_ is @function(valueA : sourceType, valueB : sourceType) : Boolean@
+_comparer_ is @function(valueA : sourceValueClass, valueB : sourceValueClass) : Boolean@
 
 OR
 
-_comparer_ is @function(valueA : sourceType, valueB : sourceType) : int@
+_comparer_ is @function(valueA : sourceValueClass, valueB : sourceValueClass) : int@
 
 h3. Remarks
 
