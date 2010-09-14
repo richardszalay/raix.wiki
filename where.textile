@@ -32,7 +32,7 @@ h3. Return Value
 h2. Examples
 
 <pre><code>var source : IObservable = Observable.range(0, 10)
-    .where(function(v:int) : Boolean { return v > 5);
+    .where(function(v:int) : Boolean { return v > 5; });
 
 source.subscribe(function(value : int) : void
     {
