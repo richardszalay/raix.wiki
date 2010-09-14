@@ -1,0 +1,35 @@
+Ignores a set number or values from the start of the source sequence
+
+pre. function skip(count : uint)
+
+h3. Remarks
+
+The returned sequence completes when the source sequence completes
+
+The returned sequence errors when the source sequences errors
+
+h3. Marble Diagrams
+
+pre. xs  --o--o--o--o--o--/
+               |  |  |
+      0  1  n  |  |  |
+               |  |  |
+ys  -----------o--o--/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>Observable.range(0, 5)
+    .skip(3)
+    .subscribeFunc(function(value : int) : void
+    {
+        trace(value);
+    });
+
+    // Trace output is:
+    // 3
+    // 4
+</code></pre>
