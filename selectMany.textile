@@ -52,7 +52,7 @@ h2. Examples
 
 <pre><code>Observable.range(0, 5)
     .selectMany(function(v:int) : IObservable { return Observable.range(v, 2); })
-    .subscribeFunc(
+    .subscribe(
         function(value : String) : void { trace(value); },
         function():void { trace("Completed"); }
     );
