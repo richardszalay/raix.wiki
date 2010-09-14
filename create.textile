@@ -1,5 +1,3 @@
-_In progress_
-
 Creates a custom observable sequence
 
 @static function create(type : Class, subscribeFunc : Function) : IObservable.<type>@
@@ -11,3 +9,37 @@ h2. Remarks
 When the sequence is subscribed to, subscribeFunc will be called with the observer being subscribed to. The function may call any combination of onNext, onComplete and onError at any point (even asynchronously). However, out of order calls (eg. onComplete -> onNext) will be ignored.
 
 When the sequence completes, errors or is unsubscribed from, the function returned by _subscribeFunc_ will be called.
+
+If _subscribeFunc_ returns null, an _ArgumentError_ will be thrown. If there is no functionality to cleanup, consider using _createWithCancelable_ and returning _Cancelable.empty_.
+
+The sequence completes when _subscribeFunc_ calls _onCompleted_ on the _IObservable_ passed to it
+
+The sequence errors when _subscribeFunc_ calls _onError_ on the _IObservable_ passed to it
+
+h3. Return Value
+
+@IObservable.<type>@
+
+h2. Examples
+
+<pre><code>var source : IObservable = Observable.create(int, 
+    function(observer : IObserver) : Function
+    {
+        observer.onNext(0);
+        observer.onNext(1);
+        observer.onNext(2);
+        observer.onCompleted();
+    });
+
+source.subscribe(
+    function(value : int) : void { trace(value; },
+    function() : void { trace("Completed!"); }
+);
+
+// Trace output:
+// 0
+// 1
+// 2
+// Completed!
+
+</code></pre>
