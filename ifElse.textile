@@ -1,0 +1,66 @@
+Defers selection of one of two sequences until the sequence is subscribed to 
+
+@function defer(valueClass : Class, predicate : Function, ifTrue : IObservable, ifFalse : IObservable) : IObservable.<valueClass>@
+
+Where _predicate_ is @function () : Boolean@
+
+h2. Remarks
+
+When a new subscription occurs, _predicate_ will be called with no arguments. If _predicate_ returns true, the _ifTrue_ sequence will be subscribed to, otherwise the _ifFalse_ sequence will be subscribed to.
+
+The returned sequence completes when the approprate sequence (_ifTrue_ or _ifFalse_) completes.
+
+The returned sequence errors if the source sequence errors or if _predicate_ throws an error
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. p() = predicate
+
+xs     ─┐
+       p()
+       true
+ifTrue  └───o─────o──/
+            │     │  │
+zs     ─────o─────o──/
+
+xs     ─┐
+       p()
+       false
+ifFalse  └───o─────o──/
+            │     │  │
+zs     ─────o─────o──/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var toggle : Boolean = false;
+
+var source : IObservable = Observable.defer(int, function() : IObservable
+    {
+        toggle = !toggle;
+
+        return toggle;
+    }, Observable.value(50), Observable.value(100));
+
+var observer : IObserver = Observer.create(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); }
+    );
+
+source.subscribeWith(observer);
+source.subscribeWith(observer);
+source.subscribeWith(observer);
+
+    // Trace output is:
+    // 50
+    // Completed
+    // 100
+    // Completed
+    // 50
+    // Completed
+</code></pre>
