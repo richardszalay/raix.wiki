@@ -1,19 +1,19 @@
 Converts a function into an observable sequence
 
-pre. static function toAsync(action : Function, type : Class = null, 
+pre. static function toAsync(action : Function, valueClass : Class = null, 
     scheduler : IScheduler = null) : Function
 
-Where _action_ is @function(... any) : type@
+Where _action_ is @function(... any) : valueClass@
 
-Where _type_ is the type of the value returned by _action_, or _null_ if no value is returned (void).
+Where _valueClass_ is the class of the value returned by _action_, or _null_ if no value is returned (void).
 
 h2. Remarks
 
 _toAsync_ can be thought of as a _callLater_ equivalent, except the return value of the function is accessible.
 
-The return value accepts the same arguments as _action_ but returns an observable sequence (of _type_) that can be subscribed to. Subscribing to the returned sequence calls the original _action_ with the argument specified and emits the return value of the function as a value and then completes.
+The return value accepts the same arguments as _action_ but returns an observable sequence (of _valueClass_) that can be subscribed to. Subscribing to the returned sequence calls the original _action_ with the argument specified and emits the return value of the function as a value and then completes.
 
-If _type_ is null, no value will be emitted but the sequence will still complete after the function is executed.
+If _valueClass_ is null, no value will be emitted but the sequence will still complete after the function is executed.
 
 h3. Scheduling
 
