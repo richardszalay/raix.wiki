@@ -50,7 +50,7 @@ h2. Examples
         Observable.range(20, 3),
         Observable.range(50, 3)
     ])
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
@@ -73,7 +73,7 @@ h2. Examples
         Observable.throwError(new Error("Oh no!")),
         Observable.range(50, 3)
     ])
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); },
         function(e:Error) : void { trace(e.message); }
