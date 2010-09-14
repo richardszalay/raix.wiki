@@ -1,0 +1,43 @@
+Restricts how often values from a source sequence will be accepted from a source to prevent an overload.
+
+pre. function throttle(dueTimeMs : uint) : IObservable
+
+h3. Remarks
+
+Only the first value in every _dueTimeMs_ milliseconds window will be allowed through.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence errors when the source sequences errors.
+
+h3. Marble Diagrams
+
+pre. xs = source
+ys = output
+
+pre. xs  --o--o--o--o--o-oo-o------/
+      |           |           |
+      | dueTimeMs | dueTimeMs |
+      |-----------|-----------|
+      |           |           |
+ys  --o-----------o-----------/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var source : IObservable = Observable.interval(500)
+    .throttle(1000);
+
+source.subscribe(function(value : int) : void
+    {
+        trace(value);
+    });
+
+// Trace output is:
+// 0 (at 500ms from start)
+// 2 (at 1500ms from start)
+// 4 (at 2500ms from start)
+</code></pre>
