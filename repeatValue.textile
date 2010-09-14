@@ -1,9 +1,9 @@
 Repeats a value a specification number of times
 
-<pre><code>static function repeatValue(value : Object, type : Class, repeatCount : uint = 0, 
-    scheduler : IScheduler = null) : IObservable.<sourceType></code></pre>
+<pre><code>static function repeatValue(value : Object, valueClass : Class, repeatCount : uint = 0, 
+    scheduler : IScheduler = null) : IObservable.<valueClass></code></pre>
 
-Where _value_ is of type _type_.
+Where _value_ is of type _valueClass_.
 
 Where _repeatCount_ is the number of times to repeat (after the initial subscription), or 0 to repeat indefinitely.
 
@@ -33,7 +33,7 @@ Unless specification, @Scheduler.synchronous@ will be used to schedule repeats
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
