@@ -1,0 +1,39 @@
+pre.. static function throwError(error : Error, observableType : Class = null)
+
+h2. Overview
+
+Creates an observable sequence that immediately raises an error when subscribed to.
+
+If specified, the observable sequence will be of type _observableType_. Otherwise, the sequence will be of type _Object_.
+
+h3. Marble Diagrams
+
+pre. --------x---
+      error   
+
+h3. Remarks
+
+The returned sequence does not complete
+
+The returned sequence raises an error immediately after subscription
+
+h3. Return Value
+
+@IObservable.<observableType>@
+
+or
+
+@IObservable.<Object>@
+
+h2. Examples
+
+<pre><code>Observable.throwError(new Error("Something went wrong!"))
+    .subscribeFunc(
+        null,
+        null,
+        function(e:Error):void { trace(e.message); }
+    );
+
+    // Trace output is:
+    // Something went wrong!
+</code></pre>
