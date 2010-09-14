@@ -1,8 +1,8 @@
 Takes values from a source sequence until a condition is no longer met
 
-pre. function takeWhile(predicate : Function)
+pre. function takeWhile(predicate : Function) : IObservable.<sourceValueClass>
 
-_predicate_ is @function(value : sourceType) : Boolean@
+_predicate_ is @function(value : sourceValueClass) : Boolean@
 
 h3. Remarks
 
