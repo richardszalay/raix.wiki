@@ -39,32 +39,31 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[ofType]] | Filters out values from a source sequence that are not of a specific type |
 | [[throttle]] | How often values from a source sequence will be accepted from a source to prevent an overload |
 | [[delay]] | Delays values from a source sequence for a specified amount of time |
-| [[delayUntil]] |
-| [[first]] |
-| [[firstOrDefault]] |
-| [[last]] |
-| [[lastOrDefault]] |
-| [[single]] |
-| [[singleOrDefault]] |
-| [[skip]] |
-| [[skipUntil]] |
-| [[skipWhile]] |
-| [[take]] |
-| [[takeUntil]] |
-| [[takeWhile]] |
-| [[toAsync]] |
+| [[first]] | Emits the first item from a source sequence |
+| [[firstOrDefault]] | Emits the first item from a source sequence or a default value if the sequence is empty |
+| [[last]] | Emits the last item from a source sequence |
+| [[lastOrDefault]] | Emits the last item from a source sequence or a default value if the sequence is empty |
+| [[single]] | Emits the only item from a source sequence |
+| [[singleOrDefault]] | Emits the only item from a source sequence or a default value if the sequence is empty |
+| [[skip]] | Ignores a set number or values from the start of the source sequence |
+| [[skipUntil]] | Ignores values from a source sequence until a value is received from a specified sequence |
+| [[skipWhile]] | Ignores values from a source sequence until a condition is no longer met |
+| [[take]] | Takes only the first set number of values from a source sequence |
+| [[takeUntil]] | Takes values from a source sequence until a value is received from a specified sequence |
+| [[takeWhile]] | Takes values from a source sequence until a condition is no longer met |
+| [[toAsync]] | 
 |_\2. Mutations |
-| [[cast]] |
-| [[select]] |
-| [[selectMany]] |
-| [[bufferWithCount]] |
-| [[bufferWithTime]] |
+| [[cast]] | Forces values from a source sequence to be of a specific type |
+| [[select]] | Maps the values from a source sequence through a function to change their value |
+| [[selectMany]] | Starts a new sequence for every value in the source sequence and merges their values |
+| [[bufferWithCount]] | Emits the values from a source sequence in groups of a specific size |
+| [[bufferWithTime]] | Emits the values from a source sequence in groups on a time interval |
 |_\2. Calculations |
-| [[aggregate]] |
-| [[count]] |
-| [[scan]] |
-| [[sum]] |
-| [[average]] |
+| [[aggregate]] | Runs calculation functions over every value in the source sequence and emits the final result |
+| [[count]] | Returns the number of elements in the source sequence |
+| [[scan]] | Runs calculation functions over every value in the source sequence and emits the value as it is calculated |
+| [[sum]] | Returns the summed value of all the elements in the source sequence |
+| [[average]] | Returns the average value of all the elements in the source sequence |
 |_\2. Merge multiple |
 | [[combineLatest]] |
 | [[concat]] |
