@@ -1,0 +1,3 @@
+Found a bug? Got feedback on documentation, APIs or anything else? Head on over to the "Issues register":http://github.com/richardszalay/rxas/issues
+
+All and any feedback is highly appreciated.
