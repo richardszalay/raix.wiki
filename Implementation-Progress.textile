@@ -35,7 +35,7 @@ h2. Operator Support
 | bufferWithCount |(im). IM | |
 | bufferWithTime |(ft). FT | |
 | cast |(im). IM | |
-| catchError |(ft). FT | |
+| catchError |(ft). FT | **catch** is a reserved keyword in AS3 |
 | combineLatest |(ft). FT | |
 | contains |(im). IM | |
 | concat |(pa). PA | |
@@ -44,8 +44,8 @@ h2. Operator Support
 | delayUntil |(ft). FT | |
 | dematerialize |(im). IM | |
 | distinctUntilChanged |(im). IM | |
-| doAction |(ft). FT | |
-| finallyAction |(ft). FT | |
+| doAction |(ft). FT | **do** is a reserved keyword in AS3 |
+| finallyAction |(ft). FT | **finally** is a reserved keyword in AS3 |
 | first |(im). IM | |
 | firstOrDefault |(im). IM | |
 | forkJoin |(ft). FT | |
