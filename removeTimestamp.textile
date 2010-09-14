@@ -1,0 +1,32 @@
+Removed the TimeStamped wrapper created by a call to timestamp.
+
+pre. function removeTimestamp(type : Class) : IObservable
+
+h2. Remarks
+
+Will the an ArgumentException if the source sequence does not have a type class of _TimeStamped_.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence raises an error if the source sequence raises an error.
+
+h3. Return Value
+
+@IObservable.<type>@
+
+h2. Examples
+
+<pre><code>Observable.range(0, 3)
+    .timestamp()
+    .removeTimestamp()
+    .subscribe(
+        function(x : int) : void { trace(x.toString()); }
+    );
+
+    // Trace output is:
+    // 0
+    // 1
+    // 2
+    // 3
+    // ...
+</code></pre>
