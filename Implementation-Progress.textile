@@ -43,7 +43,7 @@ table(ops).
 | all |(im). IM | |
 | asObservable |(im). IM | |
 | aggregate |(im). IM | |
-| and |(ft). FT | |
+| and |(im). IM | |
 | bufferWithCount |(im). IM | |
 | bufferWithTime |(im). IM | |
 | cast |(im). IM | |
@@ -64,7 +64,7 @@ table(ops).
 | first |(im). IM | A non-blocking equivalent |
 | firstOrDefault |(im). IM | A non-blocking equivalent |
 | forkJoin |(ft). FT | |
-| join |(ft). FT | |
+| join |(im). IM | |
 | last |(im). IM | A non-blocking equivalent |
 | lastOrDefault |(im). IM | A non-blocking equivalent |
 | latest |(ns). NS | Returning IEnumerable would require blocking which is not possible |
