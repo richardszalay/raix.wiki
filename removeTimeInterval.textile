@@ -1,0 +1,32 @@
+Removed the TimeInterval wrapper created by a call to timeInterval.
+
+pre. function removeTimeInterval(type : Class) : IObservable
+
+h2. Remarks
+
+Will the an ArgumentException if the source sequence does not have a type class of _TimeInterval_.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence raises an error if the source sequence raises an error.
+
+h3. Return Value
+
+@IObservable.<type>@
+
+h2. Examples
+
+<pre><code>Observable.range(0, 3)
+    .timeInterval()
+    .removeTimeInterval()
+    .subscribeFunc(
+        function(x : int) : void { trace(x.interval.toString()); }
+    );
+
+    // Trace output is:
+    // 0
+    // 1
+    // 2
+    // 3
+    // ...
+</code></pre>
