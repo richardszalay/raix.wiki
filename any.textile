@@ -18,6 +18,10 @@ The returned sequence errors when the source sequences errors or when _predicate
 
 h3. Marble Diagrams
 
+pre. xs = source
+ys = output
+f(x) = predicate
+
 pre. xs  --o-----o-----o-----o-
       |     |     |     |
      f(x)  f(x)  f(x)  f(x)
