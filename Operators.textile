@@ -31,6 +31,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[never]] | Creates a sequence that never interacts with observers |
 | [[start]] | Creates a sequence based on a call to a function |
 | [[defer]] | Defers selection of a sequence until the sequence is subscribed to |
+| [[ifElse]] | Defers selection of one of two sequences until the sequence is subscribed to |
 | [[asObservable]] | Hides the source sequence so it cannot be cast back to it's concrete implementation |
 |_\2. Filters |
 | [[any]] | Determines if the source sequence contains a value that satisfies a condition |
