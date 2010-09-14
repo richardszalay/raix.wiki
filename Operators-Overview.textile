@@ -38,7 +38,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[ofType]] | Filters out values from a source sequence that are not of a specific type |
 | [[throttle]] | How often values from a source sequence will be accepted from a source to prevent an overload |
 | [[delay]] | Delays values from a source sequence for a specified amount of time |
-| [[delayUntil]] | 
+| [[delayUntil]] |
 | [[first]] |
 | [[firstOrDefault]] |
 | [[last]] |
