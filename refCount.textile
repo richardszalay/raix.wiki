@@ -1,0 +1,64 @@
+Automatically connects to (and disconnects from) an _IConnectableObservable_ depending on the number of subscribers.
+
+@function IConnectableObservable.refCount() : IObservable@
+
+h2. Remarks
+
+Connects to the source sequence when the first observer subscribes to the returned _IObservable_, and disconnects from the source sequence when the last observer is removed.
+
+The sequence completes with the source sequence completes.
+
+The sequence errors with the source sequence errors
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. source   = a cold observable
+publish  = the publish sequence (when connected)
+o1,o2,o3 = observers
+
+source      ──o─────o───o─  ──o─────o───o──/
+              │     │   │     │     │   │  │
+refCount    ──o─────o───o─  ──o─────o───o──/
+              │     ├┐  │     │     │   │
+o1          ──o─────o│─ │     │     │   │
+                    ┌┘  │     │     │   │
+o2                 ─o───o─    │     │   │
+                              │     │   │
+o3                          ──o─────o───o──/
+
+# _o1_ subscribes to the refCount sequence, causing a connection to the source sequence
+# _o2_ subscribes shortly after the first value
+# _o1_ cancels its subscription shortly after the second value
+# _o2_ cancels its subscription shortly after the third value. As there are no subscriptions left, the subscription to the source sequence is canceled
+# _o3_ subscribes to the refCount sequence, causing a _new_ connection to the source sequence
+
+h2. Examples
+
+<pre><code>var obs : IObservable = Observable.range(1, 10, Scheduler.asynchronous)
+    .publish().refCount();
+
+    obs.take(4)
+        .subscribeFunc(
+            function(v:int):void { trace("Observer A: " + i.toString()); },
+            function():void { trace("Observer A: Completed"); }
+        );
+
+    obs.skip(2).take(3)
+        .subscribeFunc(
+            function(v:int):void { trace("Observer B: " + i.toString()); },
+            function():void { trace("Observer B: Completed"); }
+        );
+
+    // Output:
+    // Observer A: 0
+    // Observer A: 1
+    // Observer A: 2
+    // Observer B: 2
+    // Observer A: 3
+    // Observer A: Completed
+    // Observer B: 3
+    // Observer B: 4
+    // Observer B: Completed
+</pre></code>
