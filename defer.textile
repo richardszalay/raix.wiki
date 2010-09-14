@@ -1,8 +1,9 @@
 Defers selection of a sequence until the sequence is subscribed to 
 
-@function defer(type : Class, observableFactory:Function) : IObservable.<type>@
+pre. static function defer(valueClass : Class, 
+    observableFactory:Function) : IObservable.<valueClass>
 
-Where _observableFactory_ is @function () : IObservable.<type>@
+Where _observableFactory_ is @function () : IObservable.<valueClass>@
 
 h2. Remarks
 
@@ -22,7 +23,7 @@ zs ─────o─────o──/
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
