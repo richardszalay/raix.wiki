@@ -1,9 +1,9 @@
 Allows custom code to be run when messages arrive without affecting the observer.
 
 pre. function doNext(nextAction:Function = null, completedAction:Function = null, 
-    errorAction:Function = null) : IObservable.<sourceType>
+    errorAction:Function = null) : IObservable.<sourceValueClass>
 
-Where _nextAction_ is @function (value : sourceType) : void@
+Where _nextAction_ is @function (value : sourceValueClass) : void@
 
 Where _completedAction_ is @function () : void@
 
@@ -41,7 +41,7 @@ Unless specified, @Scheduler.synchronous@ will be used to schedule the subscript
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
