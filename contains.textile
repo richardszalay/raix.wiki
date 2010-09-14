@@ -26,40 +26,42 @@ The returned sequence errors when the source sequences errors or when _comparer_
 
 h3. Marble Diagrams
 
-pre. xs = source
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs = source
 ys = output
 f(x) = comparer
 "==" = values are equal
 "!=" = values are not equal
 
-pre. xs  --o-----o-----o-----o-
-      |     |     |     |
+xs  ──o─────o─────o─────o
+      │     │     │     │
      f(x)  f(x)  f(x)  f(x)
      false false false true
-                        |
-ys  --------------------o/
+                        │
+ys  ────────────────────o/
                       true
 
-pre. xs  --o-----o-----o-----/-
-      |     |     |     |
-     f(x)  f(x)  f(x)   |
-     false false false  |
-                        |
-ys  --------------------o/
+xs  ──o─────o─────o─────/
+      │     │     │     │
+     f(x)  f(x)  f(x)   │
+     false false false  │
+                        │
+ys  ────────────────────o/
                       false
 
-pre. xs  --o-----o-----o-----o-
-      |     |     |     |
+xs  ──o─────o─────o─────o
+      │     │     │     │
       !=    !=    !=    ==
-                        |
-ys  --------------------o/
+                        │
+ys  ────────────────────o/
                       true
 
-pre. xs  --o-----o-----o-----/-
-      |     |     |     |
-      !=    !=    !=    |
-                        |
-ys  --------------------o/
+xs  ──o─────o─────o─────/
+      │     │     │     │
+      !=    !=    !=    │
+                        │
+ys  ────────────────────o/
                       false
 
 h3. Return Value
@@ -70,7 +72,10 @@ h2. Examples
 
 <pre><code>var source : IObservable = Observable.range(0, 10);
 
-source.contains("5", function(a : int, b : int) : Boolean { return a.toString() == b.toString(); })
+source.contains("5", function(a : int, b : int) : Boolean
+    {
+        return a.toString() == b.toString();
+    })
     .subscribe(function(contained : Boolean) : void
     {
         if (contained)
@@ -109,3 +114,4 @@ source
         }
     });
 </code></pre>
+
