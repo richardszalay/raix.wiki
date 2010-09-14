@@ -1,6 +1,7 @@
 Emits the specified values at the start of a sequence
 
-pre. function startWith(values : Array, scheduler : IScheduler = null) : IObservable
+pre. function startWith(values : Array.<sourceValueClass>, 
+    scheduler : IScheduler = null) : IObservable.<sourceValueClass>
 
 Where _values_ is an array of the values to emit at the start of the sequence.
 
@@ -26,7 +27,7 @@ Unless specified, this operator uses @Scheduler.defaultScheduler@ to schedule ea
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
