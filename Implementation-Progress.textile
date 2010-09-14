@@ -1,0 +1,88 @@
+This page outlines the current level of support for various Rx operators
+
+h2. Legend
+
+|._ Status |._ Meaning
+| IM | *Implemented*
+| PA | *Partial* implemented with working examples, but may not function correctly on onError/onComplete or on thrown errors
+| FT | *Future* planned but not yet implemented
+| NS | *Not supported* due to not being applicable to the platform
+| IQ | *Information required* before it can be considered for implementation
+
+h2. Initialiser Support
+
+|_. Initialiser |_. Status |_. Notes 
+| empty | FT
+| fromEvent | PA | Signature changed to match addEventListener
+| fromAsyncPattern | IQ | Considering the best equivalent
+| generate | FT
+| interval | PA
+| range | FT
+| timer | FT
+
+h2. Operator Support
+
+|_. Operator |_. Status |_. Notes 
+| asObservable | FT
+| aggregate | FT
+| amb
+| and
+| asynchronous
+| bufferWithCount
+| bufferWithTime
+| catchError
+| combineLatest
+| contains
+| concat
+| count
+| defer
+| delay
+| delayUntil
+| dematerialize
+| doAction
+| finallyAction
+| first
+| firstOrDefault
+| forkJoin
+| fromAsyncPattern
+| distinctUntilChanged
+| join
+| last
+| lastOrDefault
+| latest
+| latestValue
+| let
+| materialize
+| merge
+| mostRecent
+| mostRecentValue
+| observeOn
+| onErrorResumeNext
+| prune
+| publish
+| repeatValue
+| repeat
+| replay
+| retry
+| returnValue
+| select
+| selectMany
+| single
+| singleOrDefault
+| skip
+| skipUntil
+| skipWhile
+| start
+| sum
+| take
+| takeUntil
+| takeWhile
+| throttle
+| throwError
+| timeInterval
+| timeout
+| timestamp
+| toAsync
+| using
+| where
+| zip
