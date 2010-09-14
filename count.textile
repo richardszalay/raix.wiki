@@ -37,7 +37,7 @@ h2. Examples
 
 <pre><code>Observable.range(10, 5)
     .count()
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
@@ -51,7 +51,7 @@ h2. Examples
 Observable.range(1, 50)
     .where(function(x:int):Boolean { return (x % 2) == 0; })
     .count()
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
