@@ -12,15 +12,17 @@ The returned sequence errors when the source sequences errors.
 
 h3. Marble Diagrams
 
-pre. xs = source
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs = source
 ys = output
 
-pre. xs  --o--o--o--o--o-oo-o------/
-      |           |           |
-      | dueTimeMs | dueTimeMs |
-      |-----------|-----------|
-      |           |           |
-ys  --o-----------o-----------/
+xs  ──o──o──o──o──o─oo─o──────/
+      │           │           │
+      │ dueTimeMs │ dueTimeMs │
+      │───────────│───────────│
+      │           │           │
+ys  ──o───────────o───────────/
 
 h3. Scheduling
 
