@@ -15,12 +15,13 @@ h2. Initialiser Support
 
 |_. Initialiser |_. Status |_. Notes |
 | empty |(ft). FT | |
-| fromEvent |(pa). PA | Signature changed to match addEventListener |
+| fromEvent |(im). IM | Signature changed to match addEventListener |
 | fromAsyncPattern |(iq). IQ | Considering the best equivalent |
 | generate |(ft). FT | |
 | interval |(pa). PA | |
 | range |(ft). FT | |
 | timer |(ft). FT | |
+| never |(im). IM | |
 
 h2. Operator Support
 
