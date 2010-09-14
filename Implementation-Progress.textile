@@ -55,7 +55,7 @@ h2. Operator Support
 | latest |(ft). FT | |
 | latestValue |(ft). FT | |
 | let |(pa). PA | |
-| materialize |(ft). FT | |
+| materialize |(im). IM | |
 | merge |(ft). FT | |
 | mostRecent |(ft). FT | |
 | mostRecentValue |(ft). FT | |
