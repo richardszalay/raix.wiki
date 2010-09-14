@@ -88,7 +88,7 @@ table(ops).
 | singleOrDefault |(im). IM | |
 | skip |(im). IM | |
 | skipUntil |(im). IM | |
-| skipWhile |(ft). FT | |
+| skipWhile |(im). IM | |
 | start |(ft). FT | |
 | startWith |(ft). FT | |
 | sum |(ft). FT | |
@@ -97,7 +97,7 @@ table(ops).
 | takeWhile |(im). IM | |
 | throttle |(im). IM | |
 | timeInterval |(im). IM | |
-| timeout |(ft). FT | |
+| timeout |(im). IM | |
 | timestamp |(im). IM | |
 | toAsync |(iq). IQ | Potentially just it through an alternate scheduler |
 | using |(iq). IQ | Is this applicable with the absence of IDisposable in AS3? |
