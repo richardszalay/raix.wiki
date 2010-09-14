@@ -1,7 +1,6 @@
 Creates an observable sequence that loads and parses XML
 
-pre.. static function urlLoader(request:URLRequest, 
-    loaderContext:LoaderContext = null) : IObservable.<XML>
+pre.. static function xml(request:URLRequest, loaderContext:LoaderContext = null) : IObservable.<XML>
 
 h3. Remarks
 
