@@ -1,0 +1,13 @@
+_In progress_
+
+Creates a custom observable sequence
+
+@static function create(type : Class, subscribeFunc : Function) : IObservable.<type>@
+
+Where _subscribeFunc_ is @function (observer : IObserver) : Function@
+
+h2. Remarks
+
+When the sequence is subscribed to, subscribeFunc will be called with the observer being subscribed to. The function may call any combination of onNext, onComplete and onError at any point (even asynchronously). However, out of order calls (eg. onComplete -> onNext) will be ignored.
+
+When the sequence completes, errors or is unsubscribed from, the function returned by _subscribeFunc_ will be called.
