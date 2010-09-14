@@ -1,4 +1,4 @@
-Creates a connectable sequence that can be shared by multiple obvservers
+Creates a connectable sequence that can be shared by multiple observers
 
 @function publish() : IConnectableObservable@
 
