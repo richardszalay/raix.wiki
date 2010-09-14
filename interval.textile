@@ -1,20 +1,18 @@
-pre.. static function interval(intervalMs : uint, scheduler : IScheduler = null)
-
-h2. Overview
-
 Creates an unending observable sequence of integers that are incremented at _intervalMs_ (in milliseconds).
 
-h3. Marble Diagrams
-
-pre. |intervalMs|intervalMs|intervalMs|
------------o----------o----------o----------o-->
-           0          1          2          ∞
+pre.. static function interval(intervalMs : uint, scheduler : IScheduler = null)
 
 h3. Remarks
 
 The returned sequence does not complete
 
 The returned sequence does not error
+
+h3. Marble Diagrams
+
+pre. |intervalMs|intervalMs|intervalMs|
+-----------o----------o----------o----------o-->
+           0          1          2          ∞
 
 h3. Scheduling
 
