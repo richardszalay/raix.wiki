@@ -1,0 +1,28 @@
+Creates an observable sequence that loads the data from a URL
+
+pre.. static function urlLoader(request:URLRequest, dataFormat:String = text, 
+    loaderContext:LoaderContext = null) : IObservable.<Object>
+
+Where _dataFormat_ is a value of "flash.net.URLLoaderDataFormat":http://livedocs.adobe.com/flex/3/langref/flash/net/URLLoaderDataFormat.html
+
+h3. Remarks
+
+The returned sequence emits a value and completes after the URLLoader completes.
+
+The returned sequence returns an error if the URLLoader dispatches a SecurityErrorEvent.SECURITY_ERROR or IOErrorEvent.IO_ERROR event. These errors will be raised to onError as SecurityError and IOError respectively.
+
+h3. Return Value
+
+@IObservable.<Object>@
+
+h2. Examples
+
+<pre><code>Observable.urlLoader(new URLRequest("http://github.com/images/modules/header/logov3.png"))
+    .subscribe(function(data : Object) : void
+    {
+        trace("urlLoader complete.");
+    });
+
+    // Trace output is:
+    // urlLoader complete
+</code></pre>
