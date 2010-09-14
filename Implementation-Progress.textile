@@ -30,7 +30,7 @@ h2. Operator Support
 | aggregate |(ft). FT | |
 | amb |(ft). FT | |
 | and |(ft). FT | |
-| bufferWithCount |(pa). PA | |
+| bufferWithCount |(im). IM | |
 | bufferWithTime |(ft). FT | |
 | catchError |(ft). FT | |
 | combineLatest |(ft). FT | |
