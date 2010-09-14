@@ -41,7 +41,7 @@ h2. Operator Support
 | combineLatest |(ft). FT | |
 | contains |(im). IM | |
 | concat |(pa). PA | |
-| count |(ft). FT | |
+| count |(im). IM | |
 | delay |(pa). PA | |
 | delayUntil |(ft). FT | |
 | dematerialize |(im). IM | |
