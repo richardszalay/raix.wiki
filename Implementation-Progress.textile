@@ -42,7 +42,7 @@ table(ops).
 | any |(im). IM | |
 | all |(im). IM | |
 | asObservable |(im). IM | |
-| aggregate |(ft). FT | |
+| aggregate |(im). IM | |
 | and |(ft). FT | |
 | bufferWithCount |(im). IM | |
 | bufferWithTime |(pa). PA | |
@@ -84,6 +84,7 @@ table(ops).
 | replay |(ft). FT | |
 | retry |(ft). FT | |
 | returnValue |(im). IM | |
+| scan |(im). IM | |
 | select |(im). IM | |
 | selectMany |(im). IM | |
 | single |(im). IM | A non-blocking equivalent |
@@ -93,7 +94,7 @@ table(ops).
 | skipWhile |(im). IM | |
 | start |(ft). FT | |
 | startWith |(pa). PA | |
-| sum |(ft). FT | |
+| sum |(im). IM | |
 | take |(im). IM | |
 | takeUntil |(im). IM | |
 | takeWhile |(im). IM | |
