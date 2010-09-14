@@ -40,7 +40,6 @@ ys ──────────│
              │
 zs ──────────x
 
-
 h3. Return Value
 
 @IObservable.<sourceType>@
