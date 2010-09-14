@@ -1,6 +1,6 @@
 Outputs the original value wrapped in a TimeInterval object which adds the amount of time that passed since the previous value was emitted
 
-pre. function timeInterval(type : Class, scheduler : IScheduler) : IObservable
+pre. function timeInterval(type : Class, scheduler : IScheduler = null) : IObservable
 
 h2. Remarks
 
