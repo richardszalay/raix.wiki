@@ -10,7 +10,9 @@ The returned sequence does not raise errors
 
 h3. Marble Diagrams
 
-pre. ---------------------
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble). ─────────────────────
 
 h3. Return Value
 
