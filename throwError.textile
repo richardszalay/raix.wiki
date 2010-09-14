@@ -1,8 +1,8 @@
 Creates an observable sequence that immediately raises an error when subscribed to.
 
-pre. static function throwError(error : Error, observableType : Class = null)
+pre. static function throwError(error : Error, valueClass : Class = null)
 
-Where _observableType_ is the type of the observable sequence if specified. If not specified, the type will be Object.
+Where _valueClass_ is the type of the observable sequence if specified. If not specified, the type will be Object.
 
 h3. Remarks
 
@@ -18,7 +18,7 @@ pre(marble). ─x
 
 h3. Return Value
 
-@IObservable.<observableType>@
+@IObservable.<valueClass>@
 
 or
 
