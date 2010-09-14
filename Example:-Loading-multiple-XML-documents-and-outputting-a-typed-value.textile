@@ -15,13 +15,16 @@ pre.. <serverconfig>
 p. *product-categories.xml* contains the name of the product categories:
 
 pre.. <categories>
-    <category id=">Category 1</category>
+    <category id="1">Category 1</category>
+    <category id="2">Category 2</category>
 </categories>
 
 p. *products.xml* contains the name of the product categories:
 
-pre.. <categories>
-    <category id=">Category 1</category>
+pre.. <product>
+    <product categoryid="1">
+        <name>Product 1</name>
+    </product>
 </categories>
 
 h4. The issues
