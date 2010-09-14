@@ -1,0 +1,8 @@
+Creates a _plan_ from a _pattern_ (see [[join]] for more details)
+
+@function Pattern.then(selector : Function) : Plan@
+
+Where _selector_ is a function that accepts one argument for each sequence in the pattern. The class of each argument can be determined from _Pattern.types_.
+
+Example:
+@function (x : sourceAClass, y : sourceBClass) : returnClass@
