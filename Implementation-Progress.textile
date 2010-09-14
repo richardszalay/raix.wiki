@@ -84,7 +84,7 @@ h2. Operator Support
 | throwError |(ft). FT | |
 | timeInterval |(ft). FT | |
 | timeout |(ft). FT | |
-| timestamp |(pa). PA | |
+| timestamp |(im). IM | |
 | toAsync |(iq). IQ | Potentially just it through an alternate scheduler |
 | using |(iq). IQ | Is this applicable with the absence of IDisposable in AS3? |
 | where |(im). IM | |
