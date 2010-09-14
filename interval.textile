@@ -29,16 +29,16 @@ h2. Sources
 
 h2. Examples
 
-<pre><code>Observable.range(0, 4)
-    .subscribeFunc(function(value:int) : void
+<pre><code>Observable.interval(1000)
+    .subscribeFunc(function(index : int) : void
     {
-        trace(value);
+        trace("1 second has elapsed (" (index+1).toString() + " total)");
     });
 
     // Trace output is:
-    // 0
-    // 1
-    // 2
-    // 3
-    // 4
+    // 1 second has elapsed (1 total)
+    // 1 second has elapsed (2 total)
+    // 1 second has elapsed (3 total)
+    // 1 second has elapsed (4 total)
+    // ...
 </code></pre>
