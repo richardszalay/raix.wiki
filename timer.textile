@@ -1,6 +1,6 @@
 Creates an unending observable sequence of integers, starting from 0 after _delayMs_ milliseconds, and incrementing every _intervalMs_ milliseconds.
 
-pre. static function timer(delayMs : uint, intervalMs : uint, scheduler : IScheduler = null)
+pre. static function timer(delayMs : uint, intervalMs : uint, scheduler : IScheduler = null) : IObservable.<int>
 
 h3. Remarks
 
