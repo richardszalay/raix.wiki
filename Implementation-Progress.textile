@@ -58,7 +58,7 @@ h2. Operator Support
 | materialize |(im). IM | |
 | merge |(ft). FT | |
 | mostRecent |(ns). NS | Returning IEnumerable would require blocking which is not possible |
-| observeOn |(ft). FT | |
+| observeOn |(im). IM | |
 | ofType |(im). IM | |
 | onErrorResumeNext |(ft). FT | |
 | prune |(ft). FT | |
