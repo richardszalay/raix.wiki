@@ -67,7 +67,7 @@ h2. Operator Support
 | replay |(ft). FT | |
 | retry |(ft). FT | |
 | returnValue |(ft). FT | |
-| select |(pa). PA | |
+| select |(im). IM | |
 | selectMany |(pa). PA | |
 | single |(ft). FT | |
 | singleOrDefault |(ft). FT | |
