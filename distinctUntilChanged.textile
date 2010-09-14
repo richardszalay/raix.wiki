@@ -50,7 +50,7 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.returnValues(int, [0, 0, 1, 1, 0, 1, 2, 2, 3]);
+<pre><code>var source : IObservable = Observable.fromArray(int, [0, 0, 1, 1, 0, 1, 2, 2, 3]);
 
 source.distinctUntilChanged()
     .subscribe(function(value : int) : void
