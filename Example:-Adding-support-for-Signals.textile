@@ -1,0 +1,142 @@
+"as3-signals":http://github.com/robertpenner/as3-signals is a project by Robert Penner which adds C#-style events to ActionScript. This article describes the process of wrapping a Signal with an IObservable sequence, thereby gaining access to all the RxAs operators and being able to merge multiple sequences together.
+
+In it's simplest form, there's not actually much involved. Observable.createWithCancelable can be used to hookup a temporary listener and Cancelable.create can be used to remove the listener:
+
+<pre><code>return Observable.createWithCancelable(Array, function(observer : IObserver) : ICancelable
+    {
+        var listener : Function = signal.add(function(... args) : void
+        {
+            observer.onNext(args);
+        });
+
+        return Cancelable.create(function():void
+        {
+                signal.remove(listener);
+        });
+    });
+}</code></pre>
+
+This is fine at first glance, but it doesn't handle a few scenarios:
+
+* If ISignal.valueClasses is only one value, it would be nice to use that instead of Array as the IObservable.valueClass
+* If ISignal.valueClasses is empty, we should use rx.Unit as the valueClass (which indicates no value)
+* If signal.add throws an error, we should call IObserver.onError
+
+h3. Supporting valueClasses
+
+Before we call Observable.createWithCancelable, we'll figure out our actual valueClass:
+
+<pre><code>var hasMultipleArgs : Boolean = (signal.valueClasses.length > 1);
+
+var valueClass : Class = (hasMultipleArgs)
+    ? Array 
+    : signal.valueClasses[0];
+
+return Observable.createWithCancelable(valueClass, function(observer : IObserver) : ICancelable
+{
+    ...
+});</code></pre>
+
+h3. Supporting no arguments
+
+This one is a little tricker. The standard Rx way of supporting no arguments is to have a valueClass of rx.Unit, a dummy class created for this purpose.
+
+First, we need to add this case to our valueClass code at the start:
+
+<pre><code>var hasNoArgs : Boolean = (signal.valueClasses.length == 0);
+var hasMultipleArgs : Boolean = (signal.valueClasses.length > 1);
+
+var valueClass : Class = (hasMultipleArgs) ? Array 
+    : (hasNoArgs) ? Unit
+    : signal.valueClasses[0];
+
+return Observable.createWithCancelable(valueClass, function(observer : IObserver) : ICancelable
+{
+    ...
+});</code></pre>
+
+Next, we have to modify the arguments being sent to onNext when there are no arguments:
+
+<pre><code>var listener : Function = signal.add(function(... args) : void
+{
+    var outArg : Array = (hasNoArgs)
+        ? new Unit()
+        : args
+
+    observer.onNext(outArg);
+});</code></pre>
+
+h3. Catching errors
+
+If ISignal.add throws an error, the signal is likely broken so we need to send an onError message to the subscriber.
+
+<pre><code>var listener : Function = null;
+					
+try
+{
+    listener = signal.add(function(... args) : void
+    {
+        ...
+    });
+}
+catch(error : Error)
+{
+    observer.onError(error);
+
+    return Cancelable.empty;
+}
+
+return new ClosureSubscription(function():void
+{
+    signal.remove(listener);
+});</code></pre>
+
+h2. Final Implementation
+
+Below is the final implementation. It can be used as such:
+
+pre. Observable.fromSignal(object.signalProperty)
+    .throttle(1000)
+    .take(5)
+    .subscribe(
+        function(v:Array) : void { trace("Signal arguments: " + v.length); }
+        function() : void { trace("Signal unsubscribed from"); }
+    );
+
+<pre><code>public static function fromSignal(signal : org.osflash.signals.ISignal) : IObservable
+{
+    var hasNoArgs : Boolean = (signal.valueClasses.length == 1);
+    var hasMultipleArgs : Boolean = (signal.valueClasses.length > 1);
+
+    var valueClass : Class = (hasMultipleArgs) ? Array
+        : (hasNoArgs) ? Unit
+        : signal.valueClasses[0];
+
+    return new ClosureObservable(valueClass, function(observer : IObserver) : ICancelable
+    {
+        var listener : Function = null;
+
+        listener = signal.add(function(... args) : void
+        {
+            var outArg : Object = (hasNoArgs)
+                ? new Unit()
+                : args;
+
+            observer.onNext(outArg);
+        });
+
+        try
+        {
+            listener);
+        }
+        catch(error : Error)
+        {
+            observer.onError(error);
+        }                        
+
+        return new ClosureSubscription(function():void
+        {
+            signal.remove(listener);
+        });
+    });
+}</code></pre>
