@@ -80,7 +80,7 @@ h2. Operator Support
 | take |(im). IM | |
 | takeUntil |(pa). PA | |
 | takeWhile |(im). IM | |
-| throttle |(pa). PA | |
+| throttle |(im). IM | |
 | throwError |(ft). FT | |
 | timeInterval |(ft). FT | |
 | timeout |(ft). FT | |
