@@ -1,0 +1,51 @@
+Hides the source sequence so it cannot be cast back to it’s concrete implementation
+
+@function asObservable() : IObservable.<sourceType>@
+
+h2. Remarks
+
+Useful for [[Subjects]] and custom implementations of _IObservable_, where you would not want calling code casting the sequence back to the original implementation
+
+The returned sequence completes if the source sequence completes
+
+The returned sequence errors if the source sequence errors or if func throws an error
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs ──o─────o─────/
+     │     │     │
+zs ──o─────o─────/
+
+xs ──o─────o─────x
+     │     │     │
+zs ──o─────o─────x
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var subject : Subject = new Subject(int);
+
+// source cannot be cast back to Subject
+var source : IObservable = subject.asObservable();
+
+source.subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); }
+    );
+
+subject.onNext(1);
+subject.onNext(2);
+subject.onNext(3);
+subject.onCompleted();
+
+    // Trace output is:
+    // 1
+    // 2
+    // 3
+    // Completed
+</code></pre>
