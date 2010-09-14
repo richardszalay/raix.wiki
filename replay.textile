@@ -1,7 +1,7 @@
 Replays a sequence to future subscribers after the source finishes, but without resubscribing to the original source.
 
 pre. function replay(bufferSize : uint = 0, windowMs : uint = 0, 
-    scheduler : IScheduler = null) : IConnectableObservable.<sourceType>
+    scheduler : IScheduler = null) : IConnectableObservable.<sourceValueClass>
 
 Where _bufferSize_ is the number of maximum number of values at the end of the sequence to emit when replaying.
 
@@ -50,7 +50,7 @@ Unless specified, @Scheduler.synchronous@ will be used to schedule each message 
 
 h3. Return Value
 
-@IConnectableObservable.<sourceType>@
+@IConnectableObservable.<sourceValueClass>@
 
 h2. Examples
 
