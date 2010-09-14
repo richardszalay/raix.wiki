@@ -1,7 +1,7 @@
 Emits an error, canceling the sequence, after a period of inactivity.
 
 pre. function timeout(timeoutMs:uint, other:IObservable=null, 
-    scheduler:IScheduler=null) : IObservable.<sourceType>
+    scheduler:IScheduler=null) : IObservable.<sourceValueClass>
 
 Where _source_ is the observable sequence to subscribe to when a timeout occurs
 
@@ -39,7 +39,7 @@ Unless specified, @Scheduler.synchronous@ will be used to schedule the timeout
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
