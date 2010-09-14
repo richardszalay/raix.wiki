@@ -44,7 +44,7 @@ var products : IObservable = Observable.xml(new URLRequest("products.xml"));
 
 p. The [[xml]] operator will request, and parse, the XML document every time you subscribe to it. (If you wanted, you could use operators that cache the values so it only requests once but we don't need that here).
 
-So far, nothing new part from the syntax. What goes on next, however, shows what RxAs can do. We need to wait for each of these XML documents to load and then use all of the results to create our Configuration object. Usually, this involves boolean flags that mark which XML document has loaded and a check to see if all the other documents have loaded. 
+So far, nothing new apart from the syntax. What goes on next, however, shows what RxAs can do. We need to wait for each of these XML documents to load and then use all of the results to create our Configuration object. Usually, this involves boolean flags that mark which XML document has loaded and a check to see if all the other documents have loaded. 
 
 In RxAs, we use [[forkJoin]] to deal with waiting for the completion order, and then use [[select]] to "map" the output of forkJoin (an array of XML documents) to our Configuration object. Don't worry, the array output of forkJoin is always in the same order as the Observables you gave it:
 
