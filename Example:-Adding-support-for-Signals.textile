@@ -3,18 +3,17 @@
 In it's simplest form, there's not actually much involved. Observable.createWithCancelable can be used to hookup a temporary listener and Cancelable.create can be used to remove the listener:
 
 <pre><code>return Observable.createWithCancelable(Array, function(observer : IObserver) : ICancelable
+{
+    var listener : Function = signal.add(function(... args) : void
     {
-        var listener : Function = signal.add(function(... args) : void
-        {
-            observer.onNext(args);
-        });
-
-        return Cancelable.create(function():void
-        {
-                signal.remove(listener);
-        });
+        observer.onNext(args);
     });
-}</code></pre>
+
+    return Cancelable.create(function():void
+    {
+            signal.remove(listener);
+    });
+});</code></pre>
 
 This is fine at first glance, but it doesn't handle a few scenarios:
 
@@ -82,11 +81,10 @@ try
 catch(error : Error)
 {
     observer.onError(error);
-
     return Cancelable.empty;
 }
 
-return new ClosureSubscription(function():void
+return Cancelable.create(function():void
 {
     signal.remove(listener);
 });</code></pre>
@@ -112,29 +110,28 @@ pre. Observable.fromSignal(object.signalProperty)
         : (hasNoArgs) ? Unit
         : signal.valueClasses[0];
 
-    return new ClosureObservable(valueClass, function(observer : IObserver) : ICancelable
+    return Observable.createWithCancelable(valueClass, function(observer : IObserver) : ICancelable
     {
         var listener : Function = null;
 
-        listener = signal.add(function(... args) : void
-        {
-            var outArg : Object = (hasNoArgs)
-                ? new Unit()
-                : args;
-
-            observer.onNext(outArg);
-        });
-
         try
         {
-            listener);
+            listener = signal.add(function(... args) : void
+             {
+                 var outArg : Object = (hasNoArgs)
+                     ? new Unit()
+                     : args;
+
+                 observer.onNext(outArg);
+             });
         }
         catch(error : Error)
         {
             observer.onError(error);
+            return Cancelable.empty;
         }                        
 
-        return new ClosureSubscription(function():void
+        return Cancelable.create(function():void
         {
             signal.remove(listener);
         });
