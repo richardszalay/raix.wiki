@@ -81,7 +81,7 @@ table(ops).
 | removeTimestamp |(im). IM | |
 | repeat |(im). IM | |
 | replay |(im). IM | |
-| retry |(ft). FT | |
+| retry |(im). IM | |
 | returnValue |(im). IM | |
 | scan |(im). IM | |
 | select |(im). IM | |
