@@ -21,11 +21,11 @@ pre.. <categories>
 
 p. *products.xml* contains the name of the product categories:
 
-pre.. <product>
+pre.. <products>
     <product categoryid="1">
         <name>Product 1</name>
     </product>
-</categories>
+</products>
 
 h4. The issues
 
