@@ -56,7 +56,7 @@ table(ops).
 | concat |(pa). PA | |
 | count |(im). IM | |
 | delay |(im). IM | Impementation of TimeSpan overload of Delay |
-| delayUntil |(im). IM | Impementation of TimeSpan overload of DateTime |
+| delayUntil |(im). IM | Impementation of DateTime overload of Delay |
 | dematerialize |(im). IM | |
 | distinctUntilChanged |(im). IM | |
 | doAction |(im). IM | **do** is a reserved keyword in AS3 |
