@@ -22,25 +22,27 @@ The returned sequence errors when the source sequences errors or when _comparer_
 
 h3. Marble Diagrams
 
-pre. xs = source
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs = source
 ys = output
 f(x) = comparer
 "==" = values are equal
 "!=" = values are not equal
 
-pre. xs  --o-----o-----o-----o----/
-      |     |     |     |    |
-      |    f(x1) f(x2) f(x2) |
-      |    false true  true  |
-      |     |                |
-ys  --o-----o----------------/
+xs  ──o─────o─────o─────o────/
+      │     │     │     │    │
+      │    f(x1) f(x2) f(x2) │
+      │     !=    ==    ==   │
+      │     │                │
+ys  ──o─────o────────────────/
 
-pre. xs  --o-----o-----o-----o----/
-      |     |     |     |    |
-      |    f(x1) f(x2) f(x2) |
-      |     !=    ==    ==   |
-      |     |                |
-ys  --o-----o----------------/
+xs  ──o─────o─────o─────o────/
+      │     │     │     │    │
+      │    f(x1) f(x2) f(x2) │
+      │    false true  true  │
+      │     │                │
+ys  ──o─────o────────────────/
 
 h3. Return Value
 
