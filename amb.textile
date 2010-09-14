@@ -55,7 +55,7 @@ var sourceB : IObservable = Observable.interval(1000)
     .select(String, function(i:int) : String { return "B - " + i.toString(); });
 
 Observable.amb([sourceA, sourceB])
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
