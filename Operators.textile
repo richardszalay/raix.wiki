@@ -39,7 +39,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[distinctUntilChanged]] | Filters out consecutive duplicates from a source sequence |
 | [[where]] | Filters out values from a source sequence |
 | [[ofType]] | Filters out values from a source sequence that are not of a specific type |
-| [[throttle]] | How often values from a source sequence will be accepted from a source to prevent an overload |
+| [[throttle]] | Limits how often values from a source sequence will be accepted from a source |
 | [[delay]] | Delays values from a source sequence for a specified amount of time |
 | [[first]] | Emits the first item from a source sequence |
 | [[firstOrDefault]] | Emits the first item from a source sequence or a default value if the sequence is empty |
