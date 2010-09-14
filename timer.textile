@@ -1,0 +1,44 @@
+pre.. static function timer(delayMs : uint, intervalMs : uint, scheduler : IScheduler = null)
+
+h2. Overview
+
+Creates an unending observable sequence of integers, starting from 0 after _delayMs_ milliseconds, and incrementing every _intervalMs_ milliseconds.
+
+h3. Marble Diagrams
+
+pre. |delayMs|intervalMs|intervalMs|
+--------o----------o----------o----------o-->
+        0          1          2          ∞
+
+h3. Remarks
+
+The returned sequence does not complete
+
+The returned sequence does not error
+
+h3. Scheduling
+
+Unless specified, this operator uses @Scheduler.synchronous@.
+
+h3. Return Value
+
+@IObservable.<int>@
+
+h2. Examples
+
+<pre><code>var elapsedTime : uint = 0;
+
+Observable.timer(500, 1000)
+    .subscribeFunc(function(index : int) : void
+    {
+        elapsedTime += index;
+        trace(elapsedTime + " - " + index);
+    });
+
+    // Trace output is:
+    // 500 - 0
+    // 1500 - 1
+    // 2500 - 2
+    // 3500 - 3
+    // ...
+</code></pre>
