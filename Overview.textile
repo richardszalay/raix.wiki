@@ -29,7 +29,8 @@ h3. Glossary
 
 |_. Scheduler | An implementation of _rx.scheduling.IScheduler_ that handles the distribution of workload |
 |_. Sequence | An observable sequence (_rx.IObservable_), including one wrapped in another (eg. _where_, _take_, _select_) |
-|_. Source | Same as _sequence_, though usually the context of being used by another operator |
+|_. Source | The _sequence_ on which an instance method was called |
 |_. Subject | An object that is both _IObservable_ and an _IObserver_. Used as a custom _IObservable_ source |
 |_. Subscription | The _rx.ICancelable_ returned by _IObservable.subscribe_ or _IObservable.subscribeWith_ |
 |_. Operator | Methods that apply to observable sequences (eg. _where_, _take_, _select_) |
+|_. Value Class | The class of values sent to an IObserver's onNext method. Accessible via _IObservable.valueClass_ |
