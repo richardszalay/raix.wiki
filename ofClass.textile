@@ -1,0 +1,47 @@
+Filters out values that are not instances of a certain type (or a sub-class of that type)
+
+pre. function ofClass(valueClass : Class)
+
+h3. Remarks
+
+As values are emitted from the source, they are checked to be instances of _valueClass_. If the value is an instance of _valueClass_ or a subclass, the value is emitted; otherwise, the value is skipped.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence errors when the source sequences errors.
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs = source
+ys = output
+true = value is instance of 'type'
+false = value is not an instance of 'type'
+
+xs  ──o─────o─────o─────o────/
+      │     │     │     │    │
+     true  false false true  │
+      │                 │    │
+ys  ──o─────────────────o────/
+
+h3. Return Value
+
+@IObservable.<valueClass>@
+
+h2. Examples
+
+<pre><code>var source : IObservable = Observable.fromArray(Object, 
+        ["first", 0, 1, 2, "second", "third"])
+    .ofType(String);
+
+source.subscribe(function(value : Object) : void
+    {
+        trace(value);
+    });
+
+// Trace output is:
+// first
+// second
+// third
+</code></pre>
