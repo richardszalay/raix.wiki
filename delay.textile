@@ -26,7 +26,7 @@ ys  ───────────o─────o─────o───�
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
