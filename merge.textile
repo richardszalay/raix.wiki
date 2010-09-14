@@ -18,30 +18,32 @@ The returned sequence raises an error if the source sequence (_others_ and _sour
 
 h3. Marble Diagrams
 
-pre.. sources = sources / others
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. sources = sources / others
 yz = output
 
-sources --o----o-----o-----/
-          |    |     |
-          |    |     |
-          └-o--|--/  |
-            |  |     |
-            |  └o--o-|---o-----o/
-            |   |  | |   |     |
-            |   |  | └o--|--o--|--o-/
-            |   |  |  |  |  |  |  |
-ys      ----o---o--o--o--o--o--o--o-/
+sources ──o────o─────o─────/
+          │    │     │
+          │    │     │
+          └─o──│──/  │
+            │  │     │
+            │  └o──o─│───o─────o/
+            │   │  │ │   │     │
+            │   │  │ └o──│──o──│──o─/
+            │   │  │  │  │  │  │  │
+ys      ────o───o──o──o──o──o──o──o─/
 
-sources --o----o-----o----
-          |    |     |
-          |    |     |
-          └-o--|--/  |
-            |  |     |
-            |  └o--o-|---x
-            |   |  | |   |
-            |   |  | └o--|
-            |   |  |  |  |
-ys      ----o---o--o--o--x
+sources ──o────o─────o────
+          │    │     │
+          │    │     │
+          └─o──│──/  │
+            │  │     │
+            │  └o──o─│───x
+            │   │  │ │   │
+            │   │  │ └o──│
+            │   │  │  │  │
+ys      ────o───o──o──o──x
 
 h3. Return Value
 
