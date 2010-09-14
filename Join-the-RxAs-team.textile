@@ -1,0 +1,9 @@
+The RxAs team is currently looking for members.
+
+h2. Web Designer / Developer
+
+Seen the robotlegs:http://www.robotlegs.org/, mate:http://mate.asfusion.com/ and PureMVC:http://puremvc.org/ homepages? Quite nice. Seen the homepage for my other project, asmock:http://asmock.sourceforge.net/? Yeah...
+
+Any web designer / developers that would like to contribute to the project by providing a site design (PDFs would be fine, but full HTML/CSS would be great), please "send a message to richardszalay":http://github.com/inbox/new on GitHub.
+
+Specifically, the project needs designs for the home page, documentation and "samples page":http://richardszalay.github.com/rxas/RxAsTestBed/index.htm (the navigation/code don't need to remain Flash)
