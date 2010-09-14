@@ -1,6 +1,6 @@
 Outputs the original value wrapped in a TimeStamped object which adds the time at which value was emitted
 
-pre. function timestamp(scheduler : IScheduler = null) : IObservable
+pre. function timestamp(scheduler : IScheduler = null) : IObservable.<TimeStamped>
 
 h2. Remarks
 
