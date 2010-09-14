@@ -10,6 +10,8 @@ The returned sequence errors when the source sequences errors
 
 h3. Marble Diagrams
 
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 pre(marble).. x = count
 
 xs  ──o──o─────o
