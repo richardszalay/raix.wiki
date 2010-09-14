@@ -1,14 +1,14 @@
 Emits the values from multiple sources in the order that they arrive
 
-pre. static function merge(outType : Class, sources : Array.<IObservable>, 
-    scheduler : IScheduler = null) : IObservable
+pre. static function merge(valueClass : Class, sources : Array.<IObservable>, 
+    scheduler : IScheduler = null) : IObservable.<valueClass>
 
-pre. function merge(others : IObservable.<IObservable>, 
-    scheduler : IScheduler = null) : IObservable
+pre. function merge(others : Array.<IObservable>, 
+    scheduler : IScheduler = null) : IObservable.<sourceValueClass>
 
 Where _others_ (and _sources_) is an observable sequences of other sequences
 
-To merge with an *array* of observable sequences, use [[mergeWith]] or use [[fromArray]] to create an observable sequence of observable sequences.
+To merge with an IObservable of observable sequences, use [[mergeMany]].
 
 h2. Remarks
 
@@ -53,7 +53,7 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.merge(int, Observable.returnValues([
+<pre><code>Observable.merge(int, [
         Observable.range(0, 3),
         Observable.range(10, 3),
         Observable.range(20, 3)
