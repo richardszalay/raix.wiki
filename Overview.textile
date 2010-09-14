@@ -14,7 +14,7 @@ An observable sequence can also be thought of as a stream of data, which may or 
 
 * An [[event|fromEvent]] is really just a never-ending stream of _Event_ objects
 * A [[timer|interval]] is really just a never-ending stream of numbers (0, 1, 2, ...)
-* An [[array|returnValues]] could be a stream of objects, which completes after the last one
+* An [[array|fromArray]] could be a stream of objects, which completes after the last one
 * A web request is a stream containing one item (the response data) or an error
 
 There is a usage contract that subscribers can rely on: onNext may be called zero or more times followed by a call to onCompleted or onError. Once onCompleted or onError have been called, no more calls will be received. All built in operators follow this contract, even if they are attached to a custom source that does not.
