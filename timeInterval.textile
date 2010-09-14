@@ -1,6 +1,6 @@
 Outputs the original value wrapped in a TimeInterval object which adds the amount of time that passed since the previous value was emitted
 
-pre. function timeInterval(type : Class) : IObservable
+pre. function timeInterval(type : Class, scheduler : IScheduler) : IObservable
 
 h2. Remarks
 
@@ -18,6 +18,10 @@ xs    ──o─────o─────o───/
         │-----│-----│---│
 ys    ──o─────o─────o───/
        x,0  x,ti1 x,ti2
+
+h3. Scheduling
+
+Unless specified, @Scheduler.synchronous@ will be used to determine the current time
 
 h3. Return Value
 
