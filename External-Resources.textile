@@ -1,3 +1,4 @@
 * "Rx Homepage":http://msdn.microsoft.com/en-gb/devlabs/ee794896.aspx (Microsoft Research)
 * "Rx Forums":http://social.msdn.microsoft.com/Forums/en-US/rx/threads (Microsoft)
 * "Rx Videos":http://channel9.msdn.com/tags/RX (Channel 9)
+* "Rx EULA":
