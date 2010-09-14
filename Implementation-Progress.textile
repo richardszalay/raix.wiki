@@ -43,7 +43,7 @@ table(ops).
 | aggregate |(ft). FT | |
 | and |(ft). FT | |
 | bufferWithCount |(im). IM | |
-| bufferWithTime |(ft). FT | |
+| bufferWithTime |(pa). PA | |
 | cast |(im). IM | |
 | catchError |(im). IM | Implementation of IObservable overload of Catch.
 **catch** is a reserved keyword in AS3 |
