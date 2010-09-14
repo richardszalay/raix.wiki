@@ -40,19 +40,19 @@ h2. Examples
 
 <pre><code>var obs : IConnectableObservable = Observable.interval(2000).take(3).publish();
 
-    obs.Subscribe(
+    obs.subscribe(
         function(v:int):void { trace("Observer A: " + i.toString()); },
         function():void { trace("Observer A: Completed"); }
     );
 
     // After 3 seconds
-    obs.Subscribe(
+    obs.subscribe(
         function(v:int):void { trace("Observer B: " + i.toString()); },
         function():void { trace("Observer B: Completed"); }
     );
 
     // After 6 seconds
-    obs.Subscribe(
+    obs.subscribe(
         function(v:int):void { trace("Observer C: " + i.toString()); },
         function():void { trace("Observer C: Completed"); }
     );
