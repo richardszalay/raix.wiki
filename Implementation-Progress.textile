@@ -84,18 +84,21 @@ table(ops).
 | replay |(im). IM | |
 | retry |(im). IM | |
 | returnValue |(im). IM | |
+| sample |(im). IM | |
 | scan |(im). IM | |
 | select |(im). IM | |
 | selectMany |(im). IM | |
 | single |(im). IM | A non-blocking equivalent |
 | singleOrDefault |(im). IM | A non-blocking equivalent |
 | skip |(im). IM | |
+| skipLast |(im). IM | |
 | skipUntil |(im). IM | |
 | skipWhile |(im). IM | |
 | start |(ft). FT | |
 | startWith |(pa). PA | |
 | sum |(im). IM | |
 | take |(im). IM | |
+| takeLast |(im). IM | |
 | takeUntil |(im). IM | |
 | takeWhile |(im). IM | |
 | throttle |(im). IM | |
