@@ -1,6 +1,6 @@
 Returns the summed value of all the elements in the source sequence
 
-pre. static function sum(): IObservable
+pre. static function sum(): IObservable.<Number>
 
 h2. Remarks
 
