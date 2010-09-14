@@ -1,0 +1,74 @@
+Determines if all value in the sequences matches against _predicate_
+
+pre. static function all(predicate : Function)
+
+_predicate_ is @function(value : sourceType) : Boolean@
+
+h3. Remarks
+
+_predicate_ will be called for each value that comes from the source. If _predicate_ returns false, the value _false_ will be emitted and the sequence will immediately complete (unsubscribing from the source).
+
+If the source sequence completes without _predicate_ ever returning _false_ (including an empty source sequence), the value _true_ will be emitted and the sequence will immediately complete.
+
+The returned sequence completes either when _predicate_ returns false or when the source sequence completes.
+
+The returned sequence errors when the source sequences errors or when _predicate_ throws an error.
+
+h3. Marble Diagrams
+
+pre. xs  --o-----o-----o-----o-
+      |     |     |     |
+     f(x)  f(x)  f(x)  f(x)
+     true  true  true false
+                        |
+ys  --------------------o/
+                      false
+
+pre. xs  --o-----o-----o-----/-
+      |     |     |     |
+     f(x)  f(x)  f(x)   |
+     true  true  true   |
+                        |
+ys  --------------------o/
+                      true
+
+h3. Return Value
+
+@IObservable.<Boolean>@
+
+h2. Examples
+
+<pre><code>Observable.fromEvent(stage, KeyboardEvent.KEY_DOWN)
+    .take(5)
+    .all(function(event : KeyboardEvent) : Boolean { return event.altKey; })
+    .subscribe(function(all : Boolean) : void
+    {
+        if (all)
+        {
+            trace("You pressed 5 keys without letting go of alt");
+        }
+        else
+        {
+            trace("You pressed a key without pressing alt");
+        }
+    });
+</code></pre>
+
+<pre><code>var source : IObservable = Observable.range(0, 10);
+
+source.all(function(i : int) : Boolean { return i < 5; })
+    .subscribe(function(all : Boolean) : void
+    {
+        if (all)
+        {
+            trace("The range contained values that are all < 5");
+        }
+        else
+        {
+            trace("The range contained a value that was >= 5");
+        }
+    });
+
+// Trace output is:
+// The range contained a value that was >= 5
+</code></pre>
