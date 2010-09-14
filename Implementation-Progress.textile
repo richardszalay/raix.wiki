@@ -87,13 +87,13 @@ table(ops).
 | single |(ft). FT | |
 | singleOrDefault |(ft). FT | |
 | skip |(im). IM | |
-| skipUntil |(ft). FT | |
+| skipUntil |(im). IM | |
 | skipWhile |(ft). FT | |
 | start |(ft). FT | |
 | startWith |(ft). FT | |
 | sum |(ft). FT | |
 | take |(im). IM | |
-| takeUntil |(pa). PA | |
+| takeUntil |(im). IM | |
 | takeWhile |(im). IM | |
 | throttle |(im). IM | |
 | timeInterval |(im). IM | |
