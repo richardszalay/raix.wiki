@@ -80,7 +80,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[startWith]] | Emits the specified value at the start of a sequence |
 |_\2. Sharing |
 | [[prune]] | Creates a shared sequence that emits the last value of the source sequence |
-| [[publish]] | Creates a connectable sequence that can be shared by multiple obvservers |
+| [[publish]] | Creates a connectable sequence that can be shared by multiple observers |
 | [[refCount]] | Creates a self-managing _rx.IConnectableObservable_ that is based on number of subscribers |
 |_\2. Metadata |
 | [[timeInterval]] | Includes, with every value emitted, the amount of time passed since the previous value |
