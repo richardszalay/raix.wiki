@@ -1,6 +1,6 @@
 Defers messages to subscribers through a scheduler 
 
-@function observeOn(scheduler : IScheduler) : IObservable.<sourceType>@
+@function observeOn(scheduler : IScheduler) : IObservable.<sourceValueClass>@
 
 h2. Remarks
 
@@ -24,7 +24,7 @@ zs  ────o─────o─────/
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
