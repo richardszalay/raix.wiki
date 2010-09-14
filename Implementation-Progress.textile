@@ -30,7 +30,7 @@ h2. Operator Support
 | asynchronous | | |
 | bufferWithCount | | |
 | bufferWithTime | | |
-| catchErrorv
+| catchErrorv | | |
 | combineLatest | | |
 | contains | | |
 | concat | | |
