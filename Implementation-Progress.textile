@@ -19,9 +19,10 @@ h2. Initialiser Support
 | fromAsyncPattern |(iq). IQ | Considering the best equivalent |
 | generate |(ft). FT | |
 | interval |(pa). PA | |
+| never |(im). IM | |
 | range |(ft). FT | |
 | timer |(ft). FT | |
-| never |(im). IM | |
+| throwError |(im). IM | |
 
 h2. Operator Support
 
@@ -82,7 +83,6 @@ h2. Operator Support
 | takeUntil |(pa). PA | |
 | takeWhile |(im). IM | |
 | throttle |(im). IM | |
-| throwError |(ft). FT | |
 | timeInterval |(ft). FT | |
 | timeout |(ft). FT | |
 | timestamp |(im). IM | |
