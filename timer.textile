@@ -10,9 +10,11 @@ The returned sequence does not error
 
 h3. Marble Diagrams
 
-pre. |delayMs|intervalMs|intervalMs|
---------o----------o----------o----------o-->
-        0          1          2          ∞
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble). │delayMs│intervalMs│intervalMs│
+────────o──────────o──────────o──────────o──>
+        0          1          2    ...   ∞
 
 h3. Scheduling
 
