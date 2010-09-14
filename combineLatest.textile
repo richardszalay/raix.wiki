@@ -1,6 +1,7 @@
 Merges two sequences through a mapping function, using the latest value from either source
 
-pre. function combineLatest(valueClass : Class, other : IObservable, selector : Function) : IObservable
+pre. function combineLatest(valueClass : Class, other : IObservable, 
+    selector : Function) : IObservable
 
 Where _valueClass_ is the output class of _selector_
 
