@@ -28,7 +28,7 @@ o2                 ─o───o─    │     │   │
                               │     │   │
 o3                          ──o─────o───o──/
 
-# _o1_ subscribes to the refCount sequence, causing a connection to the source sequence
+p. # _o1_ subscribes to the refCount sequence, causing a connection to the source sequence
 # _o2_ subscribes shortly after the first value
 # _o1_ cancels its subscription shortly after the second value
 # _o2_ cancels its subscription shortly after the third value. As there are no subscriptions left, the subscription to the source sequence is canceled
