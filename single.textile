@@ -1,0 +1,53 @@
+Emits the first value from a source sequence as long it is the only value in the sequence.
+
+pre. function first() : IObservable
+
+h3. Remarks
+
+The returned sequence completes when the source sequence completes with values.
+
+The returned sequence errors when the source sequences errors, if the source sequence completes without any values, or if the source sequence emits more than one value.
+
+h3. Marble Diagrams
+
+pre. xs = source
+ys = output
+
+pre. xs  --o-------------/
+      |
+      └-------------┐
+                    |
+ys  ----------------o/
+
+
+pre. xs  ----------------/
+                    |
+                    |
+                    |
+ys  ----------------x
+
+
+pre. xs  --o----------o
+                 |
+                 |
+                 |
+ys  -------------x
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var source : IObservable = Observable.range(0, 5)
+    .single();
+
+source.subscribeFunc(
+    function(value : int) : void { trace(value; },
+    function() : void { trace("Completed!"); },
+    function(err : Error) : void { trace("Error: " + err.message); }
+    );
+
+// Trace output is:
+// Error: The sequence contained more than one value
+// </code></pre>
