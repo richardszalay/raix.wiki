@@ -4,7 +4,7 @@ This page outlines the current level of support for various Rx operators
 
 p(#perc-container){visibility:hidden}. **Current status:** Roughly %(#perc-complete).??% % complete
 
-<script type="text/javascript">$(function() { var total = $('table.ops tr').length - $('table.ops').length; var compl = $('table.ops td.im').length + $('table.ops td.ns').length; var partial = $('table.ops td.pa').length; var perc = (compl * 2 + partial * 1) / (total * 3); $('#perc-complete').text(Number(perc * 100).toFixed(0)); }); $('#perc-container').css('visibility', 'visible');</script>
+<script type="text/javascript">$(function() { var total = $('table.ops tr').length - $('table.ops').length; var compl = $('table.ops td.im').length + $('table.ops td.ns').length; var partial = $('table.ops td.pa').length; var perc = (compl * 2 + partial * 1) / (total * 2); $('#perc-complete').text(Number(perc * 100).toFixed(0)); }); $('#perc-container').css('visibility', 'visible');</script>
 
 h2. Legend
 
