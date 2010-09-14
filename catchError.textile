@@ -1,0 +1,54 @@
+Runs a specific sequence when an error occurs, and prevents the original error message from being emitted
+
+pre. function catchError(second : IObservable.<sourceType>) : IObservable.<sourceType>
+
+Where _second_ is the observable sequence to subscribe to when an error in the source sequence occurs.
+
+h2. Remarks
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence errors if an error occurs in the second sequence and an error occurs in _second_.
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs    ──o─────o─────x
+        │     │     │
+other   │     │     └─o─o─/
+        │     │       │ │ │
+ys    ──o─────o───────o─o─/
+
+xs    ──o─────o─────x
+        │     │     │
+other   │     │     └─x
+        │     │       │
+ys    ──o─────o───────x
+
+xs    ──o─────o─────/
+        │     │     │
+other   │     │     │
+        │     │     │
+ys    ──o─────o─────/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>Observable.throwError(new Error())
+    .catchError(Observable.fromArray([1, 2, 3]))
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); },
+        function(e:Error) : void { trace("Error: " + e.message); }
+    );
+
+    // Trace output is:
+    // 1
+    // 2
+    // 3
+    // Completed
+</code></pre>
