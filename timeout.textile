@@ -39,7 +39,7 @@ Unless specified, @Scheduler.synchronous@ will be used to schedule the timeout
 
 h3. Return Value
 
-@IConnectableObservable.<sourceType>@
+@IObservable.<sourceType>@
 
 h2. Examples
 
