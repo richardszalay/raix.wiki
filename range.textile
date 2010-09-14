@@ -12,8 +12,8 @@ h3. Marble Diagrams
 
 <style type="text/css">pre.marble { line-height: 110% !important; }</style>
 
-pre(marble).. ────o──────────o──────────o──────────o──/
-  start     start+1    start+1  start+count─1
+pre(marble).. ────o──────────o──────────o────────────────o──/
+  start     start+1    start+2  ...   start+count─1
 
 h3. Scheduling
 
