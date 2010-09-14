@@ -1,0 +1,35 @@
+pre.. static function empty(observableType : Class = null, scheduler : IScheduler = null)
+
+h2. Overview
+
+Creates an observable sequence that immediately completes.
+
+h3. Marble Diagrams
+
+pre. ------/
+
+h3. Remarks
+
+The returned sequence immediately completes
+
+The returned sequence does not raise errors
+
+h3. Scheduling
+
+Unless specified, this operator uses @Scheduler.synchronous@.
+
+h3. Return Value
+
+@IObservable.<observableType>@
+
+h2. Examples
+
+<pre><code>Observable.empty(int)
+    .subscribeFunc(
+        null,
+        function():void { trace("Completed!"); }
+    );
+
+    // Trace output is:
+    // Completed!
+</code></pre>
