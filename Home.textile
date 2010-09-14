@@ -8,7 +8,7 @@ h3. Getting Started
 
 * [[About RxAs]]
 * [[Overview]]
-* [[Reference|Operators]]
+* [[Reference|Operators]] ([[Documentation Format]])
 * [[API differences from Rx.NET|Changes from Rx]]
 
 h3. More
