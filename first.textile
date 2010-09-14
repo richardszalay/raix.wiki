@@ -43,4 +43,5 @@ source.subscribeFunc(
 
 // Trace output is:
 // 0
+// Completed!
 </code></pre>
