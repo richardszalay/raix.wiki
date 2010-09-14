@@ -1,0 +1,73 @@
+Emits the values from multiple sources in the order that they arrive
+
+pre. static function merge(outType : Class, sources : Array.<IObservable>, scheduler : IScheduler = null) : IObservable
+
+pre. function merge(others : IObservable.<IObservable>, scheduler : IScheduler = null) : IObservable
+
+Where _others_ (and _sources_) is an observable sequences of other sequences
+
+To merge with an *array* of observable sequences, use [[mergeWith]] or use [[fromArray]] to create an observable sequence of observable sequences.
+
+h2. Remarks
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence raises an error if the source sequence (_others_ and _sources_) raises an error or if any of the merged sequences raises an error.
+
+h3. Marble Diagrams
+
+pre.. sources = sources / others
+yz = output
+
+sources --o----o-----o-----/
+        |    |     |
+        |    |     |
+        └-o--|--/  |
+          |  |     |
+          |  └o--o-|---o-----o/
+          |   |  | |   |     |
+          |   |  | └o--|--o--|--o-/
+          |   |  |  |  |  |  |  |
+ys    ----o---o--o--o--o--o--o--o-/
+
+sources --o----o-----o----
+        |    |     |
+        |    |     |
+        └-o--|--/  |
+          |  |     |
+          |  └o--o-|---x
+          |   |  | |   |
+          |   |  | └o--|
+          |   |  |  |  |
+ys    ----o---o--o--o--x
+
+h3. Return Value
+
+@IObservable.<outType>@ (static Observable.merge)
+
+@IObservable.<sourceType>@ (IObservable.merge)
+
+h2. Examples
+
+<pre><code>Observable.merge(int, Observable.returnValues([
+        Observable.range(0, 3),
+        Observable.range(10, 3),
+        Observable.range(20, 3)
+    ])
+    .subscribeFunc(
+        function(value : int) : void { trace(value); },
+        function():void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 0
+    // 10
+    // 20
+    // 1
+    // 11
+    // 21
+    // 2
+    // 12
+    // 22
+    // Completed
+</code></pre>
