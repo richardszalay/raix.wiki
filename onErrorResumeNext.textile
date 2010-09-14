@@ -6,7 +6,8 @@ Where _second_ must have the same valueClass as the source sequence
 
 Given an array of sequences, subscribes to each after the previous one completes or errors.
 
-pre. static function onErrorResumeNext(sources : Array.<IObservable>) : IObservable.<sourcesValueClass>
+pre. static function onErrorResumeNext(
+    sources : Array.<IObservable>) : IObservable.<sourcesValueClass>
 
 Where _sources_ must all have the same valueClass
 
