@@ -40,7 +40,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[contains]] | Determines if the source sequence contains a specific value |
 | [[distinctUntilChanged]] | Filters out consecutive duplicates from a source sequence |
 | [[where]] | Filters out values from a source sequence |
-| [[ofType]] | Filters out values from a source sequence that are not of a specific type |
+| [[ofClass]] | Filters out values from a source sequence that are not of a specific class |
 | [[throttle]] | Limits how often values from a source sequence will be accepted from a source |
 | [[first]] | Emits the first item from a source sequence |
 | [[firstOrDefault]] | Emits the first item from a source sequence or a default value if the sequence is empty |
