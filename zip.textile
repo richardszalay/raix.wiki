@@ -1,10 +1,11 @@
 Merges two sequences through a mapping function while only ever using each value once
 
-pre. function zip(outType : Class, other : IObservable, selector : Function) : IObservable
+pre. function zip(valueClass : Class, other : IObservable, 
+    selector : Function) : IObservable.<valueClass>
 
-Where _outType_ is the output type of _selector_
+Where _valueClass_ is the output type of _selector_
 
-Where _selector_ is @function (x : sourceType, y : otherType) : outType@
+Where _selector_ is @function (x : sourceValueClass, y : otherValueClass) : valueClass@
 
 h2. Remarks
 
@@ -41,7 +42,7 @@ zs ─────o──o──x
 
 h3. Return Value
 
-@IObservable.<outType>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
