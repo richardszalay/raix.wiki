@@ -15,7 +15,6 @@ h2. Legend
 
 h2. Initialiser Support
 
-(ops)
 |_. Initialiser |_. Status |_. Notes |
 | defer |(im). IM | |
 | empty |(im). IM | |
@@ -30,7 +29,6 @@ h2. Initialiser Support
 
 h2. Operator Support
 
-(ops)
 |_. Operator |_. Status |_. Notes |
 | asObservable |(im). IM | |
 | aggregate |(ft). FT | |
