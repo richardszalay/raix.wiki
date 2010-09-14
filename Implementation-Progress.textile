@@ -39,8 +39,8 @@ h2. Operator Support
 
 table(ops).
 |_. Operator |_. Status |_. Notes |
-| any |(ft). FT | |
-| all |(ft). FT | |
+| any |(im). IM | |
+| all |(im). IM | |
 | asObservable |(im). IM | |
 | aggregate |(ft). FT | |
 | and |(ft). FT | |
