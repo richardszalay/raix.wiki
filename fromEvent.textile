@@ -1,19 +1,11 @@
-pre.. static function fromEvent(dispatcher : IEventDispatcher, eventName : String, 
-    eventType : Class = null, useCapture : Boolean = false, priority : int = 0)
-
-h2. Overview
-
 Converts an event into an Observable sequence.
+
+pre. static function fromEvent(dispatcher : IEventDispatcher, eventName : String, 
+    eventType : Class = null, useCapture : Boolean = false, priority : int = 0)
 
 If _eventType_ is specified, the returned sequence will be of that type. Otherwise, the returned sequence will be of type _Event_.
 
 The _useCapture_ and _priority_ arguments will be used when adding an event listener to _dispatcher_.
-
-h3. Marble Diagrams
-
-pre. event source  --o---o---o---o--
-                |   |   |   |
-output        --o---o---o---o--
 
 h3. Remarks
 
@@ -24,6 +16,12 @@ The returned sequence is cold, causing it to add an event listener to the event 
 The returned sequence does not complete
 
 The returned sequence does not error
+
+h3. Marble Diagrams
+
+pre. event source  --o---o---o---o--
+                |   |   |   |
+output        --o---o---o---o--
 
 h3. Return Value
 
