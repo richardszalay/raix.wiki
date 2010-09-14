@@ -16,7 +16,7 @@ table(legend).
 
 h2. Initialiser Support
 
-table(legend).
+table(OPS).
 |_. Initialiser |_. Status |_. Notes |
 | defer |(im). IM | |
 | empty |(im). IM | |
@@ -31,7 +31,8 @@ table(legend).
 
 h2. Operator Support
 
-table(ops). |_. Operator |_. Status |_. Notes |
+table(ops).
+|_. Operator |_. Status |_. Notes |
 | asObservable |(im). IM | |
 | aggregate |(ft). FT | |
 | amb |(ft). FT | |
