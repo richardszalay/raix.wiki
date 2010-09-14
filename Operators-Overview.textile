@@ -30,6 +30,8 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[empty]] | Creates a sequence that immediately completes |
 | [[never]] | Creates a sequence that never interacts with observers |
 | [[start]] | Creates a sequence based on a call to a function |
+| [[defer]] | Defers selection of a sequence until the sequence is subscribed to |
+| [[asObservable]] | Hides the source sequence so it cannot be cast back to it's concrete implementation |
 |_\2. Filters |
 | [[any]] | Determines if the source sequence contains a value that satisfies a condition |
 | [[all]] | Determines if all values in the source sequence satisfy a condition |
@@ -104,9 +106,6 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[doAction]] | Allows custom code to be run when messages arrive without affecting the observer |
 | [[finallyAction]] | Executes a function when the sequence completes or errors |
 | [[let]] | Pipes a composed sequence to be mapped through a function so it can be used multiple times |
-|_\2. Etc |
-| [[defer]] | Defers selection of a sequence until the sequence is subscribed to |
-| [[asObservable]] | Hides the source sequence so it cannot be cast back to it's concrete implementation |
 |_\2. Scheduling |
 | [[observeOn]] | Defers messages to subscribers through a scheduler |
 | [[subscribeOn]] | Defers subscription to the source through a scheduler |
