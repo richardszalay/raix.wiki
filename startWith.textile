@@ -1,6 +1,6 @@
 Emits the specified values at the start of a sequence
 
-pre. function concat(values : Array, scheduler : IScheduler = null) : IObservable
+pre. function startWith(values : Array, scheduler : IScheduler = null) : IObservable
 
 Where _values_ is an array of the values to emit at the start of the sequence.
 
@@ -14,7 +14,7 @@ h3. Marble Diagrams
 
 <style type="text/css">pre.marble { line-height: 110% !important; }</style>
 
-values ─o──o──/
+pre(marble). values ─o──o──/
         │  │  │
 source  │  │  └─o──o──o───/
         │  │    │  │  │   │
