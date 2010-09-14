@@ -32,7 +32,7 @@ map = resultMap
 it = iterate
 s = state
 
-state  ────p(s)──it(s)──p(s)──it(s)──p(s)─
+state  ────p(s)──it(s)──p(s)──it(s)──p(s)
            true         true         false
             │            │            │
           map(s)       map(s)         │
