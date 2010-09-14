@@ -14,7 +14,6 @@ Operators are organised into separate categories, depending on their purpose. Th
 |_. Errors | Ways to raise or deal with errors |
 |_. Composition | Operators that allow for more composable sequences |
 |_. Scheduling | Operators that override the scheduler |
-|_. Etc | Operators that don't fit into any of the above categories |
 
 |_\2. Generate |
 | [[create]] | Creates a custom observable sequence from a function |
