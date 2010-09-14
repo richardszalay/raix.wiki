@@ -23,6 +23,10 @@ The returned sequence completes when the source sequence completes.
 
 The returned sequence errors if the source sequence errors.
 
+h3. Scheduling
+
+Unless specified, @Scheduler.synchronous@ will be used to schedule each message to subscribers while replaying.
+
 h3. Marble Diagrams
 
 <style type="text/css">pre.marble { line-height: 110% !important; }</style>
