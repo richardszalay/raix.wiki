@@ -53,7 +53,7 @@ table(ops).
 **catch** is a reserved keyword in AS3 |
 | combineLatest |(ft). FT | |
 | contains |(im). IM | |
-| concat |(pa). PA | |
+| concat |(im). IM | |
 | count |(im). IM | |
 | delay |(im). IM | Impementation of TimeSpan overload of Delay |
 | delayUntil |(im). IM | Impementation of DateTime overload of Delay |
