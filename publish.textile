@@ -1,0 +1,62 @@
+Creates a connectable sequence that can be shared by multiple obvservers
+
+@function publish() : IConnectableObservable@
+
+h2. Remarks
+
+A connectable observable allows a single source subscription to be shared by multiple observers. Subscribing to the _IConnectableObservable_ returned by _publish_ does not subscribe to the source sequence. Instead, _IConnectableObservable.connect()_ must be called. Once a connection is established, any messages (onNext, onCompleted, onError) received from the source sequence will be sent to all the observers.
+
+Conversely, unsubscribing from a _IConnectableObservable_ does not unsubscribe from the source sequence. Instead the _ICancelable_ returned by _IConnectableObservable.connect()_ must be canceled in order to cancel the source subscription.
+
+To automatically subscribe/unsubscribe from the source depending on the number of subscribers, see [[refCount]].
+
+The sequence completes with the source sequence completes.
+
+The sequence errors with the source sequence errors
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble). source   = a cold observable
+publish  = the publish sequence (when connected)
+o1,o2,o3 = observers
+
+<pre class="marble">source      ──o─────o───o──/
+              │     │   │
+publish     ──o─────o───o──/
+              │     ├┐  ├┐
+o1      ──────o─────o│──o│─/
+                    ┌┘  ┌┘
+o2                 ─o───o──/
+
+o3                           ────────────</pre>
+
+h2. Examples
+
+<pre><code>var obs : IConnectableObservable = Observable.interval(2000).take(3).publish();
+
+    obs.Subscribe(
+        function(v:int):void { trace("Observer A: " + i.toString()); },
+        function():void { trace("Observer A: Completed"); }
+    );
+
+    // After 3 seconds
+    obs.Subscribe(
+        function(v:int):void { trace("Observer B: " + i.toString()); },
+        function():void { trace("Observer B: Completed"); }
+    );
+
+    // After 6 seconds
+    obs.Subscribe(
+        function(v:int):void { trace("Observer C: " + i.toString()); },
+        function():void { trace("Observer C: Completed"); }
+    );
+
+    // Output:
+    // Observer A: 0
+    // Observer A: 1
+    // Observer A: Completed
+    // Observer B: 1
+    // Observer B: Completed
+</pre></code>
