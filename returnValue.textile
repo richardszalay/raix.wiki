@@ -24,7 +24,7 @@ h3. Return Value
 h2. Examples
 
 <pre><code>Observable.returnValue(int, 5)
-    .subscribeFunc(
+    .subscribe(
         function(value:int) : void { trace(value); },
         function():void { trace("Completed!"); }
      );
