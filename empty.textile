@@ -1,18 +1,16 @@
-pre.. static function empty(observableType : Class = null, scheduler : IScheduler = null)
-
-h2. Overview
-
 Creates an observable sequence that immediately completes.
 
-h3. Marble Diagrams
-
-pre. ------/
+pre. static function empty(observableType : Class = null, scheduler : IScheduler = null)
 
 h3. Remarks
 
 The returned sequence immediately completes
 
 The returned sequence does not raise errors
+
+h3. Marble Diagrams
+
+pre. ------/
 
 h3. Scheduling
 
