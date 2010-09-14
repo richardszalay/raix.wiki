@@ -12,7 +12,7 @@ An observable sequence can also be thought of as a stream of data, which may or 
 
 "Observable sequence" and "stream of data" may sound irrelevant to your work, but many things are a stream of data if looked at reactively:
 
-* An [[fromEvent|event] is really just a never-ending stream of _Event_ objects
+* An [[event|fromEvent]] is really just a never-ending stream of _Event_ objects
 * A [[timer|interval]] is really just a never-ending stream of numbers (0, 1, 2, ...)
 * An [[array|returnValues]] could be a stream of objects, which completes after the last one
 * A web request is a stream containing one item (the response data) or an error
