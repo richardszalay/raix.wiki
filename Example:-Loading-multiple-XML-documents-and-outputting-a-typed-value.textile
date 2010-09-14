@@ -1,6 +1,6 @@
 This page documents the use of several operators ([[xml]], [[forkJoin]], [[timeout]], [[catchError]]) to create a typed configuration object from several asynchronous sources.
 
-If you are new to RxAs, it is recommended that you read the [[Documentation Format]] and especially [[Marble Diagrams]].
+If you are new to RxAs, it is recommended that you read [[Documentation Format]] and especially [[Marble Diagrams]].
 
 h2. Scenario
 
