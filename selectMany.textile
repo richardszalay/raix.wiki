@@ -4,7 +4,7 @@ pre. function selectMany(outType : Class, selector : Function)
 
 Where _outType_ is the output type of the sequences returned by _selector_
 
-Where _selector_ is: @function (value : sourceType) : IObservable.<outType>
+Where _selector_ is: @function (value : sourceType) : IObservable.<outType>@
 
 h2. Remarks
 
