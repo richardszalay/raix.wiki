@@ -2,6 +2,6 @@ _In progress_
 
 In a marble diagram, the X axis (left to right) represents time. Each horizontal line represents a subscription to a source sequence, and vertical lines represent the effect one sequence has on another.
 
-The bottom-most line always represents the output of the sequence. That is, what your code will see if you subscribe to the operator in question. Sometimes there is only one line ([[interval]]). When there is two ([[skip]], [[take]]) it usually is for an operator that changes another sequence.
+The bottom-most line always represents the output of the sequence. That is, what your code will see if you subscribe to the operator in question. Sometimes there is only one line ([[interval]]). When there is two ([[skip]], [[take]]) the upper lines represent the _input_ to the operator.
 
 ... TODO
