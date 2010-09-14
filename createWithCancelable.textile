@@ -1,6 +1,6 @@
 Creates a custom observable sequence that uses a cancelable resource
 
-@static function create(type : Class, subscribeFunc : Function) : IObservable.<type>@
+@static function create(valueClass : Class, subscribeFunc : Function) : IObservable.<valueClass>@
 
 Where _subscribeFunc_ is @function (observer : IObserver) : ICancelable@
 
@@ -18,7 +18,7 @@ The sequence errors when _subscribeFunc_ calls _onError_ on the _IObservable_ pa
 
 h3. Return Value
 
-@IObservable.<type>@
+@IObservable.<valueClass>@
 
 h2. Examples
 
