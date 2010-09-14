@@ -1,7 +1,34 @@
-RxAs is an ActionScript 3.0 [[black-box port]] of the Reactive Extensions framework from Microsoft, though **the project is in no way connected with Microsoft**.
+RxAs is a library that simplifies asynchronous development by providing a consistant, composable, API. Common annoyances like cleanup and the merging or chaining of multiple asynchronous actions are easy with RxAs. Most importantly, all APIs are the same no matter what kind of asynchronous source you are working with, whether it's events, timers or a custom source.
 
-This documentation assumes you are already familiar with the concepts and operators of either Rx or RxJs. Since the subject is difficult to grasp initially, it won't be covered here. Instead, the [[External Resources]] page links to learning resources.
+RxAs is based on the Reactive Extensions from Microsoft. However, the project is a [[black-box port]] and *is in no way connected with Microsoft*
 
-The project is very new and far from production worthy, but a number of Rx operators have already been implemented and they are sampled on the "test bed page":http://richardszalay.github.com/rxas/RxAsTestBed/index.htm. The "unit tests":http://richardszalay.github.com/rxas/RxAsTests/index.htm can also be run online.
+If you are new to Rx, it is recommend that you start with the Overview as it describes the model. Don't worry, there are only two interfaces.
 
-For more information on the status of the project, see [[Implementation Progress]]
+However, if you'd like to jump straight into the code, there's a simple example below.
+
+* [[Overview]]
+* [[Working with multiple sequences]]
+* [[Extending RxAs]]
+
+When you're ready to explore the framework further, bookmark the [[Operators (Methods) Reference|Operators Overview]].
+
+h2. Example
+
+Let's look at a simple example:
+
+pre. var source : IObservable = Observable.fromEvent(stage, MouseEvent.MOUSE_DOWN)
+    .throttle(1000)
+    .take(3);
+//
+source.subscribeFunc(function(event:MouseEvent):void
+{
+    trace("The mouse moved!");
+});
+
+When the above sequence is subscribed to, it will add an event listener to stage. After that, mouse clicks will be accepted at a maximum of one per second (throttle), and only the first three of those will be taken (take). Each value will be sent to the observer's onNext method. After all three have been sent the sequence will complete, calling the observer's onNext and removing the event listener from the stage.
+
+This is only a simple example, but shows how complex requirements can be expressed simply and without having to maintain state for the plumbing code. There's a few things to note about this code:
+
+* All the operators work with, and return, IObservable. That means that it doesn't matter if the original source is an event, a timer or something custom
+* The subscribing code only relies on an IObservable to subscribe to, so the source is easy to replace with an entirely different implementation
+* Don't worry about the use of closures. If you don't like closures, you don't have to use them.
