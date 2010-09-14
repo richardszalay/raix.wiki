@@ -87,5 +87,5 @@ h2. Operator Support
 | timestamp |(pa). PA | |
 | toAsync |(iq). IQ | Potentially just it through an alternate scheduler |
 | using |(iq). IQ | Is this applicable with the absence of IDisposable in AS3? |
-| where |(pa). PA | |
+| where |(im). IM | |
 | zip |(pa). PA | |
