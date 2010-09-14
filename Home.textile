@@ -2,7 +2,7 @@ RxAs is a functional, composable, API that simplifies development of asynchronou
 
 Common annoyances like cleanup and the merging or chaining of multiple asynchronous actions are easy with RxAs. Most importantly, all APIs are the same no matter what kind of asynchronous source you are working with, whether it's events, timers or a custom source.
 
-RxAs is based on the Reactive Extensions from Microsoft. However, the project is a [[black-box port]] and *is in no way connected with Microsoft*
+RxAs is based on the Reactive Extensions from Microsoft. However, the project is a [[black-box port]] and *is in no way connected with Microsoft*. Developers of Rx or RxJs might be interested in the [[Changes from Rx|API differences]].
 
 If you are new to Rx, it is recommend that you start with the Overview as it describes the model. Don't worry, there are only two interfaces.
 
