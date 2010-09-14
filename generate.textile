@@ -1,15 +1,15 @@
 Creates a custom observable sequence that is controlled by methods supplied as arguments.
 
 pre. static function generate(type : Class, initialState : Object, predicate : Function, 
-    resultMap : Function, iterate : Function, scheduler : IScheduler = null)
+    iterate : Function, resultMap : Function, scheduler : IScheduler = null)
 
 Where _type_ is the type of the values that will be emitted by the observable sequence. That is, the type of the return value of _resultMap_ but not necessarily the type of _initialState_.
 
 Where predicate is @function(state : stateType) : Boolean@
 
-Where resultMap is @function(state : stateType) : type@
-
 Where iterate is @function(state : stateType) : stateType@
+
+Where resultMap is @function(state : stateType) : type@
 
 h2. Remarks
 
@@ -51,8 +51,8 @@ h2. Examples
 
 <pre><code>Observable.generate(String, 5,
         function(s:int):Boolean { return s <= 20; },
-        function(s:int):String { return s.toString() + "!"; },
-        function(s:int):int { return s + 5; }
+        function(s:int):int { return s + 5; },
+        function(s:int):String { return s.toString() + "!"; }
     )
     .subscribe(
         function(value : int) : void { trace(value); },
