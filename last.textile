@@ -37,7 +37,7 @@ h2. Examples
 <pre><code>var source : IObservable = Observable.range(0, 5)
     .last();
 
-source.subscribeFunc(
+source.subscribe(
     function(value : int) : void { trace(value; },
     function() : void { trace("Completed!"); }
     );
