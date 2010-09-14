@@ -27,7 +27,7 @@ h3. Return Value
 h2. Examples
 
 <pre><code>Observable.interval(1000)
-    .subscribeFunc(function(index : int) : void
+    .subscribe(function(index : int) : void
     {
         trace("1 second has elapsed (" (index+1).toString() + " total)");
     });
