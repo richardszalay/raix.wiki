@@ -30,13 +30,12 @@ h2. Examples
 <pre><code>var toggle : Boolean = false;
 
 var source : IObservable = Observable.defer(int, function() : IObservable
-    {
-        toggle = !toggle;
-
-        return (toggle)
-            ? Observable.value(50)
-            : Observable.value(100);
-    });
+{
+    toggle = !toggle;
+    return (toggle)
+        ? Observable.value(50)
+        : Observable.value(100);
+});
 
 var observer : IObserver = Observer.create(
         function(x:int) : void { trace(x); },
