@@ -16,7 +16,7 @@ table(legend).
 
 h2. Initialiser Support
 
-table(OPS).
+table(ops).
 |_. Initialiser |_. Status |_. Notes |
 | defer |(im). IM | |
 | empty |(im). IM | |
