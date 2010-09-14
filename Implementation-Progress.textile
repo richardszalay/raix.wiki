@@ -1,6 +1,6 @@
 This page outlines the current level of support for various Rx operators
 
-<style type="text/css">td.st { text-align: center; } td.im { background-color: green; color: white; } td.pa { background-color: orange; color: white; } td.ft { background-color: blue; color: white; } td.ns { background-color: red; color: white; } td.iq { background-color: #EFE03B; }</style>
+<style type="text/css">td.st, th.st { text-align: center; } td.im, th.im { background-color: green; color: white; } td.pa, th.pa { background-color: orange; color: white; } td.ft, th.ft { background-color: blue; color: white; } td.ns, th.ns { background-color: red; color: white; } td.iq, th.iq { background-color: #EFE03B; }</style>
 
 <script type="text/javascript">document.write('Test');</script>
 
