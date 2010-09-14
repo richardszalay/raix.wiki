@@ -6,7 +6,8 @@ This page outlines the current level of support for various Rx operators
 
 h2. Legend
 
-table(legend). |_. Status |_. Meaning |
+table(legend).
+|_. Status |_. Meaning |
 |_(im). IM | *Implemented* including unit tests |
 |_(pa). PA | *Partial* implemented with working examples, but may not function correctly on onError/onComplete or on thrown errors |
 |_(ft). FT | *Future* planned but not yet implemented |
@@ -15,7 +16,8 @@ table(legend). |_. Status |_. Meaning |
 
 h2. Initialiser Support
 
-table(ops). |_. Initialiser |_. Status |_. Notes |
+table(legend).
+|_. Initialiser |_. Status |_. Notes |
 | defer |(im). IM | |
 | empty |(im). IM | |
 | [[fromEvent]] |(im). IM | Signature changed to match addEventListener |
