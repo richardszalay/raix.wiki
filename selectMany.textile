@@ -14,33 +14,35 @@ The returned sequence raises an error if the source sequence raises an error *or
 
 h3. Marble Diagrams
 
-pre. xs = source
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. xs = source
 ys = output
 s = selector
 
-pre. xs    --o----o-----o-----/
-        |    |     |
+xs    ──o────o─────o─────/
+        │    │     │
        s(x) s(x)  s(x)
-        |    |     |
-        └-o--|--/  |
-          |  |     |
-          |  └o--o-|---o-----o/
-          |   |  | |   |     |
-          |   |  | └o--|--o--|--o-/
-          |   |  |  |  |  |  |  |
-ys    ----o---o--o--o--o--o--o--o-/
+        │    │     │
+        └─o──│──/  │
+          │  │     │
+          │  └o──o─│───o─────o/
+          │   │  │ │   │     │
+          │   │  │ └o──│──o──│──o─/
+          │   │  │  │  │  │  │  │
+ys    ────o───o──o──o──o──o──o──o─/
 
-pre. xs    --o----o-----o----
-        |    |     |
+xs    ──o────o─────o────
+        │    │     │
        s(x) s(x)  s(x)
-        |    |     |
-        └-o--|--/  |
-          |  |     |
-          |  └o--o-|---x
-          |   |  | |   |
-          |   |  | └o--|
-          |   |  |  |  |
-ys    ----o---o--o--o--x
+        │    │     │
+        └─o──│──/  │
+          │  │     │
+          │  └o──o─│───x
+          │   │  │ │   │
+          │   │  │ └o──│
+          │   │  │  │  │
+ys    ────o───o──o──o──x
 
 h3. Return Value
 
