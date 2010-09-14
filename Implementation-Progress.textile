@@ -44,14 +44,14 @@ h2. Operator Support
 | dematerialize |(ft). FT | |
 | doAction |(ft). FT | |
 | finallyAction |(ft). FT | |
-| first |(ft). FT | |
-| firstOrDefault |(ft). FT | |
+| first |(im). IM | |
+| firstOrDefault |(im). IM | |
 | forkJoin |(ft). FT | |
 | fromAsyncPattern |(iq). IQ | Need to investigate a good equivalent |
 | distinctUntilChanged |(ft). FT | |
 | join |(ft). FT | |
-| last |(ft). FT | |
-| lastOrDefault |(ft). FT | |
+| last |(im). IM | |
+| lastOrDefault |(im). IM | |
 | latest |(ft). FT | |
 | latestValue |(ft). FT | |
 | let |(pa). PA | |
