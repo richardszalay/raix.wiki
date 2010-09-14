@@ -77,14 +77,14 @@ h2. Examples
 
     // Trace output is:
     // log value @ [timestamp value] = 1
-    // 1
+    // 100
     // log value @ [timestamp value] = 2
-    // 2
+    // 200
     // log value @ [timestamp value] = 3
-    // 3
+    // 300
     // log value @ [timestamp value] = 4
-    // 4
+    // 400
     // log value @ [timestamp value] = 5
-    // 5
+    // 500
     // Completed
 </code></pre>
