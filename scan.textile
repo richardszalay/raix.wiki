@@ -21,21 +21,23 @@ The returned sequence raises an error if the source sequence raises an error or 
 
 h3. Marble Diagrams
 
-pre.. a = accumulator
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. a = accumulator
 av = accumulated value
 xs = source
 ys = output
 
-xs ----o--------o--------o-----/
-    a(av,x)  a(av,x)  a(av,x)  |
-       |        |        |     |
-ys ----o--------o--------o-----/
+xs ────o────────o────────o─────/
+    a(av,x)  a(av,x)  a(av,x)  │
+       │        │        │     │
+ys ────o────────o────────o─────/
       av       av       av
 
-xs ---------------/
-                  |
-                  |
-ys ---------------/
+xs ───────────────/
+                  │
+                  │
+ys ───────────────/
 
 h3. Return Value
 
