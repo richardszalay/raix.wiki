@@ -1,0 +1,63 @@
+Allows custom code to be run when messages arrive without affecting the observer.
+
+@function doNext(nextAction:Function = null, completedAction:Function = null, errorAction:Function = null) : IObservable.<sourceType>@
+
+Where _nextAction_ is @function (value : sourceType) : void@
+
+Where _completedAction_ is @function () : void@
+
+Where _errorAction_ is @function (error : Error) : void@
+
+h2. Remarks
+
+Calls the appropriate function (onNext, onCompleted, onError) when a message arrives.
+
+If null is supplied for any function, no action will be performed for that message type.
+
+The returned sequence completes if the source sequence completes
+
+The returned sequence errors if the source sequence errors or if _nextAction_, _completedAction_ or _errorAction_ throw an error
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. n(x) = nextAction
+c() = completedAction
+e(x) = errorAction
+
+xs ──o─────o─────/
+     ├n(x) ├n(x) ├c()
+zs ──o─────o─────/
+
+ws ──o─────o─────x
+     ├n(x) ├n(x) ├e(x)
+xs ──o─────o─────x
+
+h3. Scheduling
+
+Unless specified, @Scheduler.synchronous@ will be used to schedule the subscription to each source, including the first.
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>Observable.returnValue(1)
+    .doAction(
+        function(x:int):void { trace("[do] next - " + i.toString()); }
+        function():void { trace("[do] completed"; }
+    )
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); },
+        function(e:Error) : void { trace("Error: " + e.message); }
+    );
+
+    // Trace output is:
+    // [do] next - 1
+    // 1
+    // [do] complete
+    // Completed
+</code></pre>
