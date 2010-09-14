@@ -1,0 +1,45 @@
+Ignores values from a source sequence until a value is received from another sequence 
+
+pre. function skipUntil(other : IObservable) : IObservable
+
+h3. Remarks
+
+_other_ is also subscribed to. The values in the source sequence are skipped until _other_ emits a value, at which time _other_ is unsubscribed from and all remaining values in the source sequence are emitted.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence errors when the source sequence errors or when the other sequence errors.
+
+h3. Marble Diagrams
+
+pre. xs = source
+ys = output
+p(x) = predicate
+
+pre. other ----------o
+xs    --o--o--o--o--o--/
+                 |  |  |
+                 |  |  |
+                 |  |  |
+ys    -----------o--o--/
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var source : IObservable = Observable.interval(500)
+    .skipUntil( Observable.interval(2001) );
+
+source.subscribe(function(value : int) : void
+    {
+        trace(value);
+    });
+
+// Trace output is:
+// 4 (at 2500 ms)
+// 5 (at 3000 ms)
+// 6 (at 3500 ms)
+// ...
+</code></pre>
