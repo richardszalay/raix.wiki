@@ -37,7 +37,7 @@ h2. Examples
 
 <pre><code>Observable.range(1, 5)
     .sum()
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
@@ -49,7 +49,7 @@ h2. Examples
 
 <pre><code>Observable.empty(int)
     .sum()
-    .subscribeFunc(
+    .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
     );
