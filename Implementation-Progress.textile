@@ -26,6 +26,7 @@ table(ops).
 | fromAsyncPattern |(iq). IQ | Considering the best equivalent |
 | generate |(ft). FT | |
 | interval |(pa). PA | |
+| onErrorResumeNext |(im). IM | |
 | never |(im). IM | |
 | range |(im). IM | |
 | timer |(ft). FT | |
@@ -70,7 +71,7 @@ table(ops).
 | mostRecent |(ns). NS | Returning IEnumerable would require blocking which is not possible |
 | observeOn |(im). IM | |
 | ofType |(im). IM | |
-| onErrorResumeNext |(ft). FT | |
+| onErrorResumeNext |(im). IM | |
 | prune |(ft). FT | |
 | publish |(ft). FT | |
 | removeTimestamp |(im). IM | |
