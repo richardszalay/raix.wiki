@@ -33,7 +33,7 @@ p. The line on "source" represents the time from when _IConnectableObservable.co
 
 h3. Return value
 
-@IConnectableObservable.<sourceType>@
+@IConnectableObservable.<sourceValueClass>@
 
 h2. Examples
 
