@@ -1,6 +1,6 @@
 Subscribes to multiple source sequences and emits an array of the last value of sequence after all have completed
 
-@static function forkJoin(sources : Array) : IObservable@
+@static function forkJoin(sources : Array) : IObservable.<Array>@
 
 h2. Remarks
 
