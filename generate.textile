@@ -5,17 +5,11 @@ pre. static function generate(type : Class, initialState : Object, predicate : F
 
 Where _type_ is the type of the values that will be emitted by the observable sequence. That is, the type of the return value of _resultMap_ but not necessarily the type of _initialState_.
 
-Where predicate is:
+Where predicate is @function(state : stateType) : Boolean@
 
-pre. function(state : stateType) : Boolean
+Where resultMap is @function(state : stateType) : type@
 
-Where resultMap is:
-
-pre. function(state : stateType) : type
-
-Where iterate is:
-
-pre. function(state : stateType) : stateType
+Where iterate is @function(state : stateType) : stateType@
 
 h2. Remarks
 
@@ -31,17 +25,19 @@ The returned sequence raises an error if _iterate_, _predicate_ or _resultMap_ t
 
 h3. Marble Diagrams
 
-pre.. p = predicate
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. p = predicate
 map = resultMap
 it = iterate
 s = state
 
-state  ----p(s)--it(s)--p(s)--it(s)--p(s)-
+state  ────p(s)──it(s)──p(s)──it(s)──p(s)─
            true         true         false
-            |            |            |
-          map(s)       map(s)         |
-            |            |            |
-output -----o------------o------------/
+            │            │            │
+          map(s)       map(s)         │
+            │            │            │
+output ─────o────────────o────────────/
 
 h3. Scheduling
 
