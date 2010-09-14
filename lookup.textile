@@ -6,7 +6,7 @@ Where _keySelector_ is @function () : Object@
 
 h2. Remarks
 
-Similar to [[defer]] and [[ifElse]], lookup allows the selection of the actual sequence to be defered until the point of subscription. At this point, _keySelector_ will be called and the return value will be used as a key into _dictionary_. The _IObservable_ found in the dictionary will be subscribed to.
+Similar to [[defer]] and [[ifElse]], _lookup_ allows the selection of the actual sequence to be defered until the point of subscription. At this point, _keySelector_ will be called and the return value will be used as a key into _dictionary_. The _IObservable_ found in the dictionary will be subscribed to.
 
 The returned sequence completes when the approprate sequence completes.
 
