@@ -1,6 +1,6 @@
 "as3-signals":http://github.com/robertpenner/as3-signals is a project by Robert Penner which adds C#-style events to ActionScript. This article describes the process of wrapping a Signal with an IObservable sequence, thereby gaining access to all the RxAs operators and being able to merge multiple sequences together.
 
-In it's simplest form, there's not actually much involved. Observable.createWithCancelable can be used to hookup a temporary listener and Cancelable.create can be used to remove the listener:
+In it's simplest form, there's not actually much involved. [[Observable.createWithCancelable|createWithCancelable]] can be used to hookup a temporary listener and Cancelable.create can be used to remove the listener:
 
 <pre><code>return Observable.createWithCancelable(Array, function(observer : IObserver) : ICancelable
 {
