@@ -62,3 +62,29 @@ h2. Examples
     // [do] complete
     // Completed
 </code></pre>
+
+<pre><code>Observable.range(1, 5)
+    .timestamp()
+    .doAction(
+        function(ts:TimeStamped):void { trace("log value @ " + ts.timestamp.toString() + " = " + i.toString()); }
+    )
+    .removeTimestamp()
+    .select(function(i:int) : int { return i * 100; })
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // log value @ [timestamp value] = 1
+    // 1
+    // log value @ [timestamp value] = 2
+    // 2
+    // log value @ [timestamp value] = 3
+    // 3
+    // log value @ [timestamp value] = 4
+    // 4
+    // log value @ [timestamp value] = 5
+    // 5
+    // Completed
+</code></pre>
