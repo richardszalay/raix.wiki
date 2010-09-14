@@ -47,7 +47,7 @@ h2. Operator Support
 | dematerialize |(im). IM | |
 | distinctUntilChanged |(im). IM | |
 | doAction |(ft). FT | **do** is a reserved keyword in AS3 |
-| finallyAction |(ft). FT | **finally** is a reserved keyword in AS3 |
+| finallyAction |(im). IM | **finally** is a reserved keyword in AS3 |
 | first |(im). IM | |
 | firstOrDefault |(im). IM | |
 | forkJoin |(ft). FT | |
