@@ -21,6 +21,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[timer]] |
 | [[throwError]] |
 | [[returnValue]] |
+| [[returnValues]] |
 | [[fromEvent]] |
 | [[fromAsyncPattern]] |
 | [[empty]] |
