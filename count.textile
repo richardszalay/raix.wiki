@@ -1,0 +1,60 @@
+Returns the number of elements in the source sequence
+
+pre. static function count() : IObservable
+
+h2. Remarks
+
+When the sequence completes, returns the number of values in the sequence.
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence raises an error if the source sequence raises an error.
+
+h3. Marble Diagrams
+
+pre.. xs = source
+ys = output
+
+xs ---o---o--o--o-/
+                  |
+                  |
+ys ---------------o/
+                  4
+
+xs ---------------/
+                  |
+                  |
+ys ---------------o/
+                  0
+
+h3. Return Value
+
+@IObservable.<uint>@
+
+h2. Examples
+
+<pre><code>Observable.range(10, 5)
+    .count()
+    .subscribeFunc(
+        function(value : int) : void { trace(value); },
+        function():void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 5
+    // Completed
+</code></pre>
+
+<pre><code>// Counts the number of even numbers between 1 and 50 (inclusive)
+Observable.range(1, 50)
+    .where(function(x:int):Boolean { return (x % 2) == 0; })
+    .count()
+    .subscribeFunc(
+        function(value : int) : void { trace(value); },
+        function():void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 25
+    // Completed
+</code></pre>
