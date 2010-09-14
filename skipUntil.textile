@@ -18,10 +18,9 @@ pre(marble).. xs = source
 ys = output
 p(x) = predicate
 
-other ──────────o
 xs    ──o──o──o──o──o──/
                  │  │  │
-                 │  │  │
+other ──────────o│  │  │
                  │  │  │
 ys    ───────────o──o──/
 
