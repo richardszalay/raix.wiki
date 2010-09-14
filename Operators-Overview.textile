@@ -78,6 +78,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 |_\2. Sharing |
 | [[prune]] |
 | [[publish]] |
+| [[refCount]] |
 |_\2. Metadata |
 | [[timeInterval]] |
 | [[removeTimeInterval]] |
