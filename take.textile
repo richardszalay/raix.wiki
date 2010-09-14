@@ -10,11 +10,13 @@ The returned sequence errors when the source sequences errors
 
 h3. Marble Diagrams
 
-pre. xs  --o--o--o
-      |  |  |
-      0  1  n
-      |  |  |
-ys  --o--o--o/
+pre(marble).. x = count
+
+xs  ──o──o─────o
+      │  │     │
+      1  2 ... n
+      │  │     │
+ys  ──o──o─────o/
 
 h3. Return Value
 
