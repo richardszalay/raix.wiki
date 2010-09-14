@@ -1,0 +1,63 @@
+Creates an _rx.IConnectableObservable_ that repeats the last value from the source to subscribers after the original observable completes.
+
+@function prune(scheduler : IScheduler = null) : IConnectableObservable@
+
+h2. Remarks
+
+See [[publish]] for an overview of _rx.IConnectableObservable_.
+
+Prune is quite often a good choice for situations where a observer may want to subscribe to a hot sequence after it has already completed. Namely, the return of a web request (where there is only one value). In these cases, prune can be used to 'remember' the last value from the source sequence. For an operator that remembers _all_ values in the source sequence, see [[replay]].
+
+Any observers that are subscriving while the source sequence is still live will receive live messages.
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. source = source sequence (when connected to)
+observer 1 = subscriber during sequence
+observer 2 = subscriber after sequence completes
+
+                     ┌─────────┐
+source     ──o───o───o───/     │
+                 │   │   │     │
+observer 1      ─o───o───/     │
+                               │
+observer 2                    ─o/
+
+p. The line on "source" represents the time from when _IConnectableObservable.connect()_ was called until the sequence completed.
+
+"observer 1" subscribed while the source sequence was still running, but after the first value was emitted. It, therefore, received live values but missed the first value.
+
+"observer 2" subscribed sometime after the source sequence finished and therefore received the last value received from the source sequence and is then completed.
+
+h3. Return value
+
+@IConnectableObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var obs : IConnectableObservable Observable.fromEvent(stage, MouseEvent.MOUSE_MOVE)
+    .select(String, function(ev:MouseEvent) : String { return ev.x.toString() + "," + ev.y.toString(); })
+    .take(3)
+    .prune();
+
+    obs.subscribeFunc(
+        function(coords : String) : void { trace("Live: " + coords); }
+    );
+
+    obs.connect();
+
+    // Some time later, after 3 mouse movements
+
+    obs.subscribeFunc(
+        function(coords : String) : void { trace("Later: " + coords); }
+    );
+
+    // Trace output is:
+    // Live: 50,50
+    // Live: 50,51
+    // Live: 52,51
+    // (some time later)
+    // Later: 52,51
+</code></pre>
