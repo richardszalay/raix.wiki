@@ -12,7 +12,7 @@ h3. Marble Diagrams
 
 <style type="text/css">pre.marble { line-height: 110% !important; }</style>
 
-pre.. xs = source
+pre(marble).. xs = source
 ys = output
 
 xs ───o───o───o───o─/
