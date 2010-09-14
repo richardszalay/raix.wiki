@@ -21,7 +21,7 @@ Unless specified, @Scheduler.asynchronous@ will be used to schedule the call to 
 
 h3. Return Value
 
-@Function@
+@function(... args) : IObservable@
 
 h2. Examples
 
