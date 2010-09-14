@@ -1,6 +1,6 @@
 Executes a function when the sequence completes or errors.
 
-@function finallyAction(action : Function) : IObservable.<sourceType>@
+@function finallyAction(action : Function) : IObservable.<sourceValueClass>@
 
 Where _action_ is @function () : void@
 
@@ -26,7 +26,7 @@ zs ──o─────o─────x
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<sourceValueClass>@
 
 h2. Examples
 
