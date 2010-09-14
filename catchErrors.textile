@@ -1,0 +1,89 @@
+Runs a specific sequence when an error occurs, and prevents the original error message from being emitted
+
+pre. static function catchErrors(sources : Array.<IObservable>) : IObservable.<sourcesType>
+
+h2. Remarks
+
+Subscribes to the first sequence in _sources_. If an error occurs, the current sequence is unsubscribed from and the next sequence in _sources_.
+
+The returned sequence completes if the current sequence in _sources_ completes
+
+The returned sequence errors if the last sequence in _sources_ errors.
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+pre(marble).. ws,xs,ys = sources
+zs       = output
+
+ws ──o─────o─────x
+     │     │     │
+xs   │     │     └─o─o─x
+     │     │       │ │ │
+ys   │     │       │ │ └─o─o─/
+     │     │       │ │   │ │ │
+zs ──o─────o───────o─o───o─o─/
+
+ws ──o─────o─────x
+     │     │     │
+xs   │     │     └─o─o─x
+     │     │       │ │ │
+ys   │     │       │ │ └─o─o─x
+     │     │       │ │   │ │ │
+zs ──o─────o───────o─o───o─o─x
+
+h3. Scheduling
+
+Unless specified, @Scheduler.synchronous@ will be used to schedule the subscription to each source, including the first.
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>var sourceA : IObservable = Observable.returnValue(1)
+    .concat(int, Observable.throwError(new Error("Error 1"));
+
+var sourceB : IObservable = Observable.returnValue(2)
+    .concat(int, Observable.throwError(new Error("Error 2"));
+
+var sourceC : IObservable = Observable.returnValue(3);
+
+Observable.catchErrors([sourceA, sourceB, sourceC])
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); },
+        function(e:Error) : void { trace("Error: " + e.message); }
+    );
+
+    // Trace output is:
+    // 1
+    // 2
+    // 3
+    // Completed
+</code></pre>
+
+<pre><code>var sourceA : IObservable = Observable.returnValue(1)
+    .concat(int, Observable.throwError(new Error("Error 1"));
+
+var sourceB : IObservable = Observable.returnValue(2)
+    .concat(int, Observable.throwError(new Error("Error 2"));
+
+var sourceC : IObservable = Observable.returnValue(3)
+    .concat(int, Observable.throwError(new Error("Error 3"));
+
+Observable.catchErrors([sourceA, sourceB, sourceC])
+    .subscribe(
+        function(x:int) : void { trace(x); },
+        function() : void { trace("Completed"); },
+        function(e:Error) : void { trace("Error: " + e.message); }
+    );
+
+    // Trace output is:
+    // 1
+    // 2
+    // 3
+    // Error: Error 3
+</code></pre>
