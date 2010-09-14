@@ -1,0 +1,46 @@
+Emits the specified values at the start of a sequence
+
+pre. function concat(values : Array, scheduler : IScheduler = null) : IObservable
+
+Where _values_ is an array of the values to emit at the start of the sequence.
+
+h2. Remarks
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence raises an error if the source sequence raises an error.
+
+h3. Marble Diagrams
+
+<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
+values ─o──o──/
+        │  │  │
+source  │  │  └─o──o──o───/
+        │  │    │  │  │   │
+zs     ─o──o────o──o──o───/
+
+h3. Scheduler
+
+Unless specified, this operator uses @Scheduler.defaultScheduler@ to schedule each element in _values_.
+
+h3. Return Value
+
+@IObservable.<sourceType>@
+
+h2. Examples
+
+<pre><code>Observable.range(1, 3).startWith([500, 501])
+    .subscribeFunc(
+        function(value : int) : void { trace(value); },
+        function():void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 500
+    // 501
+    // 1
+    // 2
+    // 3
+    // Completed
+</code></pre>
