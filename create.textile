@@ -9,7 +9,7 @@ h2. Remarks
 
 When the sequence is subscribed to, subscribeFunc will be called with the observer being subscribed to. The function may call any combination of onNext, onComplete and onError at any point (even asynchronously). However, out of order calls (eg. onComplete -> onNext) will be ignored.
 
-When the sequence completes, errors or is unsubscribed from, the function returned by _subscribeFunc_ will be called.
+When the sequence completes, errors or is unsubscribed from, the function returned by _subscribeFunc_ will be called. If the asynchronous operation is cancelable, it should be done so here.
 
 If _subscribeFunc_ returns null, an _ArgumentError_ will be thrown. If there is no functionality to cleanup, consider using _createWithCancelable_ and returning _Cancelable.empty_.
 
@@ -31,7 +31,7 @@ h2. Examples
         observer.onNext(2);
         observer.onCompleted();
 
-        // This operation is not cancellable
+        // This operation is not cancelable
         return function():void{}
     });
 
