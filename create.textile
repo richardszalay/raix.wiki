@@ -30,6 +30,9 @@ h2. Examples
         observer.onNext(1);
         observer.onNext(2);
         observer.onCompleted();
+
+        // This operation is not cancellable
+        return function():void{}
     });
 
 source.subscribe(
