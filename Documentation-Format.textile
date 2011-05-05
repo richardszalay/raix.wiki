@@ -10,7 +10,7 @@ h3. Generics Syntax
 
 The documentation often uses generics syntax (like Vector.<*>). This syntax is not supported by ActionScript; it is only used to describe a class with more detail.
 
-@IObservable.<int>@ refers to an IObservable with a _valueClass_ property of class _int_. It also means that values sent to an IObserver's onNext method will be of class _int_.
+@IObservable.<int>@ refers to an IObservable the emits values of type _int_ (though this is not enforced), meaning that values sent to an IObserver's onNext method will be of class _int_.
 
 @Array.<int>@ refers to an array of int values.
 
