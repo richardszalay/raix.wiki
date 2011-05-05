@@ -1,0 +1,45 @@
+Maps values from a source sequence through a function and emits the returned values.
+
+pre. function select(valueClass : Class, selector : Function) : IObservable.<valueClass>
+
+Where _valueClass_ is the output type of _selector_
+
+Where _selector_ is: @function (value : sourceType) : valueClass@
+
+h2. Remarks
+
+The returned sequence completes when the source sequence completes.
+
+The returned sequence raises an error if the source sequence raises an error.
+
+h3. Marble Diagrams
+
+pre(marble).. s = selector
+
+xs    ──o────o────o───/
+        │    │    │   │
+       s(x) s(x) s(x) │
+        │    │    │   │
+ys    ──o────o────o───/
+
+h3. Return Value
+
+@IObservable.<valueClass>@
+
+h2. Examples
+
+<pre><code>Observable.range(0, 5)
+    .select(function(v:int) : String { return v.toString() + "!"; })
+    .subscribe(
+        function(value : String) : void { trace(value); },
+        function():void { trace("Completed"); }
+    );
+
+    // Trace output is:
+    // 0!
+    // 1!
+    // 2!
+    // 3!
+    // 4!
+    // Completed
+</code></pre>
