@@ -12,7 +12,7 @@ The returned sequence errors if a _Notification_ value of kind _NotificationKind
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. (o,x,/) = Instances of Notification (next, error, complete)
 

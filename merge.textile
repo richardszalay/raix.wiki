@@ -18,7 +18,7 @@ The returned sequence raises an error if the source sequence (_others_ and _sour
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. sources = sources / others
 yz = output

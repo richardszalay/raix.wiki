@@ -15,7 +15,7 @@ The returned sequence emits an error if the returned AsyncToken calls _IResponde
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. token = AsyncToken returned by f(args)
 

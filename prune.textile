@@ -12,7 +12,7 @@ Any observers that are subscriving while the source sequence is still live will 
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. source = source sequence (when connected to)
 observer 1 = subscriber during sequence

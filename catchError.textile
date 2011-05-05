@@ -12,7 +12,7 @@ The returned sequence errors if an error occurs in the second sequence and an er
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. xs    ──o─────o─────x
         │     │     │

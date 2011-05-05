@@ -17,7 +17,7 @@ The returned sequence errors if _deferFunc_ throws an error or if the sequence r
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. f(e) = deferFunc(error)
 

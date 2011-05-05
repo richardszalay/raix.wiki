@@ -12,7 +12,7 @@ The returned sequence errors when the source sequence errors or when the other s
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. xs = source
 ys = output

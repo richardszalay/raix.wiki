@@ -15,7 +15,7 @@ The returned sequence errors if the source sequence errors or if _predicate_ thr
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. p() = predicate
 

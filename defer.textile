@@ -13,7 +13,7 @@ The returned sequence errors if the source sequence errors or if _func_ throws a
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. xs ─┐
    f()

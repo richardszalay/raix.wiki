@@ -1,11 +1,11 @@
-Limits how often values from a source sequence will be accepted from a source
+﻿Ignores values that are followed by another value within a set period of time.
 
 pre. function throttle(dueTimeMs : uint, 
-    scheduler : IScheduler = null) : IObservable.<sourceValueClass>
+    scheduler : IScheduler = null) : IObservable
 
 h3. Remarks
 
-Only the first value in every _dueTimeMs_ milliseconds window will be allowed through.
+When no extra values are emitted for _dueTimeMs_, the latest value is emitted. A simple example is textbox autocomplete, where results should only be queries after a few hundred milliseconds of inactivity.
 
 The returned sequence completes when the source sequence completes.
 
@@ -13,17 +13,17 @@ The returned sequence errors when the source sequences errors.
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. xs = source
 ys = output
 
-xs  ──o──o──o──o──o─oo─o──────/
-      │           │           │
-      │ dueTimeMs │ dueTimeMs │
-      │-----------│-----------│
-      │           │           │
-ys  ──o───────────o───────────/
+xs  ──o──o──o──o─────────────o─o─/
+               │               │ 
+               │ dueTimeMs     │ 
+               └-----------┐   └-┐
+                           │     │
+ys  ───────────────────────o─────o/
 
 h3. Scheduling
 
@@ -31,20 +31,21 @@ Unless specified, this operator uses @Scheduler.synchronous@ to determine time
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable@
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.interval(500)
-    .throttle(1000);
-
-source.subscribe(function(value : int) : void
+<pre><code>var source : IObservable = Observable.fromEvent(textBox, Event.CHANGED)
+    .throttle(500)
+    .map(function(e:Event):String
     {
-        trace(value);
+        return textBox.text;
     });
 
-// Trace output is:
-// 0 (at 500ms from start)
-// 2 (at 1500ms from start)
-// 4 (at 2500ms from start)
+source.subscribe(function(text : String) : void
+    {
+        trace(text);
+    });
+
+// Trace output is text of textbox after 500ms of inactivity
 </code></pre>

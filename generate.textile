@@ -25,7 +25,7 @@ The returned sequence raises an error if _iterate_, _predicate_ or _resultMap_ t
 
 h3. Marble Diagrams
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 pre(marble).. p = predicate
 map = resultMap

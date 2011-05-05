@@ -20,7 +20,7 @@ If there is a label below a symbol (usually "o"), it can mean several things:
 * Usually it represents the value of "o" (see Example 1)
 * If the label looks like a function call, like "f(x)", it means that the value from "xs" is passed to the function "f". A legend will appear above these marble diagrams to explain each function.
 
-<style type="text/css">pre.marble { line-height: 110% !important; }</style>
+
 
 h2. Example 1: Range
 
