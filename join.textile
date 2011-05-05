@@ -43,7 +43,6 @@ rs ──────o──o──o─/│
          │  │  │  ││  │
 ys ──────o──o──o──oo──/
 
-
 p. In the above example 0 and 4 are emitted (at different times) from the left sequence and 1, 2 and 3 are emitted from the right sequence. Values 1 and 2 occur within 0's lifetime so are emitted via _resultSelector_. Value 4 is emitted during 2 and 3's lifetime, so two more values are emitted (4,2 and 4,3). The sequence completes after 2's lifetime ends because the right sequence has already completed and there are no more active right values so no more combinations can occur.
 
 h3. Return Value
