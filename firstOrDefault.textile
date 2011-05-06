@@ -1,6 +1,6 @@
-Emits the first value from a source sequence or the default value if the source sequence is empty.
+﻿Emits the first value from a source sequence or the default value if the source sequence is empty.
 
-pre. function firstOrDefault() : IObservable.<sourceValueClass>
+pre. function firstOrDefault() : IObservable.<T>
 
 h3. Remarks
 
@@ -34,11 +34,11 @@ ys  ──────o
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.empty(int)
+<pre><code>var source : IObservable = Observable.empty()
     .firstOrDefault();
 
 source.subscribe(

@@ -1,6 +1,6 @@
-Filters out values that are not instances of a certain type (or a sub-class of that type)
+﻿Filters out values that are not instances of a certain type (or a sub-class of that type)
 
-pre. function ofClass(valueClass : Class)
+pre. function ofClass(valueClass : Class) : IObservable.<valueClass>
 
 h3. Remarks
 
@@ -31,7 +31,7 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.fromArray(Object, 
+<pre><code>var source : IObservable = toObservable(
         ["first", 0, 1, 2, "second", "third"])
     .ofType(String);
 

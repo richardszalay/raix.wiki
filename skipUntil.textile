@@ -1,6 +1,6 @@
-Ignores values from a source sequence until a value is received from another sequence 
+﻿Ignores values from a source sequence until a value is received from another sequence 
 
-pre. function skipUntil(other : IObservable.<*>) : IObservable.<sourceValueClass>
+pre. function skipUntil(other : IObservable.<*>) : IObservable.<T>
 
 h3. Remarks
 
@@ -25,7 +25,7 @@ zs    ───────────o──o──/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 

@@ -1,6 +1,6 @@
-Returns the average value of all the elements in the source sequence
+﻿Returns the average value of all the elements in the source sequence
 
-pre. static function average(): IObservable
+pre. static function average(): IObservable.<Number>
 
 h2. Remarks
 
@@ -28,7 +28,7 @@ ys ───────────────x
 
 h3. Return Value
 
-@IObservable.<int>
+@IObservable.<Number>
 
 h2. Examples
 
@@ -44,7 +44,7 @@ h2. Examples
     // Completed
 </code></pre>
 
-<pre><code>Observable.empty(int)
+<pre><code>Observable.empty()
     .sum()
     .subscribe(
         function(value : int) : void { trace(value); },

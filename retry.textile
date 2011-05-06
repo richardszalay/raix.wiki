@@ -1,6 +1,6 @@
-Retries a source sequence, by resubscribing to it when it errors
+﻿Retries a source sequence, by resubscribing to it when it errors
 
-@function retry(retryCount : uint = 0) : IObservable.<sourceValueClass>@
+@function retry(retryCount : uint = 0) : IObservable.<T>@
 
 Where _retryCount_ is the number of times to retry (after the first error), or 0 to retry indefinitely.
 
@@ -29,11 +29,11 @@ ys    ──o─────o─────/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>Observable.returnValue(1, int)
+<pre><code>toObservable(1)
     .concat([Observable.throwError(new Error("boo"))])
     .retry(1)
     .subscribe(

@@ -1,6 +1,6 @@
-Defers subscription to the source through a scheduler 
+﻿Defers subscription to the source through a scheduler 
 
-@function subscribeOn(scheduler : IScheduler) : IObservable.<sourceValueClass>@
+@function subscribeOn(scheduler : IScheduler) : IObservable.<T>@
 
 h2. Remarks
 
@@ -22,11 +22,12 @@ zs  └─────o─────o─────/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>Observable.range(1, 5).subscribeOn(Scheduler.asynchronous)
+<pre><code>Observable.range(1, 5)
+    .subscribeOn(Scheduler.asynchronous)
     .subscribe(
         function(x:int) : void { trace(x); },
         function() : void { trace("Completed"); }

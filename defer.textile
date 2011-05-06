@@ -1,9 +1,8 @@
-Defers selection of a sequence until the sequence is subscribed to 
+﻿Defers selection of a sequence until the sequence is subscribed to 
 
-pre. static function defer(valueClass : Class, 
-    observableFactory:Function) : IObservable.<valueClass>
+pre. static function defer(observableFactory:Function) : IObservable.<TResult>
 
-Where _observableFactory_ is @function () : IObservable.<valueClass>@
+Where _observableFactory_ is @function () : IObservable.<TResult>@
 
 h2. Remarks
 
@@ -23,13 +22,13 @@ zs ─────o─────o──/
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<TResult>@
 
 h2. Examples
 
 <pre><code>var toggle : Boolean = false;
 
-var source : IObservable = Observable.defer(int, function() : IObservable
+var source : IObservable = Observable.defer(function() : IObservable
 {
     toggle = !toggle;
     return (toggle)

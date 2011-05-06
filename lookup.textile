@@ -1,7 +1,7 @@
-Defers selection of the sequence to be looked up from a dictionary
+﻿Defers selection of the sequence to be looked up from a dictionary
 
-<pre><code>function lookup(valueClass : Class, keySelector : Function, 
-    dictionary : Dictionary) : IObservable.<valueClass></code></pre>
+<pre><code>function lookup(keySelector : Function, 
+    dictionary : Dictionary) : IObservable.<T></code></pre>
 
 Where _keySelector_ is @function () : Object@
 
@@ -30,7 +30,7 @@ zs     ─────o─────o──/
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
@@ -39,7 +39,7 @@ dictionary["keyA"] = Observable.returnValue(int, 1);
 dictionary["keyB"] = Observable.returnValue(int, 2);
 dictionary["keyC"] = Observable.returnValue(int, 3);
 
-Observable.lookup(int, function():String { return "keyB"; }, dictionary)
+Observable.lookup(function():String { return "keyB"; }, dictionary)
     .subscribe(
         function(x:int) : void { trace(x); },
         function() : void { trace("Completed"); }

@@ -1,11 +1,11 @@
-Runs a specific sequence, determined at runtime, when an error occurs 
+﻿Runs a specific sequence, determined at runtime, when an error occurs 
 
 pre. function catchErrorDefered(errorClass : Class, 
-    deferFunc : Function) : IObservable.<sourceValueClass>
+    deferFunc : Function) : IObservable.<T>
 
 Where _errorClass_ is the class of error to filter on. Errors not of this class (or a subclass) will not trigger the deferFunc.
 
-Where _deferFunc_ @function(error : Error) : IObservable.<sourceValueClass>@
+Where _deferFunc_ @function(error : Error) : IObservable.<T>@
 
 h2. Remarks
 
@@ -44,16 +44,14 @@ zs ──o─────o─────/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>Observable.throwError(new ArgumentError())
-    .catchErrorDefer(function(e:Error) : void
+<pre><code>Observable.error(new ArgumentError())
+    .catchErrorDefer(ArgumentError, function(e:Error) : void
     {
-        return (e is ArgumentError)
-            ? Observable.returnValue(1)
-            ? Observable.returnValue(2);
+        return Observable.returnValue(1);
     })
     .subscribe(
         function(x:int) : void { trace(x); },

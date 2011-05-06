@@ -1,4 +1,4 @@
-Creates a _plan_ from a _pattern_ (see [[join]] for more details)
+Creates a _plan_ from a _pattern_ (see [[when]] for more details)
 
 @function Pattern.then(selector : Function) : Plan@
 

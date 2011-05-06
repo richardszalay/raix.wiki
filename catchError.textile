@@ -1,6 +1,6 @@
-Runs a specific sequence when an error occurs, and prevents the original error message from being emitted
+﻿Runs a specific sequence when an error occurs, and prevents the original error message from being emitted
 
-pre. function catchError(second : IObservable.<sourceValueClass>) : IObservable.<sourceValueClass>
+pre. function catchError(second : IObservable.<T>) : IObservable.<T>
 
 Where _second_ is the observable sequence to subscribe to when an error in the source sequence occurs.
 
@@ -34,12 +34,12 @@ ys    ──o─────o─────/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>Observable.throwError(new Error())
-    .catchError(Observable.fromArray([1, 2, 3]))
+<pre><code>Observable.error(new Error())
+    .catchError(toObservable([1, 2, 3]))
     .subscribe(
         function(x:int) : void { trace(x); },
         function() : void { trace("Completed"); },

@@ -1,6 +1,6 @@
-Creates an observable sequence that immediately raises an error when subscribed to.
+﻿Creates an observable sequence that immediately raises an error when subscribed to.
 
-pre. static function throwError(error : Error, 
+pre. static function error(error : Error, 
     valueClass : Class = null) : IObservable.<valueClass>
 
 Where _valueClass_ is the type of the observable sequence if specified. If not specified, the type will be Object.
@@ -27,7 +27,7 @@ or
 
 h2. Examples
 
-<pre><code>Observable.throwError(new Error("Something went wrong!"))
+<pre><code>Observable.error(new Error("Something went wrong!"))
     .subscribe(
         null,
         null,

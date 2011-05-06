@@ -1,6 +1,6 @@
-Executes a function when the sequence completes or errors.
+﻿Executes a function when the sequence completes or errors.
 
-@function finallyAction(action : Function) : IObservable.<sourceValueClass>@
+@function finallyAction(action : Function) : IObservable.<T>@
 
 Where _action_ is @function () : void@
 
@@ -26,11 +26,11 @@ zs ──o─────o─────x
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>Observable.returnValue(1)
+<pre><code>Observable.value(1)
     .finallyAction(
         function():void { trace("Finally!"); }
     )
@@ -46,7 +46,7 @@ h2. Examples
     // Completed
 </code></pre>
 
-<pre><code>Observable.throwError(new Error("Boo!"))
+<pre><code>Observable.error(new Error("Boo!"))
     .finallyAction(
         function():void { trace("Finally!"); }
     )

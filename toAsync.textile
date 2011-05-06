@@ -1,11 +1,8 @@
 Converts a function into an observable sequence
 
-pre. static function toAsync(action : Function, valueClass : Class = null, 
-    scheduler : IScheduler = null) : Function
+pre. static function toAsync(action : Function, scheduler : IScheduler = null) : Function
 
-Where _action_ is @function(... any) : valueClass@
-
-Where _valueClass_ is the class of the value returned by _action_, or _null_ if no value is returned (void).
+Where _action_ is @function(... any) : TResult@
 
 h2. Remarks
 
@@ -13,22 +10,20 @@ _toAsync_ can be thought of as a _callLater_ equivalent, except the return value
 
 The return value accepts the same arguments as _action_ but returns an observable sequence (of _valueClass_) that can be subscribed to. Subscribing to the returned sequence calls the original _action_ with the argument specified and emits the return value of the function as a value and then completes.
 
-If _valueClass_ is null, no value will be emitted but the sequence will still complete after the function is executed.
-
 h3. Scheduling
 
 Unless specified, @Scheduler.asynchronous@ will be used to schedule the call to _action_.
 
 h3. Return Value
 
-@function(... args) : IObservable@
+@function(... args) : IObservable.<TResult>@
 
 h2. Examples
 
 <pre><code>var asyncAction : Function = Obervable.toAsync(function(x : int) : int
 {
     return x * 2;
-}, int);
+});
 
 var callWithFive : IObservable = asyncAction(5);
 

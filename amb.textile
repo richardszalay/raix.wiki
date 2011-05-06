@@ -1,12 +1,10 @@
-Takes multiple source sequences and returns values from the first sequence to emit a value. That is, it resolves a set of _ambiguous_ sequences.
+﻿Takes multiple source sequences and returns values from the first sequence to emit a value. That is, it resolves a set of _ambiguous_ sequences.
 
-pre. static function amb(sources : IObservable) : IObservable
-
-Where _others_ is an array of _IObservable_ sequences. Each sequence should have the same valueClass
+pre. static function amb(sources : Array.< IObservable.<T> >) : IObservable.<T>
 
 h2. Remarks
 
-When amb() is subscribed to, each sequence in _sources_ is subscribed to. When of the the sequences emits a value, the other sequences will be unsubscribed from. Values from the active sequence will then be used until it completes (or errors).
+When amb() is subscribed to, each sequence in _sources_ is subscribed to. When any of the the sequences emits a value, the other sequences will be unsubscribed from. Values from the active sequence will then be used until it completes (or errors).
 
 The returned sequence completes when the active source sequence completes, or if all sequences complete without a value.
 
@@ -42,7 +40,7 @@ zs ──────────x
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<T>@
 
 h2. Examples
 

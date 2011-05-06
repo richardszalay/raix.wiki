@@ -1,10 +1,10 @@
-Determines if any value in the sequences matches against _predicate_
+﻿Determines if any value in the sequences matches against _predicate_
 
 pre. function any(predicate : Function = null)
 
 If _predicate_ is not specified, the sequence will emit true if the source sequence contains any values
 
-_predicate_ is @function(value : valueClass) : Boolean@
+_predicate_ is @function(value : T) : Boolean@
 
 h3. Remarks
 

@@ -1,6 +1,6 @@
-Defers messages to subscribers through a scheduler 
+﻿Defers messages to subscribers through a scheduler 
 
-@function observeOn(scheduler : IScheduler) : IObservable.<sourceValueClass>@
+@function observeOn(scheduler : IScheduler) : IObservable.<T>@
 
 h2. Remarks
 
@@ -24,11 +24,11 @@ zs  ────o─────o─────/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>var subject : Subject = new Subject(int);
+<pre><code>var subject : Subject = new Subject();
 
 subject.observeOn(Scheduler.asynchronous)
     .subscribe(

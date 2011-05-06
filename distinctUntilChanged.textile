@@ -1,12 +1,12 @@
-Emits values from the source sequence, excluding consecutive duplicates.
+﻿Emits values from the source sequence, excluding consecutive duplicates.
 
 pre. function distinctUntilChanged(comparer : Function = null)
 
-_comparer_ is @function(valueA : sourceValueClass, valueB : sourceValueClass) : Boolean@
+_comparer_ is @function(valueA : T, valueB : T) : Boolean@
 
 OR
 
-_comparer_ is @function(valueA : sourceValueClass, valueB : sourceValueClass) : int@
+_comparer_ is @function(valueA : T, valueB : T) : int@
 
 h3. Remarks
 
@@ -46,11 +46,11 @@ ys  ──o─────o────────────────/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.fromArray(int, [0, 0, 1, 1, 0, 1, 2, 2, 3]);
+<pre><code>var source : IObservable = Observable.fromArray([0, 0, 1, 1, 0, 1, 2, 2, 3]);
 
 source.distinctUntilChanged()
     .subscribe(function(value : int) : void

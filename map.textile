@@ -1,10 +1,10 @@
-Maps values from a source sequence through a function and emits the returned values.
+﻿Maps values from a source sequence through a function and emits the returned values.
 
-pre. function select(valueClass : Class, selector : Function) : IObservable.<valueClass>
+pre. function map(valueClass : Class, selector : Function) : IObservable.<TResult>
 
 Where _valueClass_ is the output type of _selector_
 
-Where _selector_ is: @function (value : sourceType) : valueClass@
+Where _selector_ is: @function (value : sourceType) : TResult@
 
 h2. Remarks
 
@@ -24,12 +24,12 @@ ys    ──o────o────o───/
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<TResult>@
 
 h2. Examples
 
 <pre><code>Observable.range(0, 5)
-    .select(function(v:int) : String { return v.toString() + "!"; })
+    .map(function(v:int) : String { return v.toString() + "!"; })
     .subscribe(
         function(value : String) : void { trace(value); },
         function():void { trace("Completed"); }

@@ -1,7 +1,7 @@
-Defers selection of one of two sequences until the sequence is subscribed to 
+﻿Defers selection of one of two sequences until the sequence is subscribed to 
 
-pre. function ifElse(valueClass : Class, predicate : Function, 
-    ifTrue : IObservable, ifFalse : IObservable) : IObservable.<valueClass>
+pre. function ifElse(predicate : Function, 
+    ifTrue : IObservable.<TResult>, ifFalse : IObservable.<TResult>) : IObservable.<TResult>
 
 Where _predicate_ is @function () : Boolean@
 
@@ -35,7 +35,7 @@ zs     ─────o─────o──/
 
 h3. Return Value
 
-@IObservable.<sourceType>@
+@IObservable.<TResult>@
 
 h2. Examples
 

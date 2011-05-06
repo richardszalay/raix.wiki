@@ -1,6 +1,6 @@
-Automatically connects to (and disconnects from) an _IConnectableObservable_ depending on the number of subscribers.
+﻿Automatically connects to (and disconnects from) an _IConnectableObservable_ depending on the number of subscribers.
 
-@function IConnectableObservable.refCount() : IObservable@
+@function IConnectableObservable.refCount() : IObservable.<T>@
 
 h2. Remarks
 

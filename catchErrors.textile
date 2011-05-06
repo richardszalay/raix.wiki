@@ -1,8 +1,6 @@
-Runs a specific sequence when an error occurs, and prevents the original error message from being emitted
+﻿Runs a specific sequence when an error occurs, and prevents the original error message from being emitted
 
-pre. static function catchErrors(sources : Array.<IObservable>) : IObservable.<valueClass>
-
-Where _sources_ all have the same _valueClass_.
+pre. static function catchErrors(sources : Array.< IObservable.<T> >) : IObservable.<T>
 
 h2. Remarks
 
@@ -41,17 +39,17 @@ Unless specified, @Scheduler.synchronous@ will be used to schedule the subscript
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>var sourceA : IObservable = Observable.returnValue(1)
-    .concat(int, Observable.throwError(new Error("Error 1"));
+<pre><code>var sourceA : IObservable = Observable.value(1)
+    .concat(int, Observable.error(new Error("Error 1"));
 
-var sourceB : IObservable = Observable.returnValue(2)
-    .concat(int, Observable.throwError(new Error("Error 2"));
+var sourceB : IObservable = Observable.value(2)
+    .concat(int, Observable.error(new Error("Error 2"));
 
-var sourceC : IObservable = Observable.returnValue(3);
+var sourceC : IObservable = Observable.value(3);
 
 Observable.catchErrors([sourceA, sourceB, sourceC])
     .subscribe(
@@ -67,14 +65,14 @@ Observable.catchErrors([sourceA, sourceB, sourceC])
     // Completed
 </code></pre>
 
-<pre><code>var sourceA : IObservable = Observable.returnValue(1)
-    .concat(int, Observable.throwError(new Error("Error 1"));
+<pre><code>var sourceA : IObservable = Observable.value(1)
+    .concat(int, Observable.error(new Error("Error 1"));
 
-var sourceB : IObservable = Observable.returnValue(2)
-    .concat(int, Observable.throwError(new Error("Error 2"));
+var sourceB : IObservable = Observable.value(2)
+    .concat(int, Observable.error(new Error("Error 2"));
 
-var sourceC : IObservable = Observable.returnValue(3)
-    .concat(int, Observable.throwError(new Error("Error 3"));
+var sourceC : IObservable = Observable.value(3)
+    .concat(int, Observable.error(new Error("Error 3"));
 
 Observable.catchErrors([sourceA, sourceB, sourceC])
     .subscribe(

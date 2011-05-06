@@ -1,13 +1,13 @@
-Subscribes to a second sequence when he source sequence completes or errors
+﻿Subscribes to a second sequence when he source sequence completes or errors
 
-pre. function onErrorResumeNext(second : IObservable) : IObservable.<sourceValueClass>
+pre. function onErrorResumeNext(second : IObservable.<T>) : IObservable.<T>
 
 Where _second_ must have the same valueClass as the source sequence
 
 Given an array of sequences, subscribes to each after the previous one completes or errors.
 
 pre. static function onErrorResumeNext(
-    sources : Array.<IObservable>) : IObservable.<sourcesValueClass>
+    sources : Array.< IObservable.<T> >) : IObservable.<T>
 
 Where _sources_ must all have the same valueClass
 
@@ -60,12 +60,12 @@ Unless specified, @Scheduler.synchronous@ will be used to schedule the subscript
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>var sourceA : IObservable = Observable.returnValue(1)
-    .onErrorResumeNext(Observable.returnValue(2))
+<pre><code>var sourceA : IObservable = Observable.value(1)
+    .onErrorResumeNext(Observable.value(2))
     .subscribe(
         function(x:int) : void { trace(x); },
         function() : void { trace("Completed"); },
@@ -78,10 +78,10 @@ h2. Examples
     // Completed
 </code></pre>
 
-<pre><code>var sourceA : IObservable = Observable.returnValue(1);
+<pre><code>var sourceA : IObservable = Observable.value(1);
 
-var sourceB : IObservable = Observable.returnValue(2)
-    .concat(int, Observable.throwError(new Error("Error 2"));
+var sourceB : IObservable = Observable.value(2)
+    .concat(int, Observable.error(new Error("Error 2"));
 
 var sourceC : IObservable = Observable.returnValue(3);
 
@@ -99,13 +99,13 @@ Observable.onErrorResumeNext([sourceA, sourceB, sourceC])
     // Completed
 </code></pre>
 
-<pre><code>var sourceA : IObservable = Observable.returnValue(1)
-    .concat(int, Observable.throwError(new Error("Error 1"));
+<pre><code>var sourceA : IObservable = Observable.value(1)
+    .concat(int, Observable.error(new Error("Error 1"));
 
-var sourceB : IObservable = Observable.returnValue(2);
+var sourceB : IObservable = Observable.value(2);
 
-var sourceC : IObservable = Observable.returnValue(3)
-    .concat(int, Observable.throwError(new Error("Error 3"));
+var sourceC : IObservable = Observable.value(3)
+    .concat(int, Observable.error(new Error("Error 3"));
 
 Observable.onErrorResumeNext([sourceA, sourceB, sourceC])
     .subscribe(

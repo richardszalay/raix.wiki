@@ -1,6 +1,6 @@
-Converts a sequence of _rx.Notification_ objects back into a stream of values. 
+﻿Converts a sequence of _rx.Notification_ objects back into a stream of values. 
 
-@function dematerialize(valueClass : Class) : IObservable.<valueClass>@
+@function dematerialize() : IObservable.<*>@
 
 h2. Remarks
 
@@ -30,7 +30,7 @@ ys    ──o─────o─────o────x
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<*>@
 
 h2. Examples
 

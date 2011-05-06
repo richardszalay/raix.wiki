@@ -1,6 +1,6 @@
-Takes values from a source sequence until a value is received from another sequence 
+﻿Takes values from a source sequence until a value is received from another sequence 
 
-pre. function takeUntil(other : IObservable.<*>) : IObservable.<sourceValueClass>
+pre. function takeUntil(other : IObservable.<*>) : IObservable.<T>
 
 h3. Remarks
 
@@ -33,7 +33,7 @@ ys    ──o──o──o──o──o──/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 

@@ -1,7 +1,7 @@
-Creates a sequence of _type_ that emits the values in _values_ then completes.
+﻿Creates a sequence of _type_ that emits the values in _values_ then completes. Passing an array to the toObservable global function has a shorthand way of calling this method.
 
-pre. static function fromArray(elementClass : Class, values : Array.<elementClass>, 
-    scheduler : IScheduler = null) : IObservable.<elementClass>
+pre. static function fromArray(values : Array.<T>, 
+    scheduler : IScheduler = null) : IObservable.<T>
 
 h3. Remarks
 
@@ -22,11 +22,11 @@ Unless specified, this operator uses @Scheduler.defaultScheduler@.
 
 h3. Return Value
 
-@IObservable.<type>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>Observable.fromArray(int, [5, 4, 3, 2, 1])
+<pre><code>Observable.fromArray([5, 4, 3, 2, 1])
     .subscribe(
         function(value:int) : void { trace(value); },
         function():void { trace("Completed!"); }

@@ -1,6 +1,6 @@
-Returns the summed value of all the elements in the source sequence
+﻿Returns the summed value of all the elements in the source sequence
 
-pre. static function sum(): IObservable.<Number>
+pre. function sum(): IObservable.<Number>
 
 h2. Remarks
 
@@ -47,7 +47,7 @@ h2. Examples
     // Completed
 </code></pre>
 
-<pre><code>Observable.empty(int)
+<pre><code>Observable.empty()
     .sum()
     .subscribe(
         function(value : int) : void { trace(value); },

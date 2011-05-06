@@ -1,14 +1,14 @@
-Determines if all a sequence contains a specific value
+﻿Determines if all a sequence contains a specific value
 
-pre. static function contains(value : Object, comparer : Function = null)
+pre. static function contains(value : TValue, comparer : Function = null)
 
 _value_ is the value to compare
 
-_comparer_ is @function(valueA : sourceValueClass, valueB : sourceValueClass) : Boolean@
+_comparer_ is @function(valueA : T, valueB : TValue) : Boolean@
 
 OR
 
-_comparer_ is @function(valueA : sourceValueClass, valueB : sourceValueClass) : int@
+_comparer_ is @function(valueA : T, valueB : TValue) : int@
 
 h3. Remarks
 

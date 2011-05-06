@@ -1,6 +1,6 @@
-Returns the number of elements in the source sequence
+﻿Returns the number of elements in the source sequence
 
-pre. static function count() : IObservable
+pre. static function count() : IObservable.<int>
 
 h2. Remarks
 
@@ -49,7 +49,7 @@ h2. Examples
 
 <pre><code>// Counts the number of even numbers between 1 and 50 (inclusive)
 Observable.range(1, 50)
-    .where(function(x:int):Boolean { return (x % 2) == 0; })
+    .filter(function(x:int):Boolean { return (x % 2) == 0; })
     .count()
     .subscribe(
         function(value : int) : void { trace(value); },

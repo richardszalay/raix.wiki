@@ -1,6 +1,6 @@
-Emits the first value from a source sequence
+﻿Emits the first value from a source sequence or throws an error when the sequence is empty.
 
-pre. function first() : IObservable.<sourceValueClass>
+pre. function first() : IObservable.<T>
 
 h3. Remarks
 
@@ -31,7 +31,7 @@ ys  ──────x
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 

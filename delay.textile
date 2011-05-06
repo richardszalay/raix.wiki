@@ -1,6 +1,6 @@
-Delays values from the source by a specified amount of time.
+﻿Delays values from the source by a specified amount of time.
 
-pre. function delay(delayMs : uint) : IObservable
+pre. function delay(delayMs : uint) : IObservable.<T>
 
 h3. Remarks
 
@@ -26,7 +26,7 @@ ys  ───────────o─────o─────o───�
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
@@ -39,9 +39,9 @@ source.subscribe(function(value : int) : void
     });
 
 // Trace output is:
-// 0 (after 1 second)
-// 1
-// 2
-// 3
-// 4
+// 0 (@ 00:00:01)
+// 1 (@ 00:00:02)
+// 2 (@ 00:00:03)
+// 3 (@ 00:00:04)
+// 4 (@ 00:00:05)
 </code></pre>

@@ -1,6 +1,6 @@
-Creates an observable sequence that never emits a value or an error and does not complete.
+﻿Creates an observable sequence that never emits a value or an error and does not complete.
 
-pre. static function never(observableType : Class = null)
+pre. static function never() : IObservable.<*>
 
 h3. Remarks
 
@@ -16,7 +16,7 @@ pre(marble). ─────────────────────
 
 h3. Return Value
 
-@IObservable.<observableType>@
+@IObservable.<*>@
 
 h2. Examples
 

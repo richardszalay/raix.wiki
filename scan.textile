@@ -1,19 +1,15 @@
-Runs calculation functions over every value in the source sequence and emits the value as it is calculated
+﻿Runs calculation functions over every value in the source sequence and emits the value as it is calculated
 
-pre. static function scan(accumulator : Function, valueClass : Class = null, 
-    initialValue : Object = null) : IObservable.<valueClass>
+pre. static function scan(accumulator : Function, initialValue : Object = null, 
+	useInitialValue : Boolean = false) : IObservable.<valueClass>
 
-Where _accumulator_ is @function (accumulatedValue : sourceType, value : sourceType) : sourceValueClass@ if _valueClass_ is null.
-
-OR
-
-Where _accumulator_ is @function (accumulatedValue : valueClass, value : sourceType) : valueClass@ if _valueClass_ is not null.
+Where _accumulator_ is @function (accumulatedValue : TResult, value : T) : TResult@
 
 h2. Remarks
 
-If _valueClass_ is not null, _accumulator_ is called with _initialValue_ and the first value with the return value becoming the new _accumulatedValue_. The new _accumulatedValue_ is given to _accumulator_ with the second value, and so on. _accumulatedValue_ is emitted after each call to _accumulator_.
+If _useInitialValue_ is false, _accumulator_ is called with _initialValue_ and the first value with the return value becoming the new _accumulatedValue_. The new _accumulatedValue_ is given to _accumulator_ with the second value, and so on. _accumulatedValue_ is emitted after each call to _accumulator_.
 
-If _valueClass_ is null, _accumulator_ is not called for the first value, instead the first value is used as the _accumulatedValue_ for the second value.
+If _useInitialValue_ is true, _accumulator_ is not called for the first value, instead the first value is used as the _accumulatedValue_ for the second value.
 
 The returned sequence completes when the source sequence completes.
 
@@ -41,9 +37,7 @@ ys ───────────────/
 
 h3. Return Value
 
-@IObservable.<valueClass>@ if _valueClass_ is not null
-
-@IObservable.<sourceValueClass>@ if _valueClass_ is null
+@IObservable.<TResult>@ if _valueClass_ is null
 
 h2. Examples
 

@@ -1,8 +1,8 @@
-Concatonates multiple sequences by running each sequence as the previous one finishes
+﻿Concatonates multiple sequences by running each sequence as the previous one finishes
 
-pre. function concat(others : Array, scheduler : IScheduler = null) : IObservable
+pre. function concat(others : Array, scheduler : IScheduler = null) : IObservable.<T>
 
-Where _others_ is an array of _IObservable_ sequences. Each sequence should have the same valueClass as the source sequence.
+Where _others_ is an array of _IObservable.<T>_ sequences.
 
 h2. Remarks
 
@@ -41,7 +41,7 @@ zs ─o──o────o──o──x
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
@@ -70,7 +70,7 @@ h2. Examples
 
 <pre><code>Observable.range(1, 3)
     .concat([
-        Observable.throwError(new Error("Oh no!")),
+        Observable.error(new Error("Oh no!")),
         Observable.range(50, 3)
     ])
     .subscribe(

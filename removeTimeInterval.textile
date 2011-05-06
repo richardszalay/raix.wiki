@@ -1,10 +1,8 @@
 Removed the TimeInterval wrapper created by a call to timeInterval.
 
-pre. function removeTimeInterval(valueClass : Class) : IObservable.<valueClass>
+pre. function removeTimeInterval() : IObservable.<*>
 
 h2. Remarks
-
-Will the an ArgumentException if the source sequence does not have a type class of _TimeInterval_.
 
 The returned sequence completes when the source sequence completes.
 

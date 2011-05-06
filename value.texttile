@@ -1,7 +1,7 @@
-Creates a sequence of _type_ that returns _value_ and immediately completes.
+﻿Creates a sequence of _type_ that returns _value_ and immediately completes. Passing a value to the global [toObservable] function is a shorthand way of calling this method.
 
-pre. static function returnValue(valueClass : Class, value : Object, 
-    scheduler : IScheduler = null) : IObservable.<valueClass>
+pre. static function value(value : Object, 
+    scheduler : IScheduler = null) : IObservable.<TValue>
 
 h3. Remarks
 
@@ -20,11 +20,11 @@ Unless specified, this operator uses @Scheduler.defaultScheduler@.
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<TValue>@
 
 h2. Examples
 
-<pre><code>Observable.returnValue(int, 5)
+<pre><code>Observable.value(5)
     .subscribe(
         function(value:int) : void { trace(value); },
         function():void { trace("Completed!"); }

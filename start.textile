@@ -1,19 +1,16 @@
 Converts a function into an observable sequence
 
-pre. static function start(action : Function, valueClass : Class = null, 
-    scheduler : IScheduler = null) : IObservable.<valueClass>
+pre. static function start(action : Function, scheduler : IScheduler = null) : IObservable.<TResult>
 
-Where _action_ is @function() : valueClass@
-
-Where _valueClass_ is the type of the value returned by _action_, or _null_ if no value is returned (void).
+Where _action_ is @function() : TResult@
 
 h2. Remarks
 
-_start_ can be thought of as a _callLater_ equivalent. It is similar to [[toAsync]], but as it accept no argument the returned sequence can be subscribed to immediately (without calling a function first).
+_start_ can be thought of as a _callLater_ equivalent. It is similar to [[toAsync]], but as it accepts no argument the returned sequence can be subscribed to immediately (without calling a function first).
 
 Subscribing to the returned sequence calls the original _action_ and emits the return value of the function as a value and then completes.
 
-If _valueClass_ is null, no value will be emitted but the sequence will still complete after the function is executed.
+If _action_ returns void, the value null will be emitted to the subscriber when the action executes.
 
 h3. Scheduling
 
@@ -21,18 +18,14 @@ Unless specified, @Scheduler.asynchronous@ will be used to schedule the call to 
 
 h3. Return Value
 
-@IObservable.<valueClass>@
-
-Or, if _valueClass_ is null:
-
-@IObservable.<Unit>@
+@IObservable.<TResult>@
 
 h2. Examples
 
 <pre><code>var asyncAction : Function = Obervable.start(function() : int
     {
         return 500;
-    }, int)
+    })
     .subscribe(
         function(value : String) : void { trace(value); },
         function():void { trace("Completed"); }

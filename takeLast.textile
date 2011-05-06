@@ -1,6 +1,6 @@
-Takes only the last set number of values from a source sequence
+﻿Takes only the last set number of values from a source sequence
 
-pre. function takeLast(count : uint) : IObservable.<sourceValueClass>
+pre. function takeLast(count : uint) : IObservable.<T>
 
 h3. Remarks
 
@@ -20,7 +20,7 @@ ys  ──────────────o─o─o─/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 

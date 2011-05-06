@@ -1,8 +1,8 @@
-Ignores values from a source sequence until a condition is no longer met
+﻿Ignores values from a source sequence until a condition is no longer met
 
-pre. function skipWhile(predicate : Function) : IObservable.<sourceValueClass>
+pre. function skipWhile(predicate : Function) : IObservable.<T>
 
-_predicate_ is @function(value : sourceValueClass) : Boolean@
+_predicate_ is @function(value : T) : Boolean@
 
 h3. Remarks
 
@@ -29,7 +29,7 @@ zs  ──────────────o───o──o──/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 

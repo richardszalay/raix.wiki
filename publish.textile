@@ -1,6 +1,6 @@
-Creates a connectable sequence that can be shared by multiple observers
+﻿Creates a connectable sequence that can be shared by multiple observers
 
-@function publish() : IConnectableObservable@
+@function publish() : IConnectableObservable.<T>@
 
 h2. Remarks
 

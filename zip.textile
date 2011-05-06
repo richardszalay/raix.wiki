@@ -1,11 +1,8 @@
-Merges two sequences through a mapping function while only ever using each value once
+﻿Merges two sequences through a mapping function while only ever using each value once
 
-pre. function zip(valueClass : Class, other : IObservable, 
-    selector : Function) : IObservable.<valueClass>
+pre. function zip(other : IObservable.<TOther>, selector : Function) : IObservable.<TResult>
 
-Where _valueClass_ is the output type of _selector_
-
-Where _selector_ is @function (x : sourceValueClass, y : otherValueClass) : valueClass@
+Where _selector_ is @function (x : T, y : TOther) : TResult@
 
 h2. Remarks
 
@@ -42,12 +39,12 @@ zs ─────o──o──x
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<TResult>@
 
 h2. Examples
 
 <pre><code>Observable.interval(500).take(5)
-    .zip(int, Observable.interval(100), function(x:int, y:int) : int
+    .zip(Observable.interval(100).take(2), function(x:int, y:int) : int
     {
         return (x+1)*100 + y;
     })
@@ -57,7 +54,7 @@ h2. Examples
     );
 
     // Trace output is:
-    // 100
-    // 201
+    // 100 (@ 00:00:00.500)
+    // 201 (@ 00:00:01.000)
     // Completed
 </code></pre>

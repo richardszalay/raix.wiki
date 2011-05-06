@@ -1,7 +1,7 @@
 ﻿Ignores values that are followed by another value within a set period of time.
 
 pre. function throttle(dueTimeMs : uint, 
-    scheduler : IScheduler = null) : IObservable
+    scheduler : IScheduler = null) : IObservable.<T>
 
 h3. Remarks
 
@@ -31,7 +31,7 @@ Unless specified, this operator uses @Scheduler.synchronous@ to determine time
 
 h3. Return Value
 
-@IObservable@
+@IObservable.<T>@
 
 h2. Examples
 

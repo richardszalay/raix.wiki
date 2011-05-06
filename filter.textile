@@ -1,8 +1,8 @@
-Emits values that match against a predicate.
+﻿Excludes values that do not match a predicate
 
-pre. function where(predicate : Function = null) : IObservable.<sourceValueClass>
+pre. function filters(predicate : Function = null) : IObservable.<T>
 
-_predicate_ is @function(value : sourceValueClass) : Boolean@
+_predicate_ is @function(value : T) : Boolean@
 
 h3. Remarks
 
@@ -29,12 +29,12 @@ ys  ──o─────────────────o────/
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
 <pre><code>var source : IObservable = Observable.range(0, 10)
-    .where(function(v:int) : Boolean { return v > 5; });
+    .filter(function(v:int) : Boolean { return v > 5; });
 
 source.subscribe(function(value : int) : void
     {

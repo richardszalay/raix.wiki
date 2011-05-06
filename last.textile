@@ -1,6 +1,6 @@
-Emits the last value from a source sequence
+﻿Emits the last value from a source sequence or throws an error if the sequence is empty.
 
-pre. function last() : IObservable.<sourceValueClass>
+pre. function last() : IObservable.<T>
 
 h3. Remarks
 
@@ -30,7 +30,7 @@ ys  ────────────────x
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 

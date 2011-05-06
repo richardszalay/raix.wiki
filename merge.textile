@@ -1,20 +1,20 @@
-Emits the values from multiple sources in the order that they arrive
+﻿Emits the values from multiple sources in the order that they arrive
 
-pre. static function merge(valueClass : Class, sources : Array.<IObservable>, 
-    scheduler : IScheduler = null) : IObservable.<valueClass>
+pre. static function merge(sources : Array.<IObservable>, 
+    scheduler : IScheduler = null) : IObservable.<*>
 
-pre. function merge(others : Array.<IObservable>, 
-    scheduler : IScheduler = null) : IObservable.<sourceValueClass>
+pre. function merge(sources : Array.<IObservable>, 
+    scheduler : IScheduler = null) : IObservable.<*>
 
-Where _others_ (and _sources_) is an observable sequences of other sequences
+Where _sources_ is an observable sequences of other sequences
 
-To merge with an IObservable of observable sequences, use [[mergeMany]].
+If the list of sequences is, itself, a sequence, use [[mergeMany]].
 
 h2. Remarks
 
 The returned sequence completes when the source sequence completes.
 
-The returned sequence raises an error if the source sequence (_others_ and _sources_) raises an error or if any of the merged sequences raises an error.
+The returned sequence raises an error if the source sequence (_sources_) raises an error or if any of the merged sequences raises an error.
 
 h3. Marble Diagrams
 
@@ -47,13 +47,11 @@ ys      ────o───o──o──o──x
 
 h3. Return Value
 
-@IObservable.<outType>@ (static Observable.merge)
-
-@IObservable.<sourceType>@ (IObservable.merge)
+@IObservable.<*>@
 
 h2. Examples
 
-<pre><code>Observable.merge(int, [
+<pre><code>Observable.merge([
         Observable.range(0, 3),
         Observable.range(10, 3),
         Observable.range(20, 3)

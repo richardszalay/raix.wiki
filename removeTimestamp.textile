@@ -1,6 +1,6 @@
 Removed the TimeStamped wrapper created by a call to timestamp.
 
-pre. function removeTimestamp(valueClass : Class) : IObservable.<valueClass>
+pre. function removeTimestamp() : IObservable.<*>
 
 h2. Remarks
 
@@ -12,7 +12,7 @@ The returned sequence raises an error if the source sequence raises an error.
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<*>@
 
 h2. Examples
 

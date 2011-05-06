@@ -1,4 +1,4 @@
-Converts all messages, including onError and onComplete, into value messages (of type _rx.Notification_)
+﻿Converts all messages, including onError and onComplete, into value messages (of type _rx.Notification_)
 
 @function materialize() : IObservable.<Notification>@
 
@@ -70,7 +70,7 @@ h2. Examples
 
 <pre><code>Observable.range(1, 3)
     .concat([
-        Observable.throwError(new Error("boo"))
+        Observable.error(new Error("boo"))
     ])
     .materialize()
     .subscribe(

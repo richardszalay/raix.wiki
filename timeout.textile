@@ -1,7 +1,7 @@
-Emits an error, canceling the sequence, after a period of inactivity.
+﻿Emits an error, canceling the sequence, after a period of inactivity.
 
-pre. function timeout(timeoutMs:uint, other:IObservable=null, 
-    scheduler:IScheduler=null) : IObservable.<sourceValueClass>
+pre. function timeout(timeoutMs:uint, other:IObservable.<T>=null, 
+    scheduler:IScheduler=null) : IObservable.<T>
 
 Where _source_ is the observable sequence to subscribe to when a timeout occurs
 
@@ -39,11 +39,11 @@ Unless specified, @Scheduler.synchronous@ will be used to schedule the timeout
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>Observable.never(int)
+<pre><code>Observable.never()
     .timeout(1000)
     .subscribe(
         function(x:int) : void { trace(x); },
@@ -56,8 +56,8 @@ h2. Examples
     // Error: Sequence timed out
 </code></pre>
 
-<pre><code>Observable.never(int)
-    .timeout(1000, Observable.fromArray([1, 2, 3]))
+<pre><code>Observable.never()
+    .timeout(1000, toObservable([1, 2, 3]))
     .subscribe(
         function(x:int) : void { trace(x); },
         function() : void { trace("Completed"); },

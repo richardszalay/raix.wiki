@@ -1,8 +1,8 @@
-Pipes a composed sequence to be mapped through a function so it can be used multiple times
+﻿Pipes a composed sequence to be mapped through a function so it can be used multiple times
 
-@function let(func : Function) : IObservable.<valueClass>@
+@function let(func : Function) : IObservable.<T>@
 
-Where _func_ is @function (input : IObservable.<sourceValueClass>) : IObservable.<valueClass>@
+Where _func_ is @function (input : IObservable.<T>) : IObservable.<T>@
 
 h2. Remarks
 
@@ -24,12 +24,12 @@ zs ─────o─────o──/
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
 <pre><code>Observable.range(1, 5)
-    .select(function (x: int) : int { return x * 2; })
+    .map(function (x: int) : int { return x * 2; })
     .let(function(source : IObservable) : IObservable
     {
         // 'source' is 'range.select()', but we can use it as a unit here

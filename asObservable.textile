@@ -1,6 +1,6 @@
-Hides the source sequence so it cannot be cast back to it’s concrete implementation
+﻿Hides the source sequence so it cannot be cast back to it’s concrete implementation. Often used with Subjects to avoid the consumer being able to call on*() on them.
 
-@function asObservable() : IObservable.<sourceValueClass>@
+@function asObservable() : IObservable.<T>@
 
 h2. Remarks
 
@@ -24,11 +24,11 @@ zs ──o─────o─────x
 
 h3. Return Value
 
-@IObservable.<sourceValueClass>@
+@IObservable.<T>@
 
 h2. Examples
 
-<pre><code>var subject : Subject = new Subject(int);
+<pre><code>var subject : Subject = new Subject();
 
 // source cannot be cast back to Subject
 var source : IObservable = subject.asObservable();

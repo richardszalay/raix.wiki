@@ -1,7 +1,6 @@
-Converts a method that returns an _AsyncToken_ into an observable sequence.
+﻿Converts a method that returns an _AsyncToken_ into an observable sequence.
 
-pre. static function fromEvent(valueClass : Class, 
-    asyncMethod : Function, args : Array) : IObservable.<valueClass>
+pre. static function fromEvent(asyncMethod : Function, args : Array) : IObservable.<*>
 
 Where _asyncMethod_ is @function(... args) : AsyncToken@
 
@@ -31,15 +30,15 @@ output ───────────────────────x/
 
 h3. Return Value
 
-@IObservable.<valueClass>@
+@IObservable.<*>@
 
 h2. Examples
 
 <pre><code>var service : WebService = new WebService();
 
-Observable.fromAsyncToken(PayloadType, service.serviceMethod, [1, 2])
+Observable.fromAsyncToken(service.serviceMethod, [1, 2])
     .subscribe(
-        function(payload : PayloadType) : void { trace("Service method returned"); },
+        function(payload : *) : void { trace("Service method returned"); },
         function():void { trace("Completed!"); },
         function(e:Error):void { trace("Service raised a fault: " + e.message); }
     );

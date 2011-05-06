@@ -1,6 +1,6 @@
-Creates an _rx.IConnectableObservable_ that repeats the last value from the source to subscribers after the original observable completes.
+﻿Creates an _rx.IConnectableObservable_ that repeats the last value from the source to subscribers after the original observable completes.
 
-@function prune(scheduler : IScheduler = null) : IConnectableObservable@
+@function prune(scheduler : IScheduler = null) : IConnectableObservable.<T>@
 
 h2. Remarks
 
@@ -33,12 +33,12 @@ p. The line on "source" represents the time from when _IConnectableObservable.co
 
 h3. Return value
 
-@IConnectableObservable.<sourceValueClass>@
+@IConnectableObservable.<T>@
 
 h2. Examples
 
 <pre><code>var obs : IConnectableObservable Observable.fromEvent(stage, MouseEvent.MOUSE_MOVE)
-    .select(String, function(ev:MouseEvent) : String { return ev.x.toString() + "," + ev.y.toString(); })
+    .map(String, function(ev:MouseEvent) : String { return ev.x.toString() + "," + ev.y.toString(); })
     .take(3)
     .prune();
 

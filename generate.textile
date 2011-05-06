@@ -1,15 +1,13 @@
-Creates a custom observable sequence that is controlled by methods supplied as arguments.
+﻿Creates a custom observable sequence that is controlled by methods supplied as arguments.
 
-pre. static function generate(valueClass : Class, initialState : Object, predicate : Function, 
-    iterate : Function, resultMap : Function, scheduler : IScheduler = null)
-
-Where _valueClass_ is the class of the values that will be emitted by the observable sequence. That is, the type of the return value of _resultMap_ but not necessarily the type of _initialState_.
+pre. static function generate(initialState : Object, predicate : Function, 
+    iterate : Function, resultMap : Function, scheduler : IScheduler = null) : IObservable
 
 Where predicate is @function(state : stateClass) : Boolean@
 
 Where iterate is @function(state : stateClass) : stateClass@
 
-Where resultMap is @function(state : stateClass) : valueClass@
+Where resultMap is @function(state : stateClass) : TResult@
 
 h2. Remarks
 
@@ -49,10 +47,10 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.generate(String, 5,
-        function(s:int):Boolean { return s <= 20; },
-        function(s:int):int { return s + 5; },
-        function(s:int):String { return s.toString() + "!"; }
+<pre><code>Observable.generate(5,
+        function(state:int):Boolean { return state <= 20; },
+        function(state:int):int { return state + 5; },
+        function(state:int):String { return state.toString() + "!"; }
     )
     .subscribe(
         function(value : int) : void { trace(value); },
