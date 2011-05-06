@@ -35,14 +35,14 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.repeatValue("rxas", String , 1)
+<pre><code>Observable.repeatValue("raix", String , 1)
     .subscribe(
         function(x : String) : void { trace(x); },
         function():void { trace("Completed"); }
     );
 
     // Trace output is:
-    // rxas
-    // rxas
+    // raix
+    // raix
     // Completed
 </code></pre>

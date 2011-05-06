@@ -35,9 +35,9 @@ h3. Return Value
 h2. Examples
 
 <pre><code>var dictionary : Dictionary = new Dictionary();
-dictionary["keyA"] = Observable.returnValue(int, 1);
-dictionary["keyB"] = Observable.returnValue(int, 2);
-dictionary["keyC"] = Observable.returnValue(int, 3);
+dictionary["keyA"] = Observable.value(int, 1);
+dictionary["keyB"] = Observable.value(int, 2);
+dictionary["keyC"] = Observable.value(int, 3);
 
 Observable.lookup(function():String { return "keyB"; }, dictionary)
     .subscribe(

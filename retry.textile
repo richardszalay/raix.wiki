@@ -34,7 +34,7 @@ h3. Return Value
 h2. Examples
 
 <pre><code>toObservable(1)
-    .concat([Observable.throwError(new Error("boo"))])
+    .concat([Observable.error(new Error("boo"))])
     .retry(1)
     .subscribe(
         function(x : int) : void { trace(x); },

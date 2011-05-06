@@ -45,7 +45,7 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.returnValue(1)
+<pre><code>Observable.value(1)
     .peek(
         function(x:int):void { trace("[do] next - " + i.toString()); }
         function():void { trace("[do] completed"; }

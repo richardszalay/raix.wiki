@@ -1,10 +1,10 @@
-Documentation for all operators (methods that involve _rx.IObservable_) contain the following sections.
+Documentation for all reactive operators (methods that involve _raix.reactive.IObservable_) contain the following sections.
 
 h2. Summary
 
 Gives a one line overview, the signature of the method and a description of any arguments that are not self explanatory (like the expected method signatures of any _Function_ arguments).
 
-Unless otherwise specified, operators with a @static@ method signatures are static methods of the @rx.Observable@ class; operators with an instance method signature are method of the @rx.IObservable@ interface.
+Unless otherwise specified, operators with a @static@ method signatures are static methods of the @raix.reactive.Observable@ class; operators with an instance method signature are method of the @raix.reactive.IObservable@ interface.
 
 h3. Generics Syntax
 

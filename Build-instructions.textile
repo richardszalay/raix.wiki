@@ -18,4 +18,4 @@ To generate documentation, execute @ant asdoc@
 
 h2. Package
 
-To package a release for deployment, set the appropriate build number in (rxas.ver.num) in @build.properties@ and then run @ant package@
+To package a release for deployment, set the appropriate build number in (raix.ver.num) in @build.properties@ and then run @ant package@

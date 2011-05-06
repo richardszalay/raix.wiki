@@ -1,3 +1,5 @@
+This page outlines the operators for _raix.reactive_. For _raix.interactive_ operators, see the live docs.
+
 For more information on how the documentation is formatted, see [[Documentation Format]].
 
 Users of Rx or RxJs might be interested in the [[API differences|Changes from Rx]].
@@ -16,14 +18,15 @@ Operators are organised into separate categories, depending on their purpose. Th
 |_. Scheduling | Operators that override the scheduler |
 
 |_\2. Generate |
+| [[toObservable]] | Creates a best fit sequence based on the type of arguments received |
 | [[create]] | Creates a custom observable sequence |
 | [[createWithCancelable]] | Creates a custom observable sequence that uses cancelable resources |
 | [[generate]] | Creates a custom observable sequence that is controlled by methods supplied as arguments |
 | [[interval]] | Creates an unending observable sequence of integers that are incremented at a regular interval |
 | [[range]] | Creates a sequence of consecutive integers |
 | [[timer]] | Creates an unending observable sequence of integers that begin after a delay and are incremented at a regular interval |
-| [[throwError]] | Creates a sequence that immediately throws an Error |
-| [[returnValue]] | Create a sequence consisting of exactly one value |
+| [[error]] | Creates a sequence that immediately throws an Error |
+| [[value]] | Create a sequence consisting of exactly one value |
 | [[fromArray]] | Creates a sequence consisting of the values in an Array |
 | [[fromEvent]] | Creates a sequence of events from an _IEventDispatcher_ |
 | [[fromAsyncPattern]] | Creates a sequence based on a method that returns an _AsyncToken_ |
@@ -39,7 +42,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[all]] | Determines if all values in the source sequence satisfy a condition |
 | [[contains]] | Determines if the source sequence contains a specific value |
 | [[distinctUntilChanged]] | Filters out consecutive duplicates from a source sequence |
-| [[where]] | Filters out values from a source sequence |
+| [[filter]] | Filters out values from a source sequence |
 | [[ofClass]] | Filters out values from a source sequence that are not of a specific class |
 | [[throttle]] | Limits how often values from a source sequence will be accepted from a source |
 | [[first]] | Emits the first item from a source sequence |
@@ -61,8 +64,8 @@ Operators are organised into separate categories, depending on their purpose. Th
 |_\2. Mutations |
 | [[cast]] | Forces values from a source sequence to be of a specific type |
 | [[delay]] | Delays values from a source sequence for a specified amount of time |
-| [[select]] | Maps the values from a source sequence through a function to change their value |
-| [[selectMany]] | Starts a new sequence for every value in the source sequence and merges their values |
+| [[map]] | Maps the values from a source sequence through a function to change their value |
+| [[mapMany]] | Starts a new sequence for every value in the source sequence and merges their values |
 | [[bufferWithCount]] | Emits the values from a source sequence in groups of a specific size |
 | [[bufferWithTime]] | Emits the values from a source sequence in groups on a time interval |
 |_\2. Calculations |
@@ -85,7 +88,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 |_\2. Sharing |
 | [[prune]] | Creates a shared sequence that emits the last value of the source sequence |
 | [[publish]] | Creates a connectable sequence that can be shared by multiple observers |
-| [[refCount]] | Creates a self-managing _rx.IConnectableObservable_ that is based on number of subscribers |
+| [[refCount]] | Creates a self-managing _raix.reactive.IConnectableObservable_ that is based on number of subscribers |
 | [[replay]] | Records the output of the source sequence and replays it to future subscribers |
 |_\2. Metadata |
 | [[timeInterval]] | Includes, with every value emitted, the amount of time passed since the previous value |
@@ -105,7 +108,7 @@ Operators are organised into separate categories, depending on their purpose. Th
 | [[catchErrorDefer]] | Runs a specific sequence, determined at runtime, when an error occurs |
 | [[onErrorResumeNext]] | Subscribes down a list of sequence as each one errors or complete |
 |_\2. Composition |
-| [[doAction]] | Allows custom code to be run when messages arrive without affecting the observer |
+| [[peek]] | Allows custom code to be run when messages arrive without affecting the observer |
 | [[finallyAction]] | Executes a function when the sequence completes or errors |
 | [[let]] | Pipes a composed sequence to be mapped through a function so it can be used multiple times |
 |_\2. Scheduling |

@@ -1,4 +1,4 @@
-﻿Converts all messages, including onError and onComplete, into value messages (of type _rx.Notification_)
+﻿Converts all messages, including onError and onComplete, into value messages (of type _raix.reactive.Notification_)
 
 @function materialize() : IObservable.<Notification>@
 

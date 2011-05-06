@@ -1,10 +1,10 @@
-﻿Creates an _rx.IConnectableObservable_ that repeats the last value from the source to subscribers after the original observable completes.
+﻿Creates an _raix.reactive.IConnectableObservable_ that repeats the last value from the source to subscribers after the original observable completes.
 
 @function prune(scheduler : IScheduler = null) : IConnectableObservable.<T>@
 
 h2. Remarks
 
-See [[publish]] for an overview of _rx.IConnectableObservable_.
+See [[publish]] for an overview of _raix.reactive.IConnectableObservable_.
 
 Prune is quite often a good choice for situations where a observer may want to subscribe to a hot sequence after it has already completed. Namely, the return of a web request (where there is only one value). In these cases, prune can be used to 'remember' the last value from the source sequence. For an operator that remembers _all_ values in the source sequence, see [[replay]].
 

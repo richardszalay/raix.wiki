@@ -5,8 +5,8 @@ One of the main differences in the API is caused by the lack of generics support
 Below are a list of operators that are different in RxAs:
 
 |_. Rx |_. RxAs |_. Reason |
-| Throw | [[throwError]] | _throw_ is a reserved keyword in ActionScript |
-| Return (single value) | [[returnValue]] | _return_ is a reserved keyword in ActionScript |
+| Throw | [[error]] | _throw_ is a reserved keyword in ActionScript |
+| Return (single value) | [[value]] | _return_ is a reserved keyword in ActionScript |
 | Return (multiple values) | [[fromArray]] | _return_ is a reserved keyword in ActionScript |
 | Case | [[lookup]] | _case_ is a reserved keyword in ActionScript |
 | Disposable | Cancelable | There is no built-in resource management interface and "cancel" sounds more natural |
@@ -19,7 +19,7 @@ Below are a list of operators that are different in RxAs:
 | Subscribe(IObserver) | [[subscribeWith]] | Overloads are not supported |
 | Subscribe(Action, Action, Action) | [[subscribe]] | Overloads are not supported |
 | Finally | [[finallyAction]] | _finally_ is a reserved keyword |
-| Do | [[doAction]] | _do_ is a reserved keyword |
+| Do | [[peek]] | _do_ is a reserved keyword |
 | Prune(Func<IObservable, IObservable>) | [[pruneAndConnect]] | Overloads are not supported |
 | Publish(Func<IObservable, IObservable>) | [[publishAndConnect]] | Overloads are not supported |
 | Replay(Func<IObservable, IObservable>, ...) | [[replayAndConnect]] | Overloads are not supported |

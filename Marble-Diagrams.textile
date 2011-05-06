@@ -1,4 +1,4 @@
-Marble diagrams is a way of visually representing reactive (asynchronous) data streams.
+﻿Marble diagrams is a way of visually representing reactive (asynchronous) data streams.
 
 In a marble diagram, the X axis (left to right) represents time. Each horizontal line on the Y axis represents a subscription to a source sequence. These are usually named "ws", "xs", "ys"; as in "the values of the x source" or "x'es". "zs" is usually reserved for the output sequence.
 
@@ -12,7 +12,7 @@ Vertical lines that go from a higher sequence to the bottom sequence represent t
 
 On a subscription line, various symbols are used to represent the output of a sequence:
 
-* "o" represents a value (a call to IObserver.onNext). This value will be an instance of the type returned by the _type_ property of _rx.IObservable_.
+* "o" represents a value (a call to IObserver.onNext). This value will be an instance of the type returned by the _type_ property of _raix.reactive.IObservable_.
 * "/" represents a completion (IObserver.onCompleted).
 * "x" represents an error (IObserver.onError)
 

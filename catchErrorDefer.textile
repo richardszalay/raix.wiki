@@ -51,7 +51,7 @@ h2. Examples
 <pre><code>Observable.error(new ArgumentError())
     .catchErrorDefer(ArgumentError, function(e:Error) : void
     {
-        return Observable.returnValue(1);
+        return Observable.value(1);
     })
     .subscribe(
         function(x:int) : void { trace(x); },

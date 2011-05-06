@@ -17,22 +17,22 @@ h2. Examples
 
 <pre><code>namespace atom = "http://www.w3.org/2005/Atom";
 
-var rxasWikiFeedURL : URLRequest = 
-    new URLRequest("http://wiki.github.com/richardszalay/rxas/wikis.atom");
+var raixWikiFeedURL : URLRequest = 
+    new URLRequest("http://wiki.github.com/richardszalay/raix/wikis.atom");
 
-var latestRxAsWiki : IObservable = Observable.xml(rxasWikiFeedURL)
-    .select(String, function(feed : XML) : String
+var latestRaixWiki : IObservable = Observable.xml(raixWikiFeedURL)
+    .map(String, function(feed : XML) : String
     {
         use namespace atom;
 
         return feed.entry[0].title.toString();
     });
 
-latestRxAsWiki.subscribe(function(entryTitle : String) : void
+latestRaixWiki.subscribe(function(entryTitle : String) : void
     {
-        trace("The latest RxAs wiki page updated was: " + entryTitle);
+        trace("The latest raix wiki page updated was: " + entryTitle);
     });
 
     // Trace output is:
-    // The latest RxAs wiki page updated was: xml
+    // The latest raix wiki page updated was: xml
 </code></pre>

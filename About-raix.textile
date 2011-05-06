@@ -1,6 +1,6 @@
 (This page contains an overview of the project, for an overview of the API see [[Overview]])
 
-RxAs is an ActionScript 3.0 [[black-box port]] of the Reactive Extensions framework from Microsoft, though **the project is in no way connected with Microsoft**.
+Raix (Reactive and Interactive eXtensions) is an ActionScript 3.0 [[black-box port]] of the Reactive Extensions framework from Microsoft, though **the project is in no way connected with Microsoft**.
 
 The credit of the framework really belongs to Erik Meijer, Jeffrey van Gogh, Wes Dyer and the rest of the Rx team. My only credit is the continued tenacity to bring the framework to a platform that sorely needs it.
 

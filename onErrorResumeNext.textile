@@ -83,7 +83,7 @@ h2. Examples
 var sourceB : IObservable = Observable.value(2)
     .concat(int, Observable.error(new Error("Error 2"));
 
-var sourceC : IObservable = Observable.returnValue(3);
+var sourceC : IObservable = Observable.value(3);
 
 Observable.onErrorResumeNext([sourceA, sourceB, sourceC])
     .subscribe(

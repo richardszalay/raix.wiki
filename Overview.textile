@@ -1,14 +1,14 @@
 _This page is under construction_
 
-The first thing to come to grips with is that everything in RxAs is asynchronous. That is, values are always "pushed" to the calling code, including errors.
+The first thing to come to grips with is that everything in raix.reactive is asynchronous. That is, values are always "pushed" to the calling code, including errors.
 
-RxAs, and Rx before it, is an implementation of the observer pattern and involves two components: an _observable_ sequence and an _observer_.
+raix.reactive, and raix.reactive before it, is an implementation of the observer pattern and involves two components: an _observable_ sequence and an _observer_.
 
-An *observer* (_rx.IObserver_) is the "receiver" of messages, and does so by exposing three methods: onNext(value), onCompleted() and onError(error)
+An *observer* (_raix.reactive.IObserver_) is the "receiver" of messages, and does so by exposing three methods: onNext(value), onCompleted() and onError(error)
 
-An *observable* sequence (_rx.IObservable_) exposes a _subscribeWith_ method to accept new observers, and calls the observers' onNext, onCompleted and onError methods at some future time (which might be immediately).
+An *observable* sequence (_raix.reactive.IObservable_) exposes a _subscribeWith_ method to accept new observers, and calls the observers' onNext, onCompleted and onError methods at some future time (which might be immediately).
 
-You'll probably find yourself using the _rx.IObservable.subscribe_ method, which accepts the onNext, onCompleted and onError methods as Function references. Using _subscribe_, rather than _subscribeWith_, allows for closure-oriented programming.
+You'll probably find yourself using the _raix.reactive.IObservable.subscribe_ method, which accepts the onNext, onCompleted and onError methods as Function references. Using _subscribe_, rather than _subscribeWith_, allows for closure-oriented programming.
 
 An observable sequence can also be thought of as a stream of data, which may or may not complete and which can error. In fact, it may or may not contain any data if it is empty or errors immediately. 
 
@@ -23,14 +23,14 @@ There is a usage contract that subscribers can rely on: _(onNext)*(onCompleted|o
 
 That is, onNext may be called zero or more times followed by a call to onCompleted or onError (or maybe neither if the sequence never completes). Once onCompleted or onError have been called, no more calls will be received. All built in operators enforce this contract, even if they are attached to a custom source that does not.
 
-_IObservable.subscribe_ (and _subscribeWith_) returns an _rx.ICancelable_ which can be used to cancel the subscription and clean up any resources created by them (event listeners, for example). However, if the sequence completes or raises an error, the built in operators will automatically clean up.
+_IObservable.subscribe_ (and _subscribeWith_) returns an _raix.reactive.ICancelable_ which can be used to cancel the subscription and clean up any resources created by them (event listeners, for example). However, if the sequence completes or raises an error, the built in operators will automatically clean up.
 
 h3. Glossary
 
-|_. Scheduler | An implementation of _rx.scheduling.IScheduler_ that handles the distribution of workload |
-|_. Sequence | An observable sequence (_rx.IObservable_), including one wrapped in another (eg. _where_, _take_, _select_) |
+|_. Scheduler | An implementation of _raix.reactive.scheduling.IScheduler_ that handles the distribution of workload |
+|_. Sequence | An observable sequence (_raix.reactive.IObservable_), including one wrapped in another (eg. _where_, _take_, _select_) |
 |_. Source | The _sequence_ on which an instance method was called |
 |_. Subject | An object that is both _IObservable_ and an _IObserver_. Used as a custom _IObservable_ source |
-|_. Subscription | The _rx.ICancelable_ returned by _IObservable.subscribe_ or _IObservable.subscribeWith_ |
+|_. Subscription | The _raix.reactive.ICancelable_ returned by _IObservable.subscribe_ or _IObservable.subscribeWith_ |
 |_. Operator | Methods that apply to observable sequences (eg. _where_, _take_, _select_) |
 |_. Value Class | The class of values sent to an IObserver's onNext method. Accessible via _IObservable.valueClass_ |

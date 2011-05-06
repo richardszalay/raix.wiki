@@ -7,7 +7,7 @@ Where _source_ is the observable sequence to subscribe to when a timeout occurs
 
 h2. Remarks
 
-After _timeoutMs_ milliseconds of inactivity from the source sequence (ie. no onNext values), an _rx.TimeoutError_ will be raised. If _other_ is specified, that sequence will be subscribed to after the timeout instead of raising an error.
+After _timeoutMs_ milliseconds of inactivity from the source sequence (ie. no onNext values), an _raix.reactive.TimeoutError_ will be raised. If _other_ is specified, that sequence will be subscribed to after the timeout instead of raising an error.
 
 The returned sequence completes when the source sequence completes.
 
