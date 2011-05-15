@@ -1,0 +1,100 @@
+Use this page to find the raix.reactive operator you are looking for. For raix.interactive, see the "livedocs":http://richardszalay.github.com/raix/livedocs/index.html.
+
+|/21. I want to create a new sequence |/2. that returns a value|and completes||value|
+|multiple times||repeatValue|
+|that never does anything|||never|
+|that throws an error|||error|
+|that immediately completes|completes||empty|
+|/2. based on an event|||fromEvent|
+|that indicates an error||fromErrorEvent|
+|/2. based on a number of events|||fromEvents|
+|that indicate an error||fromErrorEvents|
+|/2. that calls a function|with no arguments||start|
+|with arguments that will be determined later||toAsync|
+|/2. that emits values on a timer|||interval|
+|||timer|
+|/3. that iterates|over the values in an array||fromArray|
+|over values in a numeric range||range|
+|using custom logic||generate|
+|/2. that requests HTTP content|that is XML||xml|
+|||urlLoader|
+|that responds differently to different combinations of events|||when|
+|/2. using custom logic|||create|
+|||createWithCancelable|
+|/76. Using an existing sequence|/2. After a period of inactivity|I want to error||timeout|
+|I want to switch to another sequence||timeout|
+|/2. I want ensure there is only one value|and error if there are no values or more than one||single|
+|and use the default value if there are no values||singleOrDefault|
+|/9. I want to batch the values|based on time||bufferWithTime
+windowWithTime|
+|based on time or count, whichever happens first||bufferWithTimeOrCount
+windowWithTimeOrCount|
+|in batches of a particular size||bufferWithCount
+windowWithCount|
+|until the sequence completes||toArray|
+|/2. using custom logic|and values can be in multiple batches|multiWindow|
+|and values can only be in one batch|window|
+|I want to be notified of messages without affecting them|||peek
+peekWith|
+|I want to change its values|||map|
+|/2. I want to change the scheduler that routes|calls to subscribe||subscribeOn|
+|messages||observeOn|
+|I want to combine it with another|And be notified when both have completed||forkJoin (inst)|
+|I want to delay messages by a specific amount of time|||delay|
+|I want to enforce that all values are a specific type|||cast|
+|I want to filter values|that are not of a specific type||ofClass|
+|/2. I want to group its values based on a key|until the sequence completes||groupBy|
+|and control the lifetime of a group||groupByUntil|
+|I want to hide it's implementation|||asObservable|
+|I want to know how many values it contains|||count|
+|/2. I want to know if a condition is satisfied|By all of it's values||all|
+|By any of it's values||any|
+|I want to know if it contains a value|||contains|
+|I want to log information about it's values|||log|
+|/2. I want to only include values|based on custom logic||filter|
+|/2. from the start of the sequence||take|
+|based on custom logic|takeWhile|
+|from the end of the sequence||takeLast|
+|until another sequence emits a value||takeUntil|
+|/3. I want to only take the first value|and error if there are no values||first|
+|and use the default value if there are no values||firstOrDefault|
+|within a time period||sample|
+|/2. I want to only take the last value|and error if there are no values||last|
+|and use the default value if there are no values||lastOrDefault|
+|/4. I want to perform a calculation on its values|a sum||sum|
+|an average||average|
+|/2. using custom logic|and only output the final value|reduce|
+|and output the values as they are calculated|scan|
+|I want to perform complex operations without breaking the fluent calls|||let|
+|/2. I want to replay the values to future subscribers|||replay
+|||replayDefer|
+|/2. I want to respond to errors|By starting a new sequence||catchError|
+|In a way that depends on the error||catchErrorDefer|
+|/3. I want to share a subscription between multiple subscribers|and suppy the last value to future subscribers||prune
+pruneDefer|
+|using a specific subject implementation||multicast
+multicastDefer|
+|||publish
+publishDefer|
+|/7. I want to skip values|altogether||ignoreValues|
+|/2. from the start of the sequence||skip|
+|based on custom logic|skipWhile|
+|from the end of the sequence||skipLast|
+|that have the same value as the previous||distinctUntilChanged|
+|until another sequence emits a value||skipUntil|
+|that occur too frequently||throttle|
+|/6. I want to start a new sequence for each value|and include the values from those sequences as they arrive||mapMany|
+|and include the values from those sequences as they arrive|but limit the number of concurrent sequences|mergeMany|
+|and recursively start a new sequence for each of the new values||expand|
+|and subscribe to them only when the previous one completes||concatMany|
+|and take the values through an asynchronous workflow||chain|
+|cancel the previous sequence when a new value arrives||switchMany|
+|/3. I want to wrap it with metadata|that describes the message||materialize
+timeInterval
+timestamp|
+|when an error occurs|I want to re-subscribe||retry|
+|/2. when it completes|I want to re-subscribe||repeat|
+|I want to start a new sequence||concat|
+|when it completes or errors|I want to start a new sequence||onErrorResumeNext|
+|when it completes, errors or unsubscribes|I want to execute a function||finallyAction|
+
