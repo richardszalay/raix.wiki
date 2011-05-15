@@ -1,10 +1,10 @@
-Due to differences in naming convensions and language symantics, there are a number of differences between Rx and RxAs.
+Due to differences in naming convensions and language symantics, there are a number of differences between Rx and raix.reactive.
 
-One of the main differences in the API is caused by the lack of generics supports in AS3. Because of this, methods that create observables accept a _Class_ that can be examined via the _rx.IObservable.type_ property.
+One of the main differences in the API is caused by the lack of generics supports in AS3, resulting in no type guarantee on the values emitted by a sequence.
 
-Below are a list of operators that are different in RxAs:
+Below are a list of operators that are different in raix.reactive:
 
-|_. Rx |_. RxAs |_. Reason |
+|_. Rx |_. raix.reactive |_. Reason |
 | Throw | [[error]] | _throw_ is a reserved keyword in ActionScript |
 | Return (single value) | [[value]] | _return_ is a reserved keyword in ActionScript |
 | Return (multiple values) | [[fromArray]] | _return_ is a reserved keyword in ActionScript |
@@ -23,3 +23,4 @@ Below are a list of operators that are different in RxAs:
 | Prune(Func<IObservable, IObservable>) | [[pruneAndConnect]] | Overloads are not supported |
 | Publish(Func<IObservable, IObservable>) | [[publishAndConnect]] | Overloads are not supported |
 | Replay(Func<IObservable, IObservable>, ...) | [[replayAndConnect]] | Overloads are not supported |
+| Zip | zip | Completes when either left or right completes and there are no future logical combinations that can be made. Rx.NET doesn't do this due to a "potential race condition":http://social.msdn.microsoft.com/forums/en-us/rx/thread/4CF07C50-9633-449A-9AC0-71BC55720A4E that doesn't affect the single-threaded AVM. |

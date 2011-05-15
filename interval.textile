@@ -1,6 +1,6 @@
 ﻿Creates an unending observable sequence of integers that are incremented at _intervalMs_ (in milliseconds).
 
-pre.. static function interval(intervalMs : uint, scheduler : IScheduler = null)
+pre. static function interval(intervalMs : uint, scheduler : IScheduler = null)
 
 h3. Remarks
 
@@ -10,11 +10,11 @@ The returned sequence does not error
 
 h3. Marble Diagrams
 
-
-
-pre(marble). │intervalMs│intervalMs│intervalMs│
+```
+│intervalMs│intervalMs│intervalMs│
 ───────────o──────────o──────────o──────────o──>
            0          1          2   ...    ∞
+```
 
 h3. Scheduling
 
@@ -26,7 +26,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.interval(1000)
+```as3
+Observable.interval(1000)
     .subscribe(function(index : int) : void
     {
         trace("1 second has elapsed (" (index+1).toString() + " total)");
@@ -38,4 +39,4 @@ h2. Examples
     // 1 second has elapsed (3 total)
     // 1 second has elapsed (4 total)
     // ...
-</code></pre>
+```

@@ -1,4 +1,4 @@
-﻿Converts all messages, including onError and onComplete, into value messages (of type _raix.reactive.Notification_)
+﻿Converts all messages, including onError and onComplete, into value messages (of type _raix.reactive.Notification_). To reverse the process, see [dematerialize].
 
 @function materialize() : IObservable.<Notification>@
 
@@ -18,9 +18,8 @@ The returned sequence does not error
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. (o,x,/) = Instances of Notification (next, error, complete)
+```
+(o,x,/) = Instances of Notification (next, error, complete)
 
 xs    ──o─────o─────o───/
         │     │     │   │
@@ -33,6 +32,7 @@ xs    ──o─────o─────o───x
         │     │     │   │
 ys    ──o─────o─────o───o/
        (o)   (o)   (o) (x)
+```
 
 h3. Return Value
 
@@ -40,7 +40,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(1, 3).materialize()
+```as3
+Observable.range(1, 3).materialize()
     .subscribe(
         function(x : Notification) : void
         {
@@ -66,9 +67,10 @@ h2. Examples
     // next notification - 3
     // completed notification
     // onCompleted call
-</code></pre>
+```
 
-<pre><code>Observable.range(1, 3)
+```as3
+Observable.range(1, 3)
     .concat([
         Observable.error(new Error("boo"))
     ])
@@ -98,4 +100,4 @@ h2. Examples
     // next notification - 3
     // error notification - boo
     // onCompleted call
-</code></pre>
+```

@@ -12,12 +12,11 @@ The returned sequence raises an error if any of the sequences raises an error.
 
 h3. Marble Diagrams
 
-
-
-pre(marble). ws, xs, ys = sources
+```
+ws, xs, ys = sources
 zs = output
 
-pre(marble). ws ──o──o──o─/
+ws ──o──o──o─/
            │
 xs ─────o──│─o───/
            │ └───┤
@@ -26,13 +25,14 @@ ys ──o─/   └─────┤
                  │
 zs ──────────────o/
 
-<pre class="marble">ws ──o──o──o─/
+ws ──o──o──o─/
 
 xs ─────o──────x
                │
 ys ──o─/       │
                │
 zs ────────────x</pre>
+```
 
 h3. Return Value
 
@@ -40,7 +40,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.forkJoin([
+```as3
+Observable.forkJoin([
         Observable.interval(500).take(2),
         Observable.range(1, 10000, Scheduler.asynchronous)
     ])
@@ -52,4 +53,4 @@ h2. Examples
     // Trace output is:
     // 1, 10000 (after 1 second or the count to 10000 completes, whichever completes last)
     // Completed
-</code></pre>
+```

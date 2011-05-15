@@ -13,13 +13,13 @@ The returned sequence raises an error if the source sequence raises an error.
 
 h3. Marble Diagrams
 
-
-
-pre(marble). values ─o──o──/
+```
+values ─o──o──/
         │  │  │
 source  │  │  └─o──o──o───/
         │  │    │  │  │   │
 zs     ─o──o────o──o──o───/
+```
 
 h3. Scheduler
 
@@ -31,7 +31,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(1, 3).startWith([500, 501])
+```as3
+Observable.range(1, 3).startWith([500, 501])
     .subscribe(
         function(value : int) : void { trace(value); },
         function():void { trace("Completed"); }
@@ -44,4 +45,4 @@ h2. Examples
     // 2
     // 3
     // Completed
-</code></pre>
+```

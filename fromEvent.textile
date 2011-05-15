@@ -19,11 +19,11 @@ The returned sequence does not error
 
 h3. Marble Diagrams
 
-
-
-pre(marble). event source  ──o───o───o───o──
+```
+event source  ──o───o───o───o──
                 │   │   │   │
 output        ──o───o───o───o──
+```
 
 h3. Return Value
 
@@ -31,9 +31,10 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.fromEvent(stage, MouseEvent.MOUSE_MOVE)
+```as3
+Observable.fromEvent(stage, MouseEvent.MOUSE_MOVE)
     .subscribe(function(event : MouseEvent) : void
     {
         trace("Mouse moved");
     });
-</code></pre>
+```

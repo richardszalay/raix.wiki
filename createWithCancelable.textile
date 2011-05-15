@@ -22,7 +22,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.createWithCancelable(
+```as3
+var source : IObservable = Observable.createWithCancelable(
     function(observer : IObserver) : ICancelable
     {
         var scheduler : IScheduler = Scheduler.asynchronous;
@@ -46,4 +47,5 @@ source.subscribe(
 // 1
 // 2
 // 3
-// ... (until canceled)</code></pre>
+// ... (until canceled)
+```

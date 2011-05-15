@@ -12,9 +12,8 @@ The returned sequence raises an error if the source sequence raises an error.
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 
 xs ───o───o──o──o─/
@@ -28,6 +27,7 @@ xs ───────────────/
                   │
 ys ───────────────o/
                   0
+`
 
 h3. Return Value
 
@@ -35,7 +35,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(10, 5)
+```as3
+Observable.range(10, 5)
     .count()
     .subscribe(
         function(value : int) : void { trace(value); },
@@ -45,9 +46,10 @@ h2. Examples
     // Trace output is:
     // 5
     // Completed
-</code></pre>
+```
 
-<pre><code>// Counts the number of even numbers between 1 and 50 (inclusive)
+```as3
+// Counts the number of even numbers between 1 and 50 (inclusive)
 Observable.range(1, 50)
     .filter(function(x:int):Boolean { return (x % 2) == 0; })
     .count()
@@ -59,4 +61,4 @@ Observable.range(1, 50)
     // Trace output is:
     // 25
     // Completed
-</code></pre>
+```

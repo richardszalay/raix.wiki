@@ -12,15 +12,15 @@ The returned sequence errors if the source sequence errors or if func throws an 
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs ──o─────o─────/
+```
+xs ──o─────o─────/
      │     │     │
 zs ──o─────o─────/
 
 xs ──o─────o─────x
      │     │     │
 zs ──o─────o─────x
+```
 
 h3. Return Value
 
@@ -28,7 +28,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var subject : Subject = new Subject();
+```as3
+var subject : Subject = new Subject();
 
 // source cannot be cast back to Subject
 var source : IObservable = subject.asObservable();
@@ -48,4 +49,4 @@ subject.onCompleted();
 // 2
 // 3
 // Completed
-</code></pre>
+```

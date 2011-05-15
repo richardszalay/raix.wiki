@@ -14,9 +14,8 @@ The returned sequence emits an error if the returned AsyncToken calls _IResponde
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. token = AsyncToken returned by f(args)
+```
+token = AsyncToken returned by f(args)
 
                             result
 token  ───────────────────────o
@@ -27,6 +26,7 @@ output ───────────────────────o/
 token  ───────────────────────x
                               │
 output ───────────────────────x/
+```
 
 h3. Return Value
 
@@ -34,7 +34,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var service : WebService = new WebService();
+```as3
+var service : WebService = new WebService();
 
 Observable.fromAsyncToken(service.serviceMethod, [1, 2])
     .subscribe(
@@ -49,4 +50,4 @@ Observable.fromAsyncToken(service.serviceMethod, [1, 2])
 
 // If unsuccessful, trace output is:
 // Service raised a fault: <error message>
-</code></pre>
+```

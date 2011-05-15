@@ -16,7 +16,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(0, 3)
+```as3
+Observable.range(0, 3)
     .timestamp()
     .removeTimestamp()
     .subscribe(
@@ -27,4 +28,4 @@ h2. Examples
     // 0
     // 1
     // 2
-</code></pre>
+```

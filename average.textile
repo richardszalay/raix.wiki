@@ -10,9 +10,8 @@ The returned sequence raises an error if the source sequence raises an error or 
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 
 xs ───o───o───o───o─/
@@ -25,6 +24,7 @@ xs ───────────────/
                   │
                   │
 ys ───────────────x
+```
 
 h3. Return Value
 
@@ -32,7 +32,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(1, 5)
+```as3
+Observable.range(1, 5)
     .average()
     .subscribe(
         function(value : int) : void { trace(value); },
@@ -42,9 +43,10 @@ h2. Examples
     // Trace output is:
     // 3
     // Completed
-</code></pre>
+```
 
-<pre><code>Observable.empty()
+```as3
+Observable.empty()
     .sum()
     .subscribe(
         function(value : int) : void { trace(value); },
@@ -54,4 +56,4 @@ h2. Examples
 
     // Trace output is:
     // Sequence contained no elements
-</code></pre>
+```

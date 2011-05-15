@@ -20,7 +20,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var asyncAction : Function = Obervable.toAsync(function(x : int) : int
+```as3
+var asyncAction : Function = Obervable.toAsync(function(x : int) : int
 {
     return x * 2;
 });
@@ -36,3 +37,4 @@ callWithFive.subscribe(
 // (After the next frame)
 // 10
 // Completed
+```

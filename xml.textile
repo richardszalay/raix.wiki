@@ -15,7 +15,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>namespace atom = "http://www.w3.org/2005/Atom";
+```as3
+namespace atom = "http://www.w3.org/2005/Atom";
 
 var raixWikiFeedURL : URLRequest = 
     new URLRequest("http://wiki.github.com/richardszalay/raix/wikis.atom");
@@ -35,4 +36,4 @@ latestRaixWiki.subscribe(function(entryTitle : String) : void
 
     // Trace output is:
     // The latest raix wiki page updated was: xml
-</code></pre>
+```

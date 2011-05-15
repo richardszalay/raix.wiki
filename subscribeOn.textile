@@ -10,15 +10,15 @@ The returned sequence errors if the source sequence errors
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. sch = scheduler
+```
+sch = scheduler
 
 xs     ┌──o─────o─────/
        │  │     │     │
 sch ┌──┘  │     │     │
     │     │     │     │
 zs  └─────o─────o─────/
+```
 
 h3. Return Value
 
@@ -26,7 +26,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(1, 5)
+```as3
+Observable.range(1, 5)
     .subscribeOn(Scheduler.asynchronous)
     .subscribe(
         function(x:int) : void { trace(x); },
@@ -41,6 +42,6 @@ h2. Examples
 // 2
 // 3
 // Completed
-</code></pre>
+```
 
 In the above example, the values are still emitted from [[range]] synchronously, but the initial subscription is delayed until some point in the future by _Scheduler.asynchronous_.

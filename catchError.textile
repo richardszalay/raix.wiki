@@ -12,9 +12,8 @@ The returned sequence errors if an error occurs in the second sequence and an er
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs    ──o─────o─────x
+```
+xs    ──o─────o─────x
         │     │     │
 other   │     │     └─o─o─/
         │     │       │ │ │
@@ -31,6 +30,7 @@ xs    ──o─────o─────/
 other   │     │     │
         │     │     │
 ys    ──o─────o─────/
+```
 
 h3. Return Value
 
@@ -38,7 +38,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.error(new Error())
+```as3
+Observable.error(new Error())
     .catchError(toObservable([1, 2, 3]))
     .subscribe(
         function(x:int) : void { trace(x); },
@@ -51,4 +52,4 @@ h2. Examples
     // 2
     // 3
     // Completed
-</code></pre>
+```

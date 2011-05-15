@@ -1,5 +1,5 @@
-Found a bug? Got feedback on documentation, APIs or anything else? Head on over to the "Issues register":http://github.com/richardszalay/rxas/issues
+Found a bug? Got feedback on documentation, APIs or anything else? Head on over to the "Issues register":http://github.com/richardszalay/raix/issues
 
-If you have a question on how a particular might work in a reactive way, I recommend asking over at "Stack Overflow":http://www.stackoverflow.com. Be sure to tag your question as @raix@ and @actionscript-3@
+If you have a question on how a particular might work in a reactive way, I recommend asking over at "Stack Overflow":http://stackoverflow.com/questions/ask?tags=raix+actionscript-3. The raix authors monitor this site, so it's the best way to get support.
 
 All and any feedback is highly appreciated.

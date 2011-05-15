@@ -12,9 +12,8 @@ The returned sequence errors if the source sequence errors or if _finallyAction_
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. f() = finallyAction
+```
+f() = finallyAction
 
 xs ──o─────o─────/
                  ├f()
@@ -23,6 +22,7 @@ zs ──o─────o─────/
 xs ──o─────o─────x
                  ├f()
 zs ──o─────o─────x
+```
 
 h3. Return Value
 
@@ -30,7 +30,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.value(1)
+```as3
+Observable.value(1)
     .finallyAction(
         function():void { trace("Finally!"); }
     )
@@ -44,9 +45,10 @@ h2. Examples
     // 1
     // Finally!
     // Completed
-</code></pre>
+```
 
-<pre><code>Observable.error(new Error("Boo!"))
+```as3
+Observable.error(new Error("Boo!"))
     .finallyAction(
         function():void { trace("Finally!"); }
     )
@@ -59,4 +61,4 @@ h2. Examples
     // Trace output is:
     // Finally!
     // Error: Boo!
-</code></pre>
+```

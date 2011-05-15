@@ -10,9 +10,9 @@ The returned sequence does not raise errors
 
 h3. Marble Diagrams
 
-
-
-pre(marble). ─────────────────────
+```
+─────────────────────
+```
 
 h3. Return Value
 

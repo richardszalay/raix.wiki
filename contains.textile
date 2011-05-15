@@ -26,9 +26,8 @@ The returned sequence errors when the source sequences errors or when _comparer_
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 f(x) = comparer
 "==" = values are equal
@@ -63,6 +62,7 @@ xs  ──o─────o─────o─────/
                         │
 ys  ────────────────────o/
                       false
+```
 
 h3. Return Value
 
@@ -70,7 +70,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.range(0, 10);
+```as3
+var source : IObservable = Observable.range(0, 10);
 
 source.contains("5", function(a : int, b : int) : Boolean
     {
@@ -90,9 +91,10 @@ source.contains("5", function(a : int, b : int) : Boolean
 
 // Trace output is:
 // The range contained a value that had a toString value of '5'
-</code></pre>
+```
 
-<pre><code>var source : IObservable = getObservableListOfPeople();
+```as3
+var source : IObservable = getObservableListOfPeople();
 
 var personToFind : Person = new Person("John", "Citizen");
 
@@ -113,5 +115,5 @@ source
             trace("John Citizen was not found in the source");
         }
     });
-</code></pre>
+```
 

@@ -23,9 +23,8 @@ The returned sequence raises an error if _iterate_, _predicate_ or _resultMap_ t
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. p = predicate
+```
+p = predicate
 map = resultMap
 it = iterate
 s = state
@@ -36,6 +35,7 @@ state  ────p(s)──it(s)──p(s)──it(s)──p(s)
           map(s)       map(s)         │
             │            │            │
 output ─────o────────────o────────────/
+```
 
 h3. Scheduling
 
@@ -47,7 +47,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.generate(5,
+```as3
+Observable.generate(5,
         function(state:int):Boolean { return state <= 20; },
         function(state:int):int { return state + 5; },
         function(state:int):String { return state.toString() + "!"; }
@@ -63,4 +64,4 @@ h2. Examples
     // 15!
     // 20!
     // Completed
-</code></pre>
+```

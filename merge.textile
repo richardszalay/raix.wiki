@@ -18,9 +18,8 @@ The returned sequence raises an error if the source sequence (_sources_) raises 
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. sources = sources / others
+```
+sources = sources / others
 yz = output
 
 sources ──o────o─────o─────/
@@ -44,6 +43,7 @@ sources ──o────o─────o────
             │   │  │ └o──│
             │   │  │  │  │
 ys      ────o───o──o──o──x
+```
 
 h3. Return Value
 
@@ -51,7 +51,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.merge([
+```as3
+Observable.merge([
         Observable.range(0, 3),
         Observable.range(10, 3),
         Observable.range(20, 3)
@@ -72,4 +73,4 @@ h2. Examples
     // 12
     // 22
     // Completed
-</code></pre>
+```

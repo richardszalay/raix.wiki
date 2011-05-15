@@ -16,9 +16,8 @@ The returned sequence errors when the source sequences errors or when _predicate
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 f(x) = predicate
 
@@ -37,6 +36,7 @@ xs  ──o─────o─────o─────/
                         │
 ys  ────────────────────o/
                       true
+```
 
 h3. Return Value
 
@@ -44,7 +44,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.fromEvent(stage, KeyboardEvent.KEY_DOWN)
+```as3
+Observable.fromEvent(stage, KeyboardEvent.KEY_DOWN)
     .take(5)
     .all(function(event : KeyboardEvent) : Boolean { return event.altKey; })
     .subscribe(function(all : Boolean) : void
@@ -58,9 +59,10 @@ h2. Examples
             trace("You pressed a key without pressing alt");
         }
     });
-</code></pre>
+```
 
-<pre><code>var source : IObservable = Observable.range(0, 10);
+```as3
+var source : IObservable = Observable.range(0, 10);
 
 source.all(function(i : int) : Boolean { return i < 5; })
     .subscribe(function(all : Boolean) : void
@@ -77,4 +79,4 @@ source.all(function(i : int) : Boolean { return i < 5; })
 
 // Trace output is:
 // The range contained a value that was >= 5
-</code></pre>
+```

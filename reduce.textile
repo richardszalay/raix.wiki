@@ -1,6 +1,6 @@
-﻿Runs calculation functions over every value in the source sequence and emits the final result
+﻿Runs calculation functions over every value in the source sequence and emits the final result. To emit the values as they are calculated, see [Scan].
 
-pre. static function aggregate(accumulator : Function, initialValue : Object = null, 
+pre. static function reduce(accumulator : Function, initialValue : Object = null, 
 	useInitialValue : Boolean = false) : IObservable.<TResult>
 
 Where _accumulator_ is @function (accumulatedValue : TResult, value : T) : TResult@
@@ -17,9 +17,8 @@ The returned sequence raises an error if the source sequence raises an error, if
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. a = accumulator
+```
+a = accumulator
 av = accumulated value
 xs = source
 ys = output
@@ -34,6 +33,7 @@ xs ───────────────/
                   │
                   │
 ys ───────────────x
+```
 
 h3. Return Value
 
@@ -41,8 +41,9 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(1, 5)
-    .aggregate(function(av : int, x : int) : int
+```as3
+Observable.range(1, 5)
+    .reduce(function(av : int, x : int) : int
     {
         return av + x;
     })
@@ -55,10 +56,11 @@ h2. Examples
     // Trace output is:
     // 15
     // Completed
-</code></pre>
+```
 
-<pre><code>Observable.range(1, 5)
-    .aggregate(function(av : String, x : int) : String
+```as3
+Observable.range(1, 5)
+    .reduce(function(av : String, x : int) : String
     {
         return av + x.toString();
     }, String, "!")
@@ -71,4 +73,4 @@ h2. Examples
     // Trace output is:
     // !12345
     // Completed
-</code></pre>
+```

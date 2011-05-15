@@ -14,9 +14,8 @@ The returned sequence raises an error if the source sequence raises an error err
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 c = count
 
@@ -32,7 +31,7 @@ y1 └o──o──o/ │  │  │
            │ │  │  │
 y2         └─o──o──/
              3  4
-
+```
 
 h3. Return Value
 
@@ -40,7 +39,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(0, 10)
+```as3
+Observable.range(0, 10)
     .bufferWithCount(5)
     .subscribe(
         function(values : IObservable) : void
@@ -56,4 +56,4 @@ h2. Examples
     // Trace output is:
     // 0
     // 5
-</code></pre>
+```

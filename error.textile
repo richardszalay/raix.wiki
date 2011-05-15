@@ -13,9 +13,9 @@ The returned sequence raises an error immediately after subscription
 
 h3. Marble Diagrams
 
-
-
-pre(marble). ─x
+```
+─x
+```
 
 h3. Return Value
 
@@ -27,7 +27,8 @@ or
 
 h2. Examples
 
-<pre><code>Observable.error(new Error("Something went wrong!"))
+```as3
+Observable.error(new Error("Something went wrong!"))
     .subscribe(
         null,
         null,
@@ -36,4 +37,4 @@ h2. Examples
 
     // Trace output is:
     // Something went wrong!
-</code></pre>
+```

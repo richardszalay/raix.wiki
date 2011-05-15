@@ -21,9 +21,8 @@ The returned sequence errors if the source sequence errors or if _nextAction_, _
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. n(x) = nextAction
+```
+n(x) = nextAction
 c() = completedAction
 e(x) = errorAction
 
@@ -34,6 +33,7 @@ zs ──o─────o─────/
 ws ──o─────o─────x
      ├n(x) ├n(x) ├e(x)
 xs ──o─────o─────x
+```
 
 h3. Scheduling
 
@@ -45,7 +45,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.value(1)
+```as3
+Observable.value(1)
     .peek(
         function(x:int):void { trace("[do] next - " + i.toString()); }
         function():void { trace("[do] completed"; }
@@ -61,9 +62,10 @@ h2. Examples
     // 1
     // [do] complete
     // Completed
-</code></pre>
+```
 
-<pre><code>Observable.range(1, 5)
+```as3
+Observable.range(1, 5)
     .timestamp()
     .peek(
         function(ts:TimeStamped):void { trace("log value @ " + ts.timestamp.toString() + " = " + i.toString()); }
@@ -87,4 +89,4 @@ h2. Examples
     // log value @ [timestamp value] = 5
     // 500
     // Completed
-</code></pre>
+```

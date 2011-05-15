@@ -1,7 +1,9 @@
 Creates an unending observable sequence of integers, starting from 0 after _delayMs_ milliseconds, and incrementing every _intervalMs_ milliseconds.
 
-pre. static function timer(delayMs : uint, intervalMs : uint, 
+```as3
+static function timer(delayMs : uint, intervalMs : uint, 
     scheduler : IScheduler = null) : IObservable.<int>
+```
 
 h3. Remarks
 
@@ -11,11 +13,11 @@ The returned sequence does not error
 
 h3. Marble Diagrams
 
-
-
-pre(marble). │delayMs│intervalMs│intervalMs│
+```
+│delayMs│intervalMs│intervalMs│
 ────────o──────────o──────────o──────────o──>
         0          1          2    ...   ∞
+```
 
 h3. Scheduling
 
@@ -27,7 +29,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var elapsedTime : uint = 0;
+```as3
+var elapsedTime : uint = 0;
 
 Observable.timer(500, 1000)
     .subscribe(function(index : int) : void
@@ -42,4 +45,4 @@ Observable.timer(500, 1000)
     // 2500 - 2
     // 3500 - 3
     // ...
-</code></pre>
+```

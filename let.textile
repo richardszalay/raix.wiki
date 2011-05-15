@@ -14,13 +14,13 @@ The returned sequence errors if the source sequence errors or if _func_ throws a
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs ─┐
+```
+xs ─┐
    f()
     └───o─────o──/
         │     │  │
 zs ─────o─────o──/
+```
 
 h3. Return Value
 
@@ -28,7 +28,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(1, 5)
+```as3
+Observable.range(1, 5)
     .map(function (x: int) : int { return x * 2; })
     .let(function(source : IObservable) : IObservable
     {
@@ -49,4 +50,4 @@ h2. Examples
     // 48
     // 80
     // Completed
-</code></pre>
+```

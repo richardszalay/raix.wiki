@@ -18,9 +18,8 @@ The plans in the marble diagrams below each have 2 sequences, but this is not al
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. vs, ws = plan 1
+```
+vs, ws = plan 1
 fa     = selector for plan 1
 xs, ys = plan 2
 fb     = selector for plan 2
@@ -36,10 +35,12 @@ fb     = selector for plan 2
         fa(v,w) fb(x,y) fb(x,y)     │
            │       │       │        │
   zs ──────o───────o───────o────────/
+```
 
 p. In the above example there are two plans (vs+ws and xs+ys), each with two sequences. The last _vs_ value is never used because no value is received from _ws_.
 
-pre(marble).. ws, xs = plan 1
+```
+ws, xs = plan 1
 fa     = selector for plan 1
 xs, ys = plan 2
 fb     = selector for plan 2
@@ -53,6 +54,7 @@ fb     = selector for plan 2
         fa(w,x) fb(x,y) fb(x,y)    │
            │       │       │       │
   zs ──────o───────o───────o────────/
+```
 
 p. In the above sample, _xs_ is shared by both plan 1 and plan 2. The second value from ys is never matched, even though it came first, because plans are always matched top-down. The next value to arrive was from ws, which yielded no matches (ws and ys are not shared in a plan). After that, a value is received from _xs_ which matches plan 1 (ws, xs).
 
@@ -62,4 +64,5 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code></code></pre>
+```as3
+```

@@ -14,9 +14,8 @@ The returned sequence errors when the source sequences errors or when _predicate
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 p(x) = predicate
 
@@ -26,6 +25,7 @@ xs  ──o─────o─────o
      true  true false
       │     │     │
 ys  ──o─────o─────/
+```
 
 h3. Return Value
 
@@ -33,7 +33,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.range(0, 10)
+```as3
+var source : IObservable = Observable.range(0, 10)
     .takeWhile(function(v:int) : Boolean { return v < 5; });
 
 source.subscribe(function(value : int) : void
@@ -47,4 +48,4 @@ source.subscribe(function(value : int) : void
 // 2
 // 3
 // 4
-</code></pre>
+```

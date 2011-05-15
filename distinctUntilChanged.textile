@@ -22,9 +22,8 @@ The returned sequence errors when the source sequences errors or when _comparer_
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 f(x) = comparer
 "==" = values are equal
@@ -43,6 +42,7 @@ xs  ──o─────o─────o─────o────/
       │    false true  true  │
       │     │                │
 ys  ──o─────o────────────────/
+```
 
 h3. Return Value
 
@@ -50,7 +50,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.fromArray([0, 0, 1, 1, 0, 1, 2, 2, 3]);
+```as3
+var source : IObservable = Observable.fromArray([0, 0, 1, 1, 0, 1, 2, 2, 3]);
 
 source.distinctUntilChanged()
     .subscribe(function(value : int) : void
@@ -65,4 +66,4 @@ source.distinctUntilChanged()
 // 1
 // 2
 // 3
-</code></pre>
+```

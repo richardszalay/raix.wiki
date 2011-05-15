@@ -16,13 +16,12 @@ The sequence errors with the source sequence errors
 
 h3. Marble Diagrams
 
-
-
-pre(marble). source   = a cold observable
+```
+source   = a cold observable
 publish  = the publish sequence (when connected)
 o1,o2,o3 = observers
 
-<pre class="marble">source      ──o─────o───o──/
+source      ──o─────o───o──/
               │     │   │
 publish     ──o─────o───o──/
               │     ├┐  ├┐
@@ -31,6 +30,7 @@ o1      ──────o─────o│──o│─/
 o2                 ─o───o──/
 
 o3                           ────────────</pre>
+```
 
 _o1_ subscribes to the published sequence before it has been connected and so receives all the live events.
 _o2_ subscribes to the published sequence after it has been connected and so receives all events that happen afterward
@@ -38,7 +38,8 @@ _o3_ subscribes to the published sequence after the source sequences has complet
 
 h2. Examples
 
-<pre><code>var obs : IConnectableObservable = Observable.interval(2000).take(3).publish();
+```as3
+var obs : IConnectableObservable = Observable.interval(2000).take(3).publish();
 
     obs.subscribe(
         function(v:int):void { trace("Observer A: " + i.toString()); },
@@ -63,4 +64,4 @@ h2. Examples
     // Observer A: Completed
     // Observer B: 1
     // Observer B: Completed
-</pre></code>
+```

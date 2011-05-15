@@ -12,15 +12,15 @@ The returned sequence errors if the source sequence errors
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. sch = scheduler
+```
+sch = scheduler
 
 xs  ──o─────o─────/
       │     │     │
 sch --└─┐---└─┐---└─┐
         │     │     │
 zs  ────o─────o─────/
+```
 
 h3. Return Value
 
@@ -28,7 +28,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var subject : Subject = new Subject();
+```as3
+var subject : Subject = new Subject();
 
 subject.observeOn(Scheduler.asynchronous)
     .subscribe(
@@ -46,4 +47,4 @@ subject.onNext(3);
 // 2
 // 3
 // Completed
-</code></pre>
+```

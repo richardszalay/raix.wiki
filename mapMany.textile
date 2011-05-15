@@ -12,9 +12,8 @@ The returned sequence raises an error if the source sequence raises an error *or
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 s = selector
 
@@ -41,6 +40,7 @@ xs    ──o────o─────o────
           │   │  │ └o──│
           │   │  │  │  │
 ys    ────o───o──o──o──x
+```
 
 h3. Return Value
 
@@ -48,7 +48,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(0, 5)
+```as3
+Observable.range(0, 5)
     .mapMany(function(v:int) : IObservable { return Observable.range(v, 2); })
     .subscribe(
         function(value : String) : void { trace(value); },
@@ -66,4 +67,4 @@ h2. Examples
     // 4
     // 4
     // Completed
-</code></pre>
+```

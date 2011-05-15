@@ -12,13 +12,12 @@ The sequence errors with the source sequence errors
 
 h3. Marble Diagrams
 
-
-
-pre(marble). source   = a cold observable
+```
+source   = a cold observable
 publish  = the publish sequence (when connected)
 o1,o2,o3 = observers
 
-pre(marble). source      ──o─────o───o─  ──o─────o───o──/
+source      ──o─────o───o─  ──o─────o───o──/
               │     │   │     │     │   │  │
 refCount    ──o─────o───o─  ──o─────o───o──/
               │     ├┐  │     │     │   │  │
@@ -27,6 +26,7 @@ o1          ──o─────o│─ │     │     │   │  │
 o2                 ─o───o─    │     │   │  │
                               │     │   │  │
 o3                          ──o─────o───o──/
+```
 
 # _o1_ subscribes to the refCount sequence, causing a connection to the source sequence
 # _o2_ subscribes shortly after the first value
@@ -37,7 +37,8 @@ o3                          ──o─────o───o──/
 
 h2. Examples
 
-<pre><code>var obs : IObservable = Observable.range(1, 10, Scheduler.asynchronous)
+```as3
+var obs : IObservable = Observable.range(1, 10, Scheduler.asynchronous)
     .publish().refCount();
 
     obs.take(4)
@@ -62,4 +63,4 @@ h2. Examples
     // Observer B: 3
     // Observer B: 4
     // Observer B: Completed
-</pre></code>
+```

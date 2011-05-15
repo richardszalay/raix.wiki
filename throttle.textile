@@ -13,9 +13,8 @@ The returned sequence errors when the source sequences errors.
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 
 xs  ──o──o──o──o─────────────o─o─/
@@ -24,6 +23,7 @@ xs  ──o──o──o──o─────────────o─o─/
                └-----------┐   └-┐
                            │     │
 ys  ───────────────────────o─────o/
+```
 
 h3. Scheduling
 
@@ -35,7 +35,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.fromEvent(textBox, Event.CHANGED)
+```as3
+var source : IObservable = Observable.fromEvent(textBox, Event.CHANGED)
     .throttle(500)
     .map(function(e:Event):String
     {
@@ -48,4 +49,4 @@ source.subscribe(function(text : String) : void
     });
 
 // Trace output is text of textbox after 500ms of inactivity
-</code></pre>
+```

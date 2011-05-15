@@ -12,9 +12,8 @@ The returned sequence errors if the last sequence in _sources_ errors.
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. ws,xs,ys = sources
+```
+ws,xs,ys = sources
 zs       = output
 
 ws ──o─────o─────x
@@ -32,6 +31,7 @@ xs   │     │     └─o─o─x
 ys   │     │       │ │ └─o─o─x
      │     │       │ │   │ │ │
 zs ──o─────o───────o─o───o─o─x
+```
 
 h3. Scheduling
 
@@ -43,7 +43,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var sourceA : IObservable = Observable.value(1)
+```as3
+var sourceA : IObservable = Observable.value(1)
     .concat(int, Observable.error(new Error("Error 1"));
 
 var sourceB : IObservable = Observable.value(2)
@@ -63,9 +64,10 @@ Observable.catchErrors([sourceA, sourceB, sourceC])
     // 2
     // 3
     // Completed
-</code></pre>
+```
 
-<pre><code>var sourceA : IObservable = Observable.value(1)
+```as3
+var sourceA : IObservable = Observable.value(1)
     .concat(int, Observable.error(new Error("Error 1"));
 
 var sourceB : IObservable = Observable.value(2)
@@ -86,4 +88,4 @@ Observable.catchErrors([sourceA, sourceB, sourceC])
     // 2
     // 3
     // Error: Error 3
-</code></pre>
+```

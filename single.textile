@@ -10,9 +10,8 @@ The returned sequence errors when the source sequences errors, if the source seq
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 
 
@@ -35,6 +34,7 @@ xs  ──o──────────o
                  │
                  │
 ys  ─────────────x
+```
 
 h3. Return Value
 
@@ -42,7 +42,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.range(0, 5)
+```as3
+var source : IObservable = Observable.range(0, 5)
     .single();
 
 source.subscribe(
@@ -53,4 +54,5 @@ source.subscribe(
 
 // Trace output is:
 // Error: The sequence contained more than one value
-// </code></pre>
+// 
+```

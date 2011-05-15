@@ -10,13 +10,13 @@ The returned sequence errors when the source sequences errors
 
 h3. Marble Diagrams
 
-
-
-pre(marble). xs  ──o──o──o──o──/
+```
+xs  ──o──o──o──o──/
       0  1  2  3  │
                   │
 ys  ──────────────o─o─o─/
                   0 1 2
+```
 
 h3. Return Value
 
@@ -24,7 +24,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(0, 5)
+```as3
+Observable.range(0, 5)
     .skipLast(3)
     .subscribe(function(value : int) : void
     {
@@ -34,4 +35,4 @@ h2. Examples
     // Trace output is:
     // 0
     // 1
-</code></pre>
+```

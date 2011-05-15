@@ -16,9 +16,8 @@ The returned sequence raises an error if the source sequence raises an error.
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. ws = source
+```
+ws = source
 xs, yz = others
 zs = output
 
@@ -38,6 +37,7 @@ xz  │  │  └─o──o──x
 yz  │  │    │  │  │
     │  │    │  │  │
 zs ─o──o────o──o──x
+```
 
 h3. Return Value
 
@@ -45,7 +45,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(1, 3)
+```as3
+Observable.range(1, 3)
     .concat([
         Observable.range(20, 3),
         Observable.range(50, 3)
@@ -66,9 +67,10 @@ h2. Examples
     // 51
     // 52
     // Completed
-</code></pre>
+```
 
-<pre><code>Observable.range(1, 3)
+```as3
+Observable.range(1, 3)
     .concat([
         Observable.error(new Error("Oh no!")),
         Observable.range(50, 3)
@@ -84,4 +86,4 @@ h2. Examples
     // 2
     // 3
     // Oh no!
-</code></pre>
+```

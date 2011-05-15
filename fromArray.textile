@@ -11,10 +11,10 @@ The returned sequence does not error
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. ────o────────────o────────────────o───────/
+```
+────o────────────o────────────────o───────/
  values[0]    values[1]  ...  values[n─1]
+```
 
 h3. Scheduling
 
@@ -26,7 +26,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.fromArray([5, 4, 3, 2, 1])
+```as3
+Observable.fromArray([5, 4, 3, 2, 1])
     .subscribe(
         function(value:int) : void { trace(value); },
         function():void { trace("Completed!"); }
@@ -39,4 +40,4 @@ h2. Examples
     // 2
     // 1
     // Completed!
-</code></pre>
+```

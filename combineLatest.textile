@@ -13,9 +13,8 @@ The returned sequence raises an error if the source sequence raises an error or 
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = other
 zs = output
 f = selector
@@ -36,6 +35,7 @@ ys ─────o──o──│
         │  │  │
       f(x,y)  │
 zs ─────o──o──x
+```
 
 h3. Return Value
 
@@ -43,7 +43,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.interval(500).take(2)
+```as3
+Observable.interval(500).take(2)
     .combineLatest(Observable.interval(100), function(x:int, y:int) : int
     {
         return (x+1)*100 + y;
@@ -62,4 +63,4 @@ h2. Examples
     // 109
     // 210
     // Completed
-</code></pre>
+```

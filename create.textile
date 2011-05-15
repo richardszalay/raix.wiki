@@ -22,7 +22,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.create(
+```as3
+var source : IObservable = Observable.create(
     function(observer : IObserver) : Function
     {
         observer.onNext(0);
@@ -46,5 +47,4 @@ source.subscribe(
 // 1
 // 2
 // Completed!
-
-</code></pre>
+```

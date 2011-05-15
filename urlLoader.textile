@@ -1,8 +1,9 @@
 Creates an observable sequence that loads the data from a URL
 
-pre.. static function urlLoader(request:URLRequest, dataFormat:String = text, 
+```as3
+static function urlLoader(request:URLRequest, dataFormat:String = text, 
     loaderContext:LoaderContext = null) : IObservable.<Object>
-
+```
 p. Where _dataFormat_ is a value of "flash.net.URLLoaderDataFormat":http://livedocs.adobe.com/flex/3/langref/flash/net/URLLoaderDataFormat.html
 
 h3. Remarks
@@ -17,7 +18,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.urlLoader(new URLRequest("http://github.com/images/modules/header/logov3.png"))
+```as3
+Observable.urlLoader(new URLRequest("http://github.com/images/modules/header/logov3.png"))
     .subscribe(function(data : Object) : void
     {
         trace("urlLoader complete.");
@@ -25,4 +27,4 @@ h2. Examples
 
     // Trace output is:
     // urlLoader complete
-</code></pre>
+```

@@ -12,9 +12,8 @@ The returned sequence raises an error if any of the sequences raises an error.
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. ws, xs, yz = sources
+```
+ws, xs, yz = sources
 zs = output
 
 ws ─────│
@@ -37,6 +36,7 @@ xs ──────────x
 ys ──────────│
              │
 zs ──────────x
+```
 
 h3. Return Value
 
@@ -44,7 +44,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var sourceA : IObservable = Observable.interval(500)
+```as3
+var sourceA : IObservable = Observable.interval(500)
     .select(String, function(i:int) : String { return "A - " + i.toString(); });
 
 var sourceB : IObservable = Observable.interval(1000)
@@ -62,4 +63,4 @@ Observable.amb([sourceA, sourceB])
     // A - 2
     // A - 3
     // ...
-</code></pre>
+```

@@ -22,7 +22,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var asyncAction : Function = Obervable.start(function() : int
+```as3
+var asyncAction : Function = Obervable.start(function() : int
     {
         return 500;
     })
@@ -34,4 +35,5 @@ h2. Examples
 // Trace output is:
 // (After the next frame)
 // 500
-// Completed</code></pre>
+// Completed
+```

@@ -1,7 +1,9 @@
 ﻿Repeats a value a specification number of times
 
-<pre><code>static function repeatValue(value : Object, repeatCount : uint = 0, 
-    scheduler : IScheduler = null) : IObservable.<*></code></pre>
+```as3
+static function repeatValue(value : Object, repeatCount : uint = 0, 
+    scheduler : IScheduler = null) : IObservable.<*>
+```
 
 Where _repeatCount_ is the number of times to repeat (after the initial subscription), or 0 to repeat indefinitely.
 
@@ -17,13 +19,13 @@ The returned sequence errors if the source sequence errors.
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs    ──o─/
+```
+xs    ──o─/
         │ └──o─/
         │    │ └──o─/ 
         │    │    │ │
 ys    ──o────o────o─/
+```
 
 h3. Scheduling
 
@@ -35,7 +37,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.repeatValue("raix", String , 1)
+```as3
+Observable.repeatValue("raix", String , 1)
     .subscribe(
         function(x : String) : void { trace(x); },
         function():void { trace("Completed"); }
@@ -45,4 +48,4 @@ h2. Examples
     // raix
     // raix
     // Completed
-</code></pre>
+```

@@ -16,9 +16,8 @@ The returned sequence errors if the source sequence errors.
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs    ──o─────o─────o────/
+```
+xs    ──o─────o─────o────/
         │     │     │    └──o─────o─────o────/
         │     │     │       │     │     │    │
 ys    ──o─────o─────o───────o─────o─────o────/
@@ -28,6 +27,7 @@ xs    ──o─────o─────x
         │     │     │
         │     │     │
 ys    ──o─────o─────x
+```
 
 h3. Return Value
 
@@ -35,7 +35,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(1, 2).repeat(2)
+```as3
+Observable.range(1, 2).repeat(2)
     .subscribe(
         function(x : int) : void { trace(x); },
         function():void { trace("Completed"); }
@@ -49,4 +50,4 @@ h2. Examples
     // 1
     // 2
     // Completed
-</code></pre>
+```

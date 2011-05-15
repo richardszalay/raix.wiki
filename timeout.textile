@@ -1,7 +1,9 @@
 ﻿Emits an error, canceling the sequence, after a period of inactivity.
 
-pre. function timeout(timeoutMs:uint, other:IObservable.<T>=null, 
+```as3
+function timeout(timeoutMs:uint, other:IObservable.<T>=null, 
     scheduler:IScheduler=null) : IObservable.<T>
+```
 
 Where _source_ is the observable sequence to subscribe to when a timeout occurs
 
@@ -15,9 +17,8 @@ The returned sequence errors if the source sequence errors, if _source_ is not s
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs ──o─────o─────────────┐
+```
+xs ──o─────o─────────────┐
      │     │   timeout   │
      │     │-------------│
 ys ──o─────o─────────────x
@@ -32,6 +33,7 @@ xs    ──o─────o─────────────┐
 other   │     │   timeout   └─o─o─/
         │     │-------------  │ │ │
 ys    ──o─────o───────────────o─o─/
+```
 
 h3. Scheduling
 
@@ -43,7 +45,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.never()
+```as3
+Observable.never()
     .timeout(1000)
     .subscribe(
         function(x:int) : void { trace(x); },
@@ -54,9 +57,10 @@ h2. Examples
     // Trace output is:
     // (After 1 second)
     // Error: Sequence timed out
-</code></pre>
+```
 
-<pre><code>Observable.never()
+```as3
+Observable.never()
     .timeout(1000, toObservable([1, 2, 3]))
     .subscribe(
         function(x:int) : void { trace(x); },
@@ -70,4 +74,4 @@ h2. Examples
     // 2
     // 3
     // Completed
-</code></pre>
+```

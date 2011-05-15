@@ -14,7 +14,8 @@ h3. Marble Diagrams
 
 
 
-pre(marble).. source = source sequence (when connected to)
+```
+source = source sequence (when connected to)
 observer 1 = subscriber during sequence
 observer 2 = subscriber after sequence completes
 
@@ -24,6 +25,7 @@ source     ──o───o───o───/     │
 observer 1      ─o───o───/     │
                                │
 observer 2                    ─o/
+```
 
 p. The line on "source" represents the time from when _IConnectableObservable.connect()_ was called until the sequence completed.
 
@@ -37,7 +39,8 @@ h3. Return value
 
 h2. Examples
 
-<pre><code>var obs : IConnectableObservable Observable.fromEvent(stage, MouseEvent.MOUSE_MOVE)
+```as3
+var obs : IConnectableObservable Observable.fromEvent(stage, MouseEvent.MOUSE_MOVE)
     .map(String, function(ev:MouseEvent) : String { return ev.x.toString() + "," + ev.y.toString(); })
     .take(3)
     .prune();
@@ -60,4 +63,4 @@ h2. Examples
     // Live: 52,51
     // (some time later)
     // Later: 52,51
-</code></pre>
+```

@@ -15,9 +15,8 @@ The returned sequence errors if the source sequence errors or if _predicate_ thr
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. p() = predicate
+```
+p() = predicate
 
 xs     ─┐
        p()
@@ -32,6 +31,7 @@ xs     ─┐
 ifFalse  └───o─────o──/
             │     │  │
 zs     ─────o─────o──/
+```
 
 h3. Return Value
 
@@ -39,7 +39,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var toggle : Boolean = false;
+```as3
+var toggle : Boolean = false;
 
 var source : IObservable = Observable.defer(int, function() : IObservable
     {
@@ -57,11 +58,11 @@ source.subscribeWith(observer);
 source.subscribeWith(observer);
 source.subscribeWith(observer);
 
-    // Trace output is:
-    // 50
-    // Completed
-    // 100
-    // Completed
-    // 50
-    // Completed
-</code></pre>
+// Trace output is:
+// 50
+// Completed
+// 100
+// Completed
+// 50
+// Completed
+```

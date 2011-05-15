@@ -12,9 +12,8 @@ The returned sequence errors when the source sequences errors.
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 true = value is instance of 'type'
 false = value is not an instance of 'type'
@@ -24,6 +23,7 @@ xs  ──o─────o─────o─────o────/
      true  false false true  │
       │                 │    │
 ys  ──o─────────────────o────/
+```
 
 h3. Return Value
 
@@ -31,7 +31,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = toObservable(
+```as3
+var source : IObservable = toObservable(
         ["first", 0, 1, 2, "second", "third"])
     .ofType(String);
 
@@ -44,4 +45,4 @@ source.subscribe(function(value : Object) : void
 // first
 // second
 // third
-</code></pre>
+```

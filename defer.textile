@@ -12,13 +12,13 @@ The returned sequence errors if the source sequence errors or if _func_ throws a
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs ─┐
+```
+xs ─┐
    f()
     └───o─────o──/
         │     │  │
 zs ─────o─────o──/
+```
 
 h3. Return Value
 
@@ -26,7 +26,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var toggle : Boolean = false;
+```as3
+var toggle : Boolean = false;
 
 var source : IObservable = Observable.defer(function() : IObservable
 {
@@ -52,4 +53,4 @@ source.subscribeWith(observer);
     // Completed
     // 50
     // Completed
-</code></pre>
+```

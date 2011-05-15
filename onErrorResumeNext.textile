@@ -25,9 +25,8 @@ The returned sequence errors if _second_ errors.
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. ws,xs,ys = sources
+```
+ws,xs,ys = sources
 zs       = output
 
 ws ──o─────o─────/
@@ -53,6 +52,7 @@ xs   │     │     └─o─o─x
 ys   │     │       │ │ └─o─o─/
      │     │       │ │   │ │ │
 zs ──o─────o───────o─o───o─o─/
+```
 
 h3. Scheduling
 
@@ -64,7 +64,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var sourceA : IObservable = Observable.value(1)
+```as3
+var sourceA : IObservable = Observable.value(1)
     .onErrorResumeNext(Observable.value(2))
     .subscribe(
         function(x:int) : void { trace(x); },
@@ -76,9 +77,10 @@ h2. Examples
     // 1
     // 2
     // Completed
-</code></pre>
+```
 
-<pre><code>var sourceA : IObservable = Observable.value(1);
+```as3
+var sourceA : IObservable = Observable.value(1);
 
 var sourceB : IObservable = Observable.value(2)
     .concat(int, Observable.error(new Error("Error 2"));
@@ -97,9 +99,10 @@ Observable.onErrorResumeNext([sourceA, sourceB, sourceC])
     // 2
     // 3
     // Completed
-</code></pre>
+```
 
-<pre><code>var sourceA : IObservable = Observable.value(1)
+```as3
+var sourceA : IObservable = Observable.value(1)
     .concat(int, Observable.error(new Error("Error 1"));
 
 var sourceB : IObservable = Observable.value(2);
@@ -119,4 +122,4 @@ Observable.onErrorResumeNext([sourceA, sourceB, sourceC])
     // 2
     // 3
     // Error: Error 3
-</code></pre>
+```

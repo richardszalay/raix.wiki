@@ -14,7 +14,8 @@ h3. Marble Diagrams
 
 
 
-pre(marble).. (o,x,/) = Instances of Notification (next, error, complete)
+```
+(o,x,/) = Instances of Notification (next, error, complete)
 
        (o)   (o)   (o)  (/)
 xs    ──o─────o─────o────o/
@@ -27,6 +28,7 @@ xs    ──o─────o─────o────o/
         │     │     │    │
         │     │     │    │
 ys    ──o─────o─────o────x
+```
 
 h3. Return Value
 
@@ -34,7 +36,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.fromArray([
+```as3
+Observable.fromArray([
         new OnNext(1),
         new OnNext(2),
         new OnNext(3),
@@ -52,9 +55,10 @@ h2. Examples
     // 2
     // 3
     // Completed
-</code></pre>
+```
 
-<pre><code>Observable.fromArray([
+```as3
+Observable.fromArray([
         new OnNext(1),
         new OnNext(2),
         new OnNext(3),
@@ -72,4 +76,4 @@ h2. Examples
     // 2
     // 3
     // Error - boo
-</code></pre>
+```

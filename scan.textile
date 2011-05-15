@@ -17,9 +17,8 @@ The returned sequence raises an error if the source sequence raises an error or 
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. a = accumulator
+```
+a = accumulator
 av = accumulated value
 xs = source
 ys = output
@@ -34,6 +33,7 @@ xs ───────────────/
                   │
                   │
 ys ───────────────/
+```
 
 h3. Return Value
 
@@ -41,7 +41,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(1, 5)
+```as3
+Observable.range(1, 5)
     .scan(function(av : int, x : int) : int
     {
         return av + x;
@@ -58,9 +59,10 @@ h2. Examples
     // 10
     // 15
     // Completed
-</code></pre>
+```
 
-<pre><code>Observable.range(1, 5)
+```as3
+Observable.range(1, 5)
     .aggregate(function(av : String, x : int) : String
     {
         return av + x.toString();
@@ -78,4 +80,4 @@ h2. Examples
     // !1234
     // !12345
     // Completed
-</code></pre>
+```

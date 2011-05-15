@@ -17,9 +17,8 @@ The returned sequence errors if _deferFunc_ throws an error or if the sequence r
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. f(e) = deferFunc(error)
+```
+f(e) = deferFunc(error)
 
 xs ──o─────o─────x
      │     │     │
@@ -41,6 +40,7 @@ ws ──o─────o─────/
      │     │     │
      │     │     │
 zs ──o─────o─────/
+```
 
 h3. Return Value
 
@@ -48,7 +48,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.error(new ArgumentError())
+```as3
+Observable.error(new ArgumentError())
     .catchErrorDefer(ArgumentError, function(e:Error) : void
     {
         return Observable.value(1);
@@ -62,4 +63,4 @@ h2. Examples
     // Trace output is:
     // 1
    // Completed
-</code></pre>
+```

@@ -10,9 +10,8 @@ The returned sequence does not error
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. ────o──────────o──────────o────────────────o──/
+```
+────o──────────o──────────o────────────────o──/
   start     start+1    start+2  ...   start+count─1
 
 h3. Scheduling
@@ -25,7 +24,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.range(0, 4)
+```as3
+Observable.range(0, 4)
     .subscribe(
         function(value:int) : void { trace(value); },
         function():void { trace("Completed!"); }
@@ -38,4 +38,4 @@ h2. Examples
     // 3
     // 4
     // Completed!
-</code></pre>
+```

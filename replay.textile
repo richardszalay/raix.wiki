@@ -25,9 +25,8 @@ The returned sequence errors if the source sequence errors.
 
 h3. Marble Diagrams
 
-
-
-<pre class="marble">xs     = source sequence
+```
+xs     = source sequence
 conn   = replay (recording) sequence
 obs 1  = first observer subscribed while source was still active
 obs 2,3= subscribed after source completed so receive the events in order
@@ -42,7 +41,8 @@ obs 1             ───o────/
 
 obs 3                      ─o─o─o─/
 
-obs 3                        ─o─o─o─/</pre>
+obs 3                        ─o─o─o─/
+```
 
 h3. Scheduling
 
@@ -54,7 +54,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var obs : IConnectableObservable = Observable.range(1, 3)
+```as3
+var obs : IConnectableObservable = Observable.range(1, 3)
     .replay();
 
     // Connecting will cause the original source to execute
@@ -71,9 +72,10 @@ h2. Examples
     // 2
     // 3
     // Completed
-</code></pre>
+```
 
-<pre><code>var obs : IConnectableObservable = Observable.range(1, 3)
+```as3
+var obs : IConnectableObservable = Observable.range(1, 3)
     .replay(3);
 
     // Connecting will cause the original source to execute
@@ -89,9 +91,10 @@ h2. Examples
     // 2 (message 1)
     // 3 (2)
     // Completed (3)
-</code></pre>
+```
 
-<pre><code>var obs : IConnectableObservable = Observable.interval(500)
+```as3
+var obs : IConnectableObservable = Observable.interval(500)
     .take(5)
     .replay(1000);
 
@@ -116,4 +119,4 @@ h2. Examples
     // 3
     // 4
     // Completed
-</code></pre>
+```

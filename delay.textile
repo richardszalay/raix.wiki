@@ -12,9 +12,8 @@ The returned sequence errors when the source sequences errors.
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. xs = source
+```
+xs = source
 ys = output
 
 xs  ──o─────o─────o─────/
@@ -23,6 +22,7 @@ xs  ──o─────o─────o─────/
       └────────┐└────┐└────┐└────┐
                │     │     │     │
 ys  ───────────o─────o─────o─────/
+```
 
 h3. Return Value
 
@@ -30,7 +30,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var source : IObservable = Observable.range(0, 5)
+```as3
+var source : IObservable = Observable.range(0, 5)
     .delay(1000);
 
 source.subscribe(function(value : int) : void
@@ -44,4 +45,4 @@ source.subscribe(function(value : int) : void
 // 2 (@ 00:00:03)
 // 3 (@ 00:00:04)
 // 4 (@ 00:00:05)
-</code></pre>
+```

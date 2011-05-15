@@ -1,4 +1,4 @@
-Outputs the original value wrapped in a TimeStamped object which adds the time at which value was emitted
+﻿Outputs the original value wrapped in a TimeStamped object which adds the time at which value was emitted. To remove the timestamp, see [removeTimestamp]
 
 pre. function timestamp(scheduler : IScheduler = null) : IObservable.<TimeStamped>
 
@@ -12,13 +12,15 @@ The returned sequence raises an error if the source sequence raises an error.
 
 h3. Marble Diagrams
 
-pre(marble).. x,now = TimeStamped with x as value and the current time as timestamp
+```
+x,now = TimeStamped with x as value and the current time as timestamp
 
 xs    ──o─────o─────o───/
         │     │     │   │
         │     │     │   │
 ys    ──o─────o─────o───/
        x,now x,now x,now
+```
 
 h3. Scheduling
 
@@ -30,7 +32,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>Observable.interval(1000).timestamp()
+```as3
+Observable.interval(1000).timestamp()
     .subscribe(
         function(ts : TimeStamped) : void { trace(ts.value.toString() + " - " + ts.timestamp.toString()); }
     );
@@ -44,4 +47,4 @@ h2. Examples
     // 5 - 1277838176417
     // 6 - 1277838177417
     // ...
-</code></pre>
+```

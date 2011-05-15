@@ -1,7 +1,9 @@
 ﻿Defers selection of the sequence to be looked up from a dictionary
 
-<pre><code>function lookup(keySelector : Function, 
-    dictionary : Dictionary) : IObservable.<T></code></pre>
+```as3
+function lookup(keySelector : Function, 
+    dictionary : Dictionary) : IObservable.<T>
+```
 
 Where _keySelector_ is @function () : Object@
 
@@ -15,9 +17,8 @@ The returned sequence errors if the looked up sequence errors or if _keySelector
 
 h3. Marble Diagrams
 
-
-
-pre(marble).. k() = keySelector
+```
+k() = keySelector
 d   = dictionary
 
 xs     ─┐
@@ -34,7 +35,8 @@ h3. Return Value
 
 h2. Examples
 
-<pre><code>var dictionary : Dictionary = new Dictionary();
+```as3
+var dictionary : Dictionary = new Dictionary();
 dictionary["keyA"] = Observable.value(int, 1);
 dictionary["keyB"] = Observable.value(int, 2);
 dictionary["keyC"] = Observable.value(int, 3);
@@ -48,4 +50,4 @@ Observable.lookup(function():String { return "keyB"; }, dictionary)
     // Trace output is:
     // 2
     // Completed
-</code></pre>
+```
