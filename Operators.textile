@@ -1,116 +1,119 @@
-This page outlines the operators for _raix.reactive_. For _raix.interactive_ operators, see the live docs.
+Use this page to find the _raix.reactive_ operator you are looking for. For _raix.interactive_, see the "livedocs":http://richardszalay.github.com/raix/livedocs/index.html.
 
 For more information on how the documentation is formatted, see [[Documentation Format]].
 
 Users of Rx or RxJs might be interested in the [[API differences|Changes from Rx]].
 
-Operators are organised into separate categories, depending on their purpose. The categories are as follows:
-
-|_. Generate | Creates a new observable sequence |
-|_. Filters | Filters out values of a sequence or provides information based on a filter |
-|_. Calculations | Performs calculations based on all or part of a sequence |
-|_. Merge multiple | Combines multiple observable sequences |
-|_. Sharing | Allows multiple subscribers to observe a single sequence |
-|_. Metadata | Provides additional information about values in a sequence |
-|_. Repeating | Enables a sequence to be repeated without the subscriber being told |
-|_. Errors | Ways to raise or deal with errors |
-|_. Composition | Operators that allow for more composable sequences |
-|_. Scheduling | Operators that override the scheduler |
-
-|_\2. Generate |
-| [[toObservable]] | Creates a best fit sequence based on the type of arguments received |
-| [[create]] | Creates a custom observable sequence |
-| [[createWithCancelable]] | Creates a custom observable sequence that uses cancelable resources |
-| [[generate]] | Creates a custom observable sequence that is controlled by methods supplied as arguments |
-| [[interval]] | Creates an unending observable sequence of integers that are incremented at a regular interval |
-| [[range]] | Creates a sequence of consecutive integers |
-| [[timer]] | Creates an unending observable sequence of integers that begin after a delay and are incremented at a regular interval |
-| [[error]] | Creates a sequence that immediately throws an Error |
-| [[value]] | Create a sequence consisting of exactly one value |
-| [[fromArray]] | Creates a sequence consisting of the values in an Array |
-| [[fromEvent]] | Creates a sequence of events from an _IEventDispatcher_ |
-| [[fromAsyncPattern]] | Creates a sequence based on a method that returns an _AsyncToken_ |
-| [[empty]] | Creates a sequence that immediately completes |
-| [[never]] | Creates a sequence that never interacts with observers |
-| [[start]] | Creates a sequence based on a call to a function |
-| [[defer]] | Defers selection of a sequence until the sequence is subscribed to |
-| [[ifElse]] | Defers selection of one of two sequences until the sequence is subscribed to |
-| [[asObservable]] | Hides the source sequence so it cannot be cast back to it's concrete implementation |
-| [[lookup]] | Defers selection of the sequence to be looked up from a dictionary |
-|_\2. Filters |
-| [[any]] | Determines if the source sequence contains a value that satisfies a condition |
-| [[all]] | Determines if all values in the source sequence satisfy a condition |
-| [[contains]] | Determines if the source sequence contains a specific value |
-| [[distinctUntilChanged]] | Filters out consecutive duplicates from a source sequence |
-| [[filter]] | Filters out values from a source sequence |
-| [[ofClass]] | Filters out values from a source sequence that are not of a specific class |
-| [[throttle]] | Limits how often values from a source sequence will be accepted from a source |
-| [[first]] | Emits the first item from a source sequence |
-| [[firstOrDefault]] | Emits the first item from a source sequence or a default value if the sequence is empty |
-| [[last]] | Emits the last item from a source sequence |
-| [[lastOrDefault]] | Emits the last item from a source sequence or a default value if the sequence is empty |
-| [[sample]] | Emits the latest value on a time interval from a source sequence |
-| [[single]] | Emits the only item from a source sequence |
-| [[singleOrDefault]] | Emits the only item from a source sequence or a default value if the sequence is empty |
-| [[skip]] | Ignores a set number of values from the start of the source sequence |
-| [[skipLast]] | Ignores a set number of values from the end of the source sequence |
-| [[skipUntil]] | Ignores values from a source sequence until a value is received from a specified sequence |
-| [[skipWhile]] | Ignores values from a source sequence until a condition is no longer met |
-| [[take]] | Takes only the first set number of values from a source sequence |
-| [[takeLast]] | Takes only the last set number of values from a source sequence |
-| [[takeUntil]] | Takes values from a source sequence until a value is received from a specified sequence |
-| [[takeWhile]] | Takes values from a source sequence until a condition is no longer met |
-| [[toAsync]] | Converts a function into an observable sequence |
-|_\2. Mutations |
-| [[cast]] | Forces values from a source sequence to be of a specific type |
-| [[delay]] | Delays values from a source sequence for a specified amount of time |
-| [[map]] | Maps the values from a source sequence through a function to change their value |
-| [[mapMany]] | Starts a new sequence for every value in the source sequence and merges their values |
-| [[bufferWithCount]] | Emits the values from a source sequence in groups of a specific size |
-| [[bufferWithTime]] | Emits the values from a source sequence in groups on a time interval |
-|_\2. Calculations |
-| [[aggregate]] | Runs calculation functions over every value in the source sequence and emits the final result |
-| [[count]] | Returns the number of elements in the source sequence |
-| [[scan]] | Runs calculation functions over every value in the source sequence and emits the value as it is calculated |
-| [[sum]] | Returns the summed value of all the elements in the source sequence |
-| [[average]] | Returns the average value of all the elements in the source sequence |
-|_\2. Merge multiple |
-| [[combineLatest]] | Merges two sequences through a mapping function, using the latest value from either source |
-| [[concat]] | Concatonates multiple sequences by running each sequence as the previous one finishes |
-| [[amb]] | Takes multiple source sequences and returns values from the first sequence to emit a value |
-| [[merge]] | Emits the values from multiple sources in the order that they arrive |
-| [[zip]] | Merges two sequences through a mapping function while only ever using each value once |
-| [[forkJoin]] | Subscribes to multiple source sequence and emits the last values of each after all have completed |
-| [[join]] | Matches join multiple plans (source sequence combinations) in the order they are specified |
-| [[and]] | Creates a pattern to be used by _join_ |
-| [[then]] | Creates a plan from a pattern by mapping the source values through a function |
-| [[startWith]] | Emits the specified value at the start of a sequence |
-|_\2. Sharing |
-| [[prune]] | Creates a shared sequence that emits the last value of the source sequence |
-| [[publish]] | Creates a connectable sequence that can be shared by multiple observers |
-| [[refCount]] | Creates a self-managing _raix.reactive.IConnectableObservable_ that is based on number of subscribers |
-| [[replay]] | Records the output of the source sequence and replays it to future subscribers |
-|_\2. Metadata |
-| [[timeInterval]] | Includes, with every value emitted, the amount of time passed since the previous value |
-| [[removeTimeInterval]] | Removes time interval information added with _timeInterval_ |
-| [[timestamp]] | Includes, with every value emitted, the timestamp of when the value was emitted from the source |
-| [[removeTimestamp]] | Removes timestamp information added with _timestamp_ |
-| [[materialize]] | Converts all messages (next, complete, error) into values |
-| [[dematerialize]] | Converts materialized values back into messages |
-|_\2. Repeating |
-| [[repeatValue]] | Emits the specified value the specified number of times |
-| [[repeat]] | Repeats the source sequence a specific number of times |
-| [[retry]] | Repeats the source sequence when an error occurs |
-|_\2. Errors |
-| [[timeout]] | Raises an error (or a specified sequence) after a certain period of inactivity |
-| [[catchError]] | Runs a specific sequence when an error occurs |
-| [[catchErrors]] | Subscribes down a list of sequences as each one errors |
-| [[catchErrorDefer]] | Runs a specific sequence, determined at runtime, when an error occurs |
-| [[onErrorResumeNext]] | Subscribes down a list of sequence as each one errors or complete |
-|_\2. Composition |
-| [[peek]] | Allows custom code to be run when messages arrive without affecting the observer |
-| [[finallyAction]] | Executes a function when the sequence completes or errors |
-| [[let]] | Pipes a composed sequence to be mapped through a function so it can be used multiple times |
-|_\2. Scheduling |
-| [[observeOn]] | Defers messages to subscribers through a scheduler |
-| [[subscribeOn]] | Defers subscription to the source through a scheduler |
+|/24. I want to create a new sequence |/2. that returns a value|and completes||[[value]]|
+|multiple times||[[repeatValue]]|
+|that never does anything|||[[never]]|
+|that throws an error|||[[error]]|
+|that immediately completes|completes||[[empty]]|
+|/2. based on an event|||[[fromEvent]]|
+|that indicates an error||[[fromErrorEvent]]|
+|/2. based on a number of events|||[[fromEvents]]|
+|that indicate an error||[[fromErrorEvents]]|
+|/2. that calls a function|with no arguments||[[start]]|
+|with arguments that will be determined later||[[toAsync]]|
+|/2. that emits values on a timer|||[[interval]]|
+|||[[timer]]|
+|/3. that iterates|over the values in an array||[[fromArray]]|
+|over values in a numeric range||[[range]]|
+|using custom logic||[[generate]]|
+|/2. that requests HTTP content|that is XML||[[xml]]|
+|||[[urlLoader]]|
+|that responds differently to different combinations of events|||[[when]]|
+|/2. using custom logic|||[[create]]|
+|||[[createWithCancelable]]|
+|/3. decided at subscribe-time|based on a boolean condition||[[ifElse]]|
+|from a pre-set set of sequences||[[lookup]]|
+|using custom logic||[[defer]]|
+|/68. Using an existing sequence|/2. After a period of inactivity|I want to error||[[timeout]]|
+|I want to switch to another sequence||[[timeout]]|
+|/2. I want ensure there is only one value|and error if there are no values or more than one||[[single]]|
+|and use the default value if there are no values||[[singleOrDefault]]|
+|/9. I want to batch the values|based on time||[[bufferWithTime]]
+[[windowWithTime]]|
+|based on time or count, whichever happens first||[[bufferWithTimeOrCount]]
+[[windowWithTimeOrCount]]|
+|in batches of a particular size||[[bufferWithCount]]
+[[windowWithCount]]|
+|until the sequence completes||[[toArray]]|
+|/2. using custom logic|and values can be in multiple batches|[[multiWindow]]|
+|and values can only be in one batch|[[window]]|
+|I want to be notified of messages without affecting them||[[peek]]
+[[peekWith]]|
+|I want to change its values||[[map]]|
+|/2. I want to change the scheduler that routes|calls to subscribe|[[subscribeOn]]|
+|messages||[[observeOn]]|
+|I want to combine it with another|And be notified when both have completed||[[forkJoin (inst)]]|
+|I want to delay messages by a specific amount of time|||[[delay]]|
+|I want to enforce that all values are a specific type|||[[cast]]|
+|/2. I want to group its values based on a key|until the sequence completes||[[groupBy]]|
+|and control the lifetime of a group||[[groupByUntil]]|
+|I want to hide it's implementation|||[[asObservable]]|
+|I want to know how many values it contains|||[[count]]|
+|/2. I want to know if a condition is satisfied|By all of it's values||[[all]]|
+|By any of it's values||[[any]]|
+|I want to know if it contains a value|||[[contains]]|
+|I want to log information about it's values|||[[log]]|
+|/6. I want to only include values|based on custom logic||[[filter]]|
+|of a specific type||[[ofClass]]|
+|/2. from the start of the sequence||[[take]]|
+|based on custom logic|[[takeWhile]]|
+|from the end of the sequence||[[takeLast]]|
+|until another sequence emits a value||[[takeUntil]]|
+|/3. I want to only take the first value|and error if there are no values||[[first]]|
+|and use the default value if there are no values||[[firstOrDefault]]|
+|within a time period||[[sample]]|
+|/2. I want to only take the last value|and error if there are no values||[[last]]|
+|and use the default value if there are no values||[[lastOrDefault]]|
+|/4. I want to perform a calculation on its values|a sum||[[sum]]|
+|an average||[[average]]|
+|/2. using custom logic|and only output the final value|[[reduce]]|
+|and output the values as they are calculated|[[scan]]|
+|I want to perform complex operations without breaking the fluent calls|||[[let]]|
+|I want to replay the values to future subscribers|||[[replay]]
+[[replayDefer]]|
+|/3. I want to share a subscription between multiple subscribers|and suppy the last value to future subscribers||[[prune]]
+[[pruneDefer]]|
+|using a specific subject implementation||[[multicast]]
+[[multicastDefer]]|
+|||[[publish]]
+[[publishDefer]]|
+|/7. I want to skip values|altogether||[[ignoreValues]]|
+|/2. from the start of the sequence||[[skip]]|
+|based on custom logic|[[skipWhile]]|
+|from the end of the sequence||[[skipLast]]|
+|that have the same value as the previous||[[distinctUntilChanged]]|
+|until another sequence emits a value||[[skipUntil]]|
+|that occur too frequently||[[throttle]]|
+|/6. I want to start a new sequence for each value|/2. and include the values from those sequences as they arrive||[[mapMany]]|
+|but limit the number of concurrent sequences|[[mergeMany]]|
+|and recursively start a new sequence for each of the new values||[[expand]]|
+|and subscribe to them only when the previous one completes||[[concatMany]]|
+|and take the values through an asynchronous workflow||[[chain]]|
+|and cancel the previous sequence when a new value arrives||[[switchMany]]|
+|/3. I want to wrap it with metadata|that describes the message||[[materialize]]|
+|that includes the time past since the last value||[[timeInterval]]|
+|that includes a timestamp||[[timestamp]]|
+|/3. when an error occurs|I want to re-subscribe||[[retry]]|
+|/2. I want to start a new sequence||[[catchError]]|
+|that depends on the error|[[catchErrorDefer]]|
+|/2. when it completes|I want to re-subscribe||[[repeat]]|
+|I want to start a new sequence||[[concat]]|
+|when it completes or errors|I want to start a new sequence||[[onErrorResumeNext]]|
+|when it completes, errors or unsubscribes|I want to execute a function||[[finallyAction]]|
+|/7. Using two sequences|I want to decide which to receive values from|based on which one has values first||[[amb]]|
+|I want to determine if their values are equal|||[[sequenceEqual]]|
+|/4. I want to combine their values|/2. in order|reusing the latest value when unchanged|[[combineLatest]]|
+|using each value only once|[[zip]]|
+|/2. that share overlapping "lifetime" that I choose|and be notified for each combination|[[join]]|
+|and be given a sequence of "rights" for each "left"|[[groupJoin]]|
+|I want to include values from both|||[[merge]]|
+|/6. I want to combine multiple sequences|And be notified when all have completed|||[[forkJoin]]|
+|by outputting the values of all of them|||[[merge]]|
+|/3. by subscribing to each in order|regardless of whether the previous completes or errors||[[onErrorResumeNext]]|
+|when the previous completes||[[concat]]|
+|when the previous errors||[[catchErrors]]|
+|by responding to different combinations of values (join calculus)|||[[when]]|
