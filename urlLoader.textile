@@ -4,7 +4,7 @@ Creates an observable sequence that loads the data from a URL
 static function urlLoader(request:URLRequest, dataFormat:String = text, 
     loaderContext:LoaderContext = null) : IObservable.<Object>
 ```
-p. Where _dataFormat_ is a value of "flash.net.URLLoaderDataFormat":http://livedocs.adobe.com/flex/3/langref/flash/net/URLLoaderDataFormat.html
+Where _dataFormat_ is a value of "flash.net.URLLoaderDataFormat":http://livedocs.adobe.com/flex/3/langref/flash/net/URLLoaderDataFormat.html
 
 h3. Remarks
 
