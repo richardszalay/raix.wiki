@@ -107,5 +107,8 @@ publishDefer|
 |/2. that share overlapping "lifetime" that I choose|and be notified for each combination|join|
 |and be given a sequence of "rights" for each "left"|groupJoin|
 |I want to include values from both|||merge|
-
-
+|/5. I want to combine multiple sequences|And be notified when all have completed|||forkJoin|
+|by outputting the values of all of them|||merge|
+|/3. by subscribing to each in order|regardless of whether the previous completes or errors||onErrorResumeNext|
+|when the previous completes||concat|
+|when the previous errors||catchErrors|
