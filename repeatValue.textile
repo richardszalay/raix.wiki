@@ -38,7 +38,7 @@ h3. Return Value
 h2. Examples
 
 ```as3
-Observable.repeatValue("raix", String , 1)
+Observable.repeatValue("raix", 1)
     .subscribe(
         function(x : String) : void { trace(x); },
         function():void { trace("Completed"); }
