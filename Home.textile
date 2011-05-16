@@ -43,7 +43,8 @@ var subscription : ICancelable = doubleClicks.subscribe(function(me:MouseEvent):
 });
 
 // Unsubscribe (removing all event listeners)
-subscription.cancel();```
+subscription.cancel();
+```
 
 "(Gist)":https://gist.github.com/888554
 
