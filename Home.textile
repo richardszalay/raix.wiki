@@ -50,7 +50,7 @@ subscription.cancel();
 
 The above code accomplishes quite a bit, including managing event subscriptions and that state requires to determine the time difference between events, in a very small amount of code.
 
-Just like IEnumerable, IObservable has many operators for filtering and merging asynchronous data streams, but also includes even more operators that relate to time. Check out the [[Reactive Operations]] reference or the "raix.reactive livedocs":http://richardszalay.github.com/raix/livedocs/raix/reactive/package-detail.html
+Just like IEnumerable, IObservable has many operators for filtering and merging asynchronous data streams, but also includes even more operators that relate to time. Check out the [[Reactive Operators]] reference or the "raix.reactive livedocs":http://richardszalay.github.com/raix/livedocs/raix/reactive/package-detail.html
 
 h3. Getting Started
 
