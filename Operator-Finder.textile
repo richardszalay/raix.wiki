@@ -34,10 +34,10 @@ windowWithCount|
 |until the sequence completes||toArray|
 |/2. using custom logic|and values can be in multiple batches|multiWindow|
 |and values can only be in one batch|window|
-|I want to be notified of messages without affecting them|||peek
+|I want to be notified of messages without affecting them||peek
 peekWith|
-|I want to change its values|||map|
-|/2. I want to change the scheduler that routes|calls to subscribe||subscribeOn|
+|I want to change its values||map|
+|/2. I want to change the scheduler that routes|calls to subscribe|subscribeOn|
 |messages||observeOn|
 |I want to combine it with another|And be notified when both have completed||forkJoin (inst)|
 |I want to delay messages by a specific amount of time|||delay|
