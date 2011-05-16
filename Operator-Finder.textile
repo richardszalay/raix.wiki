@@ -24,7 +24,7 @@ Use this page to find the raix.reactive operator you are looking for. For raix.i
 |/3. decided at subscribe-time|based on a boolean condition||ifElse|
 |from a pre-set set of sequences||lookup|
 |using custom logic||defer|
-|/76. Using an existing sequence|/2. After a period of inactivity|I want to error||timeout|
+|/68. Using an existing sequence|/2. After a period of inactivity|I want to error||timeout|
 |I want to switch to another sequence||timeout|
 |/2. I want ensure there is only one value|and error if there are no values or more than one||single|
 |and use the default value if there are no values||singleOrDefault|
@@ -100,4 +100,12 @@ publishDefer|
 |I want to start a new sequence||concat|
 |when it completes or errors|I want to start a new sequence||onErrorResumeNext|
 |when it completes, errors or unsubscribes|I want to execute a function||finallyAction|
+|/7. Using two sequences|I want to decide which to receive values from|based on which one has values first||amb|
+|I want to determine if their values are equal|||sequenceEqual|
+|/4. I want to combine their values|/2. in order|reusing the latest value when unchanged|combineLatest|
+|using each value only once|zip|
+|/2. that share overlapping "lifetime" that I choose|and be notified for each combination|join|
+|and be given a sequence of "rights" for each "left"|groupJoin|
+|I want to include values from both|||merge|
+
 
