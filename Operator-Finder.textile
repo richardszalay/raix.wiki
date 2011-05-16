@@ -112,3 +112,4 @@ Use this page to find the raix.reactive operator you are looking for. For raix.i
 |/3. by subscribing to each in order|regardless of whether the previous completes or errors||[[onErrorResumeNext]]|
 |when the previous completes||[[concat]]|
 |when the previous errors||[[catchErrors]]|
+|by responding to different combinations of values (join calculus)|||[[when]]|
