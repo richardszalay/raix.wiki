@@ -57,8 +57,8 @@ h3. Getting Started
 * [[About raix]]
 * "Download raix":http://github.com/richardszalay/raix/downloads
 * [[Overview]]
-* [[Reference|Operators]] ([[Documentation Format]])
-* "livedocs":http://richardszalay.github.com/raix/livedocs/index.html (though the [[Operators Reference|Operators]] is more detailed)
+* [[Reference|Reactive Operators]] ([[Documentation Format]])
+* "livedocs":http://richardszalay.github.com/raix/livedocs/index.html (though the [[Operators Reference|Reactive Operators]] is more detailed)
 ** The livedocs are embedded in the swc for Flash Builder 4 users
 * [[API differences from Rx.NET|Changes from Rx]]
 
