@@ -1,6 +1,6 @@
 Use this page to find the raix.reactive operator you are looking for. For raix.interactive, see the "livedocs":http://richardszalay.github.com/raix/livedocs/index.html.
 
-|/21. I want to create a new sequence |/2. that returns a value|and completes||value|
+|/24. I want to create a new sequence |/2. that returns a value|and completes||value|
 |multiple times||repeatValue|
 |that never does anything|||never|
 |that throws an error|||error|
@@ -21,6 +21,9 @@ Use this page to find the raix.reactive operator you are looking for. For raix.i
 |that responds differently to different combinations of events|||when|
 |/2. using custom logic|||create|
 |||createWithCancelable|
+|/3. decided at subscribe-time|based on a boolean condition||ifElse|
+|from a pre-set set of sequences||lookup|
+|using custom logic||defer|
 |/76. Using an existing sequence|/2. After a period of inactivity|I want to error||timeout|
 |I want to switch to another sequence||timeout|
 |/2. I want ensure there is only one value|and error if there are no values or more than one||single|
@@ -42,7 +45,6 @@ peekWith|
 |I want to combine it with another|And be notified when both have completed||forkJoin (inst)|
 |I want to delay messages by a specific amount of time|||delay|
 |I want to enforce that all values are a specific type|||cast|
-|I want to filter values|that are not of a specific type||ofClass|
 |/2. I want to group its values based on a key|until the sequence completes||groupBy|
 |and control the lifetime of a group||groupByUntil|
 |I want to hide it's implementation|||asObservable|
@@ -51,7 +53,8 @@ peekWith|
 |By any of it's values||any|
 |I want to know if it contains a value|||contains|
 |I want to log information about it's values|||log|
-|/2. I want to only include values|based on custom logic||filter|
+|/6. I want to only include values|based on custom logic||filter|
+|of a specific type||ofClass|
 |/2. from the start of the sequence||take|
 |based on custom logic|takeWhile|
 |from the end of the sequence||takeLast|
@@ -66,10 +69,8 @@ peekWith|
 |/2. using custom logic|and only output the final value|reduce|
 |and output the values as they are calculated|scan|
 |I want to perform complex operations without breaking the fluent calls|||let|
-|/2. I want to replay the values to future subscribers|||replay
-|||replayDefer|
-|/2. I want to respond to errors|By starting a new sequence||catchError|
-|In a way that depends on the error||catchErrorDefer|
+|I want to replay the values to future subscribers|||replay
+replayDefer|
 |/3. I want to share a subscription between multiple subscribers|and suppy the last value to future subscribers||prune
 pruneDefer|
 |using a specific subject implementation||multicast
@@ -83,16 +84,18 @@ publishDefer|
 |that have the same value as the previous||distinctUntilChanged|
 |until another sequence emits a value||skipUntil|
 |that occur too frequently||throttle|
-|/6. I want to start a new sequence for each value|and include the values from those sequences as they arrive||mapMany|
-|and include the values from those sequences as they arrive|but limit the number of concurrent sequences|mergeMany|
+|/6. I want to start a new sequence for each value|/2. and include the values from those sequences as they arrive||mapMany|
+|but limit the number of concurrent sequences|mergeMany|
 |and recursively start a new sequence for each of the new values||expand|
 |and subscribe to them only when the previous one completes||concatMany|
 |and take the values through an asynchronous workflow||chain|
-|cancel the previous sequence when a new value arrives||switchMany|
-|/3. I want to wrap it with metadata|that describes the message||materialize
-timeInterval
-timestamp|
-|when an error occurs|I want to re-subscribe||retry|
+|and cancel the previous sequence when a new value arrives||switchMany|
+|/3. I want to wrap it with metadata|that describes the message||materialize|
+|that includes the time past since the last value||timeInterval|
+|that includes a timestamp||timestamp|
+|/3. when an error occurs|I want to re-subscribe||retry|
+|/2. I want to start a new sequence||catchError|
+|that depends on the error|catchErrorDefer|
 |/2. when it completes|I want to re-subscribe||repeat|
 |I want to start a new sequence||concat|
 |when it completes or errors|I want to start a new sequence||onErrorResumeNext|
