@@ -1,7 +1,9 @@
 Converts an event into an Observable sequence.
 
-pre. static function fromEvent(dispatcher : IEventDispatcher, eventName : String, 
+```as3
+static function fromEvent(dispatcher : IEventDispatcher, eventName : String, 
     eventType : Class = null, useCapture : Boolean = false, priority : int = 0)
+```
 
 If _eventType_ is specified, the returned sequence will be of that type. Otherwise, the returned sequence will be of type _Event_.
 
