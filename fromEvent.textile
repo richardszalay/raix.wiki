@@ -1,4 +1,4 @@
-Converts an event into an Observable sequence.
+Creates an Observable sequence from the event values of an @IEventDispatcher@
 
 ```as3
 static function fromEvent(dispatcher : IEventDispatcher, eventName : String, 
