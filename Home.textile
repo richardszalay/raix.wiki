@@ -52,12 +52,12 @@ Just like IEnumerable, IObservable has many operators for filtering and merging 
 
 h3. Getting Started
 
-* [[About raix]]
+* [[Introduction|Introduction to raix.reactive]]
 * "Download raix":http://github.com/richardszalay/raix/downloads
-* [[Overview]]
 * [[Reference|Reactive Operators]] ([[Documentation Format]])
 * "livedocs":http://richardszalay.github.com/raix/livedocs/index.html (though the [[Operators Reference|Reactive Operators]] is more detailed)
 ** The livedocs are embedded in the swc for Flash Builder 4 users
+* [[Background]]
 * [[API differences from Rx.NET|Changes from Rx]]
 
 h3. More
