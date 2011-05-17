@@ -54,7 +54,7 @@ h3. Getting Started
 
 * [[Introduction|Introduction to raix.reactive]]
 * "Download raix":http://github.com/richardszalay/raix/downloads
-* [[Reference|Reactive Operators]] ([[Documentation Format]])
+* [[Reference|Reactive Operators]]
 * "livedocs":http://richardszalay.github.com/raix/livedocs/index.html (though the [[Operators Reference|Reactive Operators]] is more detailed)
 ** The livedocs are embedded in the swc for Flash Builder 4 users
 * [[Background]]
