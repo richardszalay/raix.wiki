@@ -12,7 +12,7 @@ h3. Remarks
 
 The event listener will be added when a subscription starts and removed if the subscription is cancelled.
 
-@fromErrorEvent@ is usually [[merge|merged]] with another sequence that provides success values. For example [[urlLoader]] merges events (like @IOErrorEvent@) using @fromErrorEvent@ with successful values triggered by @Event.COMPLETE@.
+@fromErrorEvent@ is usually [[merged|merge]] with another sequence that provides success values. For example [[urlLoader]] merges events (like @IOErrorEvent@) using @fromErrorEvent@ with successful values triggered by @Event.COMPLETE@.
 
 If _errorMap_ if supplied, it will be used to map @Event@ values to @Error@ values before being thrown. Otherwise, the default error map will be used, which supports @ErrorEvent@, @IOErrorEvent@ and @SecurityErrorEvent@.
 
