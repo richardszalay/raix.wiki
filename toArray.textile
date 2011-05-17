@@ -1,0 +1,40 @@
+Buffers all the values from the sequence and emits them as an array when the sequence completes
+
+```as3
+function toArray() : IObservable.<Array>
+```
+
+h2. Remarks
+
+The returned sequence completes when the source sequence completes
+
+The returned sequence raises an error if the source sequence raises an error error.
+
+h3. Marble Diagrams
+
+```
+    0  1  3  4
+xs ─o──o──o──o──/
+                |
+ys ─────────────o/
+           [0,1,2,3,4]
+```
+
+h3. Return Value
+
+@IObservable.<Array>@
+
+h2. Examples
+
+```as3
+Observable.range(0, 10)
+    .toArray()
+    .subscribe(
+        function(values : Array) : void
+        {
+            trace(values.join(", "));
+        });
+
+    // Trace output is:
+    // 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
+```
