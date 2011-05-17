@@ -2,7 +2,7 @@ Creates an Observable sequence from the error event values of an @IEventDispatch
 
 ```as3
 static function fromErrorEvent(dispatcher : IEventDispatcher, eventName : String, 
-    useCapture : Boolean = false, priority : int = 0, errorMap : Function = null)
+    useCapture : Boolean = false, priority : int = 0, errorMap : Function = null) : IObservable.<*>
 ```
 The _useCapture_ and _priority_ arguments will be used when adding an event listener to _dispatcher_.
 
@@ -14,11 +14,11 @@ The event listener will be added when a subscription starts and removed if the s
 
 @fromErrorEvent@ is usually [[merged|merge]] with another sequence that provides success values. For example [[urlLoader]] merges events (like @IOErrorEvent@) using @fromErrorEvent@ with successful values triggered by @Event.COMPLETE@.
 
-If _errorMap_ if supplied, it will be used to map @Event@ values to @Error@ values before being thrown. Otherwise, the default error map will be used, which supports @ErrorEvent@, @IOErrorEvent@ and @SecurityErrorEvent@.
+If _errorMap_ if supplied, it will be used to map @Event@ values to @Error@ values before being thrown. Otherwise, the default error map will be used, which supports mapping @ErrorEvent@, @IOErrorEvent@ and @SecurityErrorEvent@ to @Error@, @IOError@ and @SecurityError@, respectively.
 
 The returned sequence does not complete
 
-The returned sequence does not error
+The returned sequence errors when the event is dispatched.
 
 h3. Marble Diagrams
 
@@ -30,7 +30,7 @@ output        ────x/
 
 h3. Return Value
 
-@IObservable.<Event>@
+@IObservable.<*>@
 
 h2. Examples
 
