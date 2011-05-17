@@ -1,7 +1,8 @@
 Emits values into concurrent "windows", the lifetime for which are controlled by input.
 
 ```as3
-function multiWndow(windowOpenings : IObservable.<TOpen>, windowClosingSelector : Function) : IObservable.<T>
+function multiWndow(windowOpenings : IObservable.<TOpen>, 
+    windowClosingSelector : Function) : IObservable.<T>
 ```
 
 Where _windowClosingSelector_ is: @function(open : TOpen):IObservable.<*>@
