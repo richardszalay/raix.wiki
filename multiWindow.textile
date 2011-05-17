@@ -1,0 +1,45 @@
+Emits values into concurrent "windows", the lifetime for which are controlled by input.
+
+```as3
+function multiWndow(windowOpenings : IObservable.<TOpen>, windowClosingSelector : Function) : IObservable.<T>
+```
+
+Where _windowClosingSelector_ is: @function(open : TOpen):IObservable.<*>@
+
+h2. Remarks
+
+multiWindow works similarly to [[window]], except that it suppots multiple windows to be active concurrently.
+
+When a value is emitted from _windowOpenings_, a new window is opened and the value is passed to _windowClosingSelector_. The return value of _windowClosingSelector_ will signify the end of the window's lifetime.
+
+A new IObservable is emitted at the start of each window, and any values received from the source during the window's lifetime are emitted to that sequence. If multiple windows are open concurrently, then any values received from the source will be sent to all open windows.
+
+The returned sequence completes when the source sequence completes
+
+The returned sequence raises an error if the source sequence raises an error, if _windowOpenings_ raises an error or if a "lifetime" sequence raises an error.
+
+h3. Marble Diagrams
+
+```
+wo = windowOpenings
+wcs = windowClosingSelector
+
+xs ───────o──o─────o
+          |  |     |
+wo ──o──o─┼──┼─────┼/
+     |  | |  |     ||
+ys ──o──o─┼──┼─────┼|
+     |  | |  |     ||
+     ├wcs─┼───/    ||
+     └──┼─o──o/    ||
+        ├wcs─┼─────┼┼
+        └─o──o─────o/
+h3. Return Value
+
+@IObservable.<T>@
+
+h2. Examples
+
+```
+Coming soon
+```
