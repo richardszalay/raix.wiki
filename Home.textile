@@ -2,7 +2,7 @@ Reactive And Interactive eXtensions (raix) is a functional, composable, API for 
 
 h2. raix.interactive
 
-raix.interactive abstracts away data structures like arrays and focuses on a forward-only "stream" of values. The center of raix.interactive is IEnumerable, which can be created using one of the Enumerable static methods or by using the global toEnumerable function. It can then be enumerating by using the built in <code>for each</code> keyword in actionscript.
+_raix.interactive_ abstracts away data structures like arrays and focuses on a forward-only "stream" of values. The center of raix.interactive is IEnumerable, which can be created using one of the Enumerable static methods or by using the global [[toEnumerable]] function. It can then be enumerating by using the built in <code>for each</code> keyword in actionscript.
 
 Let's look at a quick example:
 
