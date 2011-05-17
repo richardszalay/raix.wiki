@@ -24,7 +24,7 @@ wcs = windowClosingSelector
 xs ─────o──o─────o──o──/
         |  |     |  |  |
 ys o─┬──┼──┼─o┬──┼──┼──/
-   |wcs |  | |wcs   |  |
+   |wcs |  | |wcs|  |  |
    | └─────┼/|└──┼──┼──┤
    └────o──o/└───o──o──/
 
