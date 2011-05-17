@@ -35,6 +35,8 @@ ys ──o──o─┼──┼─────┼|
      └──┼─o──o/    ||
         ├wcs─┼─────┼|
         └─o──o─────o/
+```
+
 h3. Return Value
 
 @IObservable.<T>@
