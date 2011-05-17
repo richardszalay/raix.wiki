@@ -2,18 +2,14 @@ Creates an Observable sequence from the event values of an @IEventDispatcher@
 
 ```as3
 static function fromEvent(dispatcher : IEventDispatcher, eventName : String, 
-    eventType : Class = null, useCapture : Boolean = false, priority : int = 0)
+    useCapture : Boolean = false, priority : int = 0)
 ```
-
-If _eventType_ is specified, the returned sequence will be of that type. Otherwise, the returned sequence will be of type _Event_.
 
 The _useCapture_ and _priority_ arguments will be used when adding an event listener to _dispatcher_.
 
 h3. Remarks
 
 The event listener will be added when a subscription starts and removed if the subscription is cancelled.
-
-The returned sequence is cold, causing it to add an event listener to the event source for each subscriber. To share the subsciption between multiple subscribers, use a sharing operator.
 
 The returned sequence does not complete
 
