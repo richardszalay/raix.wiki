@@ -65,24 +65,3 @@ h3. More
 * "Live test bed":http://richardszalay.github.com/raix/RxAsTestBed/index.htm
 * "Unit Tests":http://richardszalay.github.com/raix/tests/index.htm
 * [[Feedback]]
-
-h3. Example
-
-Let's look at a simple example:
-
-<pre>var source : IObservable = Observable.fromEvent(stage, MouseEvent.MOUSE_DOWN)
-    .throttle(1000)
-    .take(3);
-
-source.subscribe(function(event:MouseEvent):void
-{
-    trace("The mouse moved!");
-});</pre>
-
-When the above sequence is subscribed to, it will add an event listener to stage. After that, mouse clicks will be accepted at a maximum of one per second ([[throttle]]), and only the first three of those will be taken ([[take]]). Each value will be sent to the observer's onNext method. After all three have been sent the sequence will complete, calling the observer's onCompleted method and removing the event listener from the stage.
-
-This is only a simple example, but shows how complex requirements can be expressed simply and without having to maintain state for the plumbing code. There's a few things to note about this code:
-
-* All the operators work with, and return, IObservable. That means that it doesn't matter if the original source is an event, a timer or something custom
-* The subscribing code only relies on an IObservable to subscribe to, so the source is easy to replace with an entirely different implementation
-* Don't worry about the use of closures. If you don't like closures, you don't have to use them.
