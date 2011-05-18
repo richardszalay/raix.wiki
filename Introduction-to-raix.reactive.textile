@@ -25,6 +25,36 @@ Calling _ICancelable.cancel()_ turns out to be quite uncommon, as it's far simpl
 
 There are many more operators, each with their own termination rules. See [[Reactive Operators]] for more information.
 
+h3. Composition
+
+_raix.reactive_ operators are, generally speaking, designing to delay execution until they are subscribed to. This, combined with the fluent interface (most operators return @IObservable@), mean that the operators can and should be chained.
+
+The the following example:
+
+```as3
+var mouseDown : IObservable = Observable.fromEvent(stage, MouseEvent.MOUSE_DOWN);
+var mouseUp : IObservable = Observable.fromEvent(stage, MouseEvent.MOUSE_UP);
+var mouseMove : IObservable = Observable.fromEvent(stage, MouseEvent.MOUSE_MOVE);
+
+var sequenceA : IObservable = mouseMove;
+
+var sequenceB : IObservable = mouseMove.filter(function(me:MouseEvent):Boolean
+    {
+        return me.stageX > 50;
+    });
+
+var sequenceC : IObservable = mouseDown.mapMany(function(down:MouseEvent):IObservable
+    {
+        return mouseMove.takeUntil(mouseUp);
+    });
+```
+
+The three _sequence_ variables are all @IObservable@ sequences that will emit @MouseEvent@ values, but they all represent three different sources:
+
+* *sequenceA* contains all mouse movements
+* *sequenceB* contians mouse movements that occur to the right of the first 50 pixels of the screen
+* *sequenceC* contains mouse movements that occur between mouse down and mouse up events (ie. a drag)
+
 h3. Glossary
 
 |_. Scheduler | An implementation of _raix.reactive.scheduling.IScheduler_ that handles the distribution of workload |
