@@ -1,8 +1,9 @@
-_This page is under construction_
+_raix.reactive_ revolves around @IObservable@, a collection of data that is asynchronous, meaning the values have not arrived yet. This abstraction means that @IObservable@ can be used for a wide range of asynchronous data types:
 
-The first thing to come to grips with is that everything in raix.reactive is asynchronous. That is, values are always "pushed" to the calling code, including errors.
-
-raix.reactive, and raix.reactive before it, is an implementation of the observer pattern and involves two components: an _observable_ sequence and an _observer_.
+* A _future_ value coming from a remote source (or even representing the end of UI sequence)
+* Events
+* Arrays that are distributed over time
+* Any other data (like timers) that occur over time, even conceptually.
 
 An *observer* (_raix.reactive.IObserver_) is the "receiver" of messages, and does so by exposing three methods: onNext(value), onCompleted() and onError(error)
 
@@ -10,20 +11,19 @@ An *observable* sequence (_raix.reactive.IObservable_) exposes a _subscribeWith_
 
 You'll probably find yourself using the _raix.reactive.IObservable.subscribe_ method, which accepts the onNext, onCompleted and onError methods as Function references. Using _subscribe_, rather than _subscribeWith_, allows for closure-oriented programming.
 
-An observable sequence can also be thought of as a stream of data, which may or may not complete and which can error. In fact, it may or may not contain any data if it is empty or errors immediately. 
+The observable-observer usage contract is _(onNext)*(onCompleted|onError)?_ and operators will maintain this contract, even when applied to a source that does not.
 
-"Observable sequence" and "stream of data" may sound irrelevant to your work, but many things are a stream of data if looked at reactively:
+To expand the contract, onNext may be called zero or more times followed by a call to onCompleted or onError (or maybe neither if the sequence never completes). Once onCompleted or onError have been called, no more calls will be received.
 
-* An [[event|fromEvent]] is really just a never-ending stream of _Event_ objects
-* A [[timer|interval]] is really just a never-ending stream of numbers (0, 1, 2, ...)
-* An [[array|fromArray]] could be a stream of objects, which completes after the last one
-* A web request is a stream containing one item (the response data) or an error
+_IObservable.subscribe_ (and _subscribeWith_) returns an _raix.reactive.ICancelable_ which can be used to cancel the subscription and clean up any resources created by them (event listeners, for example). However, if the sequence completes or raises an error, the built in operators will automatically clean up. 
 
-There is a usage contract that subscribers can rely on: _(onNext)*(onCompleted|onError)?_
+Calling _ICancelable.cancel()_ turns out to be quite uncommon, as it's far simpler to work in the termination of a sequence using other operators:
 
-That is, onNext may be called zero or more times followed by a call to onCompleted or onError (or maybe neither if the sequence never completes). Once onCompleted or onError have been called, no more calls will be received. All built in operators enforce this contract, even if they are attached to a custom source that does not.
+* [[take]] will terminate after a certain number of values (@take(1)@ is very common for completion events)
+* [[takeUntil]] takes a second sequence and will terminate subscriptions to both once the second sequence emits a value or completes
+* [[takeWhile]] will evaluate a function everyone a value is received. If the function returns @false@, the sequence will terminate.
 
-_IObservable.subscribe_ (and _subscribeWith_) returns an _raix.reactive.ICancelable_ which can be used to cancel the subscription and clean up any resources created by them (event listeners, for example). However, if the sequence completes or raises an error, the built in operators will automatically clean up.
+There are many more operators, each with their own termination rules. See [[Reactive Operators]] for more information.
 
 h3. Glossary
 
@@ -33,4 +33,4 @@ h3. Glossary
 |_. Subject | An object that is both _IObservable_ and an _IObserver_. Used as a custom _IObservable_ source |
 |_. Subscription | The _raix.reactive.ICancelable_ returned by _IObservable.subscribe_ or _IObservable.subscribeWith_ |
 |_. Operator | Methods that apply to observable sequences (eg. _where_, _take_, _select_) |
-|_. Value Class | The class of values sent to an IObserver's onNext method. Accessible via _IObservable.valueClass_ |
+|_. Unit | _raix.reactive.Unit_ is used to represent _void_ or "no value" |
