@@ -11,7 +11,7 @@ An *observable* sequence (_raix.reactive.IObservable_) is a "publisher" of messa
 
 You'll probably find yourself using the _raix.reactive.IObservable.subscribe_ method, which accepts the onNext, onCompleted and onError methods as Function references. Using _subscribe_, rather than _subscribeWith_, allows for closure-oriented programming.
 
-The observable-observer usage contract is _(onNext)*(onCompleted|onError)?_ and operators will maintain this contract, even when applied to a source that does not.
+The observable-observer usage contract is @(onNext)*(onCompleted|onError)?@ and operators will maintain this contract, even when applied to a source that does not.
 
 To expand the contract, onNext may be called zero or more times followed by a call to onCompleted or onError (or maybe neither if the sequence never completes). Once onCompleted or onError have been called, no more calls will be received.
 
