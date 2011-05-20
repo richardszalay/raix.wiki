@@ -1,6 +1,6 @@
 ﻿Emits an error, canceling the sequence, after a period of inactivity.
 
-```java
+```antlr-as3
 function timeout(timeoutMs:uint, other:IObservable.<T>=null, 
     scheduler:IScheduler=null) : IObservable.<T>
 ```
