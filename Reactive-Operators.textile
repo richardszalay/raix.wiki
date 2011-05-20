@@ -4,7 +4,8 @@ For more information on how the documentation is formatted, see [[Documentation 
 
 _(Users of Rx or RxJs might be interested in the [[API differences|Changes from Rx]])_
 
-|/24. I want to create a new sequence |/2. that returns a value|and completes||[[value]]|
+|/24. I want to create a new sequence |/2. that returns a value|and completes||[[value]]
+[[toObservable]]|
 |multiple times||[[repeatValue]]|
 |that never does anything|||[[never]]|
 |that throws an error|||[[error]]|
@@ -17,7 +18,8 @@ _(Users of Rx or RxJs might be interested in the [[API differences|Changes from 
 |with arguments that will be determined later||[[toAsync]]|
 |/2. that emits values on a timer|||[[interval]]|
 |||[[timer]]|
-|/3. that iterates|over the values in an array||[[fromArray]]|
+|/3. that iterates|over the values in an array||[[fromArray]]
+[[toObservable]]|
 |over values in a numeric range||[[range]]|
 |using custom logic||[[generate]]|
 |/2. that requests HTTP content|that is XML||[[xml]]|
