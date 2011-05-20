@@ -1,6 +1,8 @@
 ﻿Executes a function when the sequence completes or errors.
 
-@function finallyAction(action : Function) : IObservable.<T>@
+```as3
+function finallyAction(action : Function) : IObservable.<T>
+```
 
 Where _action_ is @function () : void@
 

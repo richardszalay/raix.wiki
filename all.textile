@@ -1,6 +1,8 @@
 ﻿Determines if all value in the sequences matches against _predicate_
 
-pre. function all(predicate : Function)
+```as3
+function all(predicate : Function) : IObservable.<Boolean>
+```
 
 _predicate_ is @function(value : T) : Boolean@
 

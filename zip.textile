@@ -1,6 +1,8 @@
 ﻿Merges two sequences through a mapping function while only ever using each value once
 
-pre. function zip(other : IObservable.<TOther>, selector : Function) : IObservable.<TResult>
+```as3
+function zip(other : IObservable.<TOther>, selector : Function) : IObservable.<TResult>
+```
 
 Where _selector_ is @function (x : T, y : TOther) : TResult@
 

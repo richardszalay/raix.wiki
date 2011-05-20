@@ -1,9 +1,11 @@
 ﻿Emits the specified values at the start of a sequence
 
-pre. function startWith(values : Array.<T>, 
+```as3
+function startWith(values : *, 
     scheduler : IScheduler = null) : IObservable.<T>
+```
 
-Where _values_ is an array of the values to emit at the start of the sequence.
+Where _values_ is a value that can be converted to an IObservable using [[toObservable]].
 
 h2. Remarks
 

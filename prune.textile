@@ -1,6 +1,8 @@
 ﻿Creates an _raix.reactive.IConnectableObservable_ that repeats the last value from the source to subscribers after the original observable completes.
 
-@function prune(scheduler : IScheduler = null) : IConnectableObservable.<T>@
+```as3
+function prune(scheduler : IScheduler = null) : IConnectableObservable.<T>
+```
 
 h2. Remarks
 

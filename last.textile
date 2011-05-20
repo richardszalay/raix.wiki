@@ -1,6 +1,8 @@
 ﻿Emits the last value from a source sequence or throws an error if the sequence is empty.
 
-pre. function last() : IObservable.<T>
+```as3
+function last() : IObservable.<T>
+```
 
 h3. Remarks
 

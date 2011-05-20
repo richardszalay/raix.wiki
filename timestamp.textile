@@ -1,6 +1,8 @@
 ﻿Outputs the original value wrapped in a TimeStamped object which adds the time at which value was emitted. To remove the timestamp, see [removeTimestamp]
 
-pre. function timestamp(scheduler : IScheduler = null) : IObservable.<TimeStamped>
+```as3
+function timestamp(scheduler : IScheduler = null) : IObservable.<TimeStamped>
+```
 
 h2. Remarks
 

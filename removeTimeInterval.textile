@@ -1,6 +1,8 @@
 Removed the TimeInterval wrapper created by a call to timeInterval.
 
-pre. function removeTimeInterval() : IObservable.<*>
+```as3
+function removeTimeInterval() : IObservable.<*>
+```
 
 h2. Remarks
 

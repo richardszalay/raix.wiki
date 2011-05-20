@@ -1,6 +1,8 @@
 ﻿Ignores values from a source sequence until a condition is no longer met
 
-pre. function skipWhile(predicate : Function) : IObservable.<T>
+```as3
+function skipWhile(predicate : Function) : IObservable.<T>
+```
 
 _predicate_ is @function(value : T) : Boolean@
 

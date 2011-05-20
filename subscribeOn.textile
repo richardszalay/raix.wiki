@@ -1,6 +1,8 @@
 ﻿Defers subscription to the source through a scheduler 
 
-@function subscribeOn(scheduler : IScheduler) : IObservable.<T>@
+```as3
+function subscribeOn(scheduler : IScheduler) : IObservable.<T>
+```
 
 h2. Remarks
 

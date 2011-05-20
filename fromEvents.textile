@@ -1,4 +1,4 @@
-Creates an Observable sequence from the event values of several events dispatched by an @IEventDispatcher@
+Creates an Observable sequence from the event values of several events dispatched by an @IEventDispatcher@.
 
 ```as3
 static function fromEvents(dispatcher : IEventDispatcher, eventNames : Array, 
@@ -18,9 +18,11 @@ The returned sequence does not error
 h3. Marble Diagrams
 
 ```
-event source  ──o───o───o───o──
-                │   │   │   │
-output        ──o───o───o───o──
+event source 1  ──o───────────o──
+                  │           │
+event source 2  ──┼───o───o───┼──
+                  │   │   │   │
+output          ──o───o───o───o──
 ```
 
 h3. Return Value

@@ -1,7 +1,9 @@
 ﻿Creates a sequence of _type_ that emits the values in _values_ then completes. Passing an array to the toObservable global function has a shorthand way of calling this method.
 
-pre. static function fromArray(values : Array.<T>, 
+```as3
+static function fromArray(values : Array.<T>, 
     scheduler : IScheduler = null) : IObservable.<T>
+```
 
 h3. Remarks
 

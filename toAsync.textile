@@ -1,6 +1,8 @@
-Converts a function into an observable sequence
+Converts a function into an observable sequence that will accept its arguments at a later time.
 
-pre. static function toAsync(action : Function, scheduler : IScheduler = null) : Function
+```as3
+static function toAsync(action : Function, scheduler : IScheduler = null) : Function
+```
 
 Where _action_ is @function(... any) : TResult@
 

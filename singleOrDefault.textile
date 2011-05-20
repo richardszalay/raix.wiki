@@ -1,6 +1,8 @@
 ﻿Emits the first value from a source sequence as long it is the only value in the sequence. Emits the default value if the sequence is empty.
 
-pre. function singleOrDefault() : IObservable.<T>
+```as3
+function singleOrDefault() : IObservable.<T>
+```
 
 h3. Remarks
 

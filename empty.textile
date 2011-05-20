@@ -1,6 +1,8 @@
 ﻿Creates an observable sequence that immediately completes.
 
-pre. static function empty(scheduler : IScheduler = null) : IObservable.<*>
+```as3
+static function empty(scheduler : IScheduler = null) : IObservable.<*>
+```
 
 h3. Remarks
 

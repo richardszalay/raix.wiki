@@ -1,6 +1,9 @@
 Creates a custom observable sequence that uses a cancelable resource
 
-@static function create(subscribeFunc : Function) : IObservable@
+```as3
+static function createWithCancelable(subscribeFunc : Function) : IObservable.<*>
+```
+
 
 Where _subscribeFunc_ is @function (observer : IObserver) : ICancelable@
 

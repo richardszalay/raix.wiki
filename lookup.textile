@@ -1,4 +1,4 @@
-﻿Defers selection of the sequence to be looked up from a dictionary
+﻿Defers selection of the sequence to be looked up from a dictionary.
 
 ```as3
 function lookup(keySelector : Function, 
@@ -27,7 +27,7 @@ xs     ─┐
 d[key]  └───o─────o──/
             │     │  │
 zs     ─────o─────o──/
-
+```
 
 h3. Return Value
 

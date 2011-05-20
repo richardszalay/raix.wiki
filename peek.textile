@@ -1,7 +1,9 @@
 ﻿Allows custom code to be run when messages arrive without affecting the observer.
 
-pre. function peek(nextAction:Function = null, completedAction:Function = null, 
+```as3
+function peek(nextAction:Function = null, completedAction:Function = null, 
     errorAction:Function = null) : IObservable.<sourceValueClass>
+```
 
 Where _nextAction_ is @function (value : sourceValueClass) : void@
 

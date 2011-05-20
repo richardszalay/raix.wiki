@@ -1,6 +1,8 @@
 ﻿Excludes values that do not match a predicate
 
-pre. function filters(predicate : Function = null) : IObservable.<T>
+```as3
+function filters(predicate : Function = null) : IObservable.<T>
+```
 
 _predicate_ is @function(value : T) : Boolean@
 

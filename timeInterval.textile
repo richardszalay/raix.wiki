@@ -1,6 +1,8 @@
 ﻿Outputs the original value wrapped in a TimeInterval object which adds the amount of time that passed since the previous value was emitted. To remove the interval, see [removeTimeInterval]
 
-pre. function timeInterval(scheduler : IScheduler = null) : IObservable.<TimeInterval>
+```as3
+function timeInterval(scheduler : IScheduler = null) : IObservable.<TimeInterval>
+```
 
 h2. Remarks
 
@@ -32,16 +34,16 @@ h3. Return Value
 h2. Examples
 
 ```as3
-Observable.interval(1000).timeInterval()
-    .subscribe(function(ti : TimeInterval) : void
+Observable.interval(1000)
+    .subscribe(function(i : int) : void
     {
-        trace(ti.value.toString() + " - " + ti.interval.toString());
+        trace(ti.toString());
     });
 
     // Trace output is:
-    // 0 - 1000
-    // 1 - 1000
-    // 2 - 1000
-    // 3 - 1000
+    // 0 (@ 00:00:01)
+    // 1 (@ 00:00:02)
+    // 2 (@ 00:00:03)
+    // 3 (@ 00:00:04)
     // ...
 ```

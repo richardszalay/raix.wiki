@@ -1,6 +1,8 @@
 ﻿Ignores a set number of values from the end of the source sequence
 
-pre. function skipLast(count : uint) : IObservable.<T>
+```as3
+function skipLast(count : uint) : IObservable.<T>
+```
 
 h3. Remarks
 

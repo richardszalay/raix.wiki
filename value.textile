@@ -1,7 +1,9 @@
 ﻿Creates a sequence of _type_ that returns _value_ and immediately completes. Passing a value to the global [toObservable] function is a shorthand way of calling this method.
 
-pre. static function value(value : Object, 
+```as3
+static function value(value : Object, 
     scheduler : IScheduler = null) : IObservable.<TValue>
+```
 
 h3. Remarks
 

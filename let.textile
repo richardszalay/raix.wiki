@@ -1,6 +1,8 @@
 ﻿Pipes a composed sequence to be mapped through a function so it can be used multiple times
 
-@function let(func : Function) : IObservable.<T>@
+```as3
+function let(func : Function) : IObservable.<T>
+```
 
 Where _func_ is @function (input : IObservable.<T>) : IObservable.<T>@
 

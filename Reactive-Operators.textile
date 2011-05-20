@@ -2,7 +2,7 @@ Use this page to find the _raix.reactive_ operator you are looking for. For _rai
 
 For more information on how the documentation is formatted, see [[Documentation Format]].
 
-Users of Rx or RxJs might be interested in the [[API differences|Changes from Rx]].
+_(Users of Rx or RxJs might be interested in the [[API differences|Changes from Rx]])_
 
 |/24. I want to create a new sequence |/2. that returns a value|and completes||[[value]]|
 |multiple times||[[repeatValue]]|

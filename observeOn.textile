@@ -1,6 +1,8 @@
 ﻿Defers messages to subscribers through a scheduler 
 
-@function observeOn(scheduler : IScheduler) : IObservable.<T>@
+```as3
+function observeOn(scheduler : IScheduler) : IObservable.<T>
+```
 
 h2. Remarks
 

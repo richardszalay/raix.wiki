@@ -1,7 +1,9 @@
 ﻿Combines values from two streams based on the "lifetime" of each value, represented by an IObservable selected for each value. All combinations of values from both streams that occur during this "lifetime" window are sent to a selector to be combined. The output of this selector is emitted to the output stream.
 
-@function join(right : IObservable, leftWindowSelector : Function, 
-    rightWindowSelector : Function, joinSelector : Function) : IObservable@
+```as3
+function join(right : IObservable, leftWindowSelector : Function, 
+    rightWindowSelector : Function, joinSelector : Function) : IObservable
+```
 	
 _leftWindowSelector_ is @function(leftValue : TLeft) : IObservable.<*>@
 _rightWindowSelector_ is @function(rightValue : TRight) : IObservable.<*>@

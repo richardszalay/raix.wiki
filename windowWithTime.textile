@@ -1,7 +1,9 @@
 Emits the values from a source sequence in groups on a time interval
 
-pre. function bufferWithTime(timeMs : uint, timeShiftMs : uint = 0, 
+```as3
+function bufferWithTime(timeMs : uint, timeShiftMs : uint = 0, 
     scheduler : IScheduler = null) : IObservable
+```
 
 h2. Remarks
 

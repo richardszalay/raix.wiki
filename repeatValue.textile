@@ -1,4 +1,4 @@
-﻿Repeats a value a specification number of times
+﻿Repeats a value a specified number of times
 
 ```as3
 static function repeatValue(value : Object, repeatCount : uint = 0, 

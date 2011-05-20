@@ -1,6 +1,8 @@
 ﻿Determines if all a sequence contains a specific value
 
-pre. static function contains(value : TValue, comparer : Function = null)
+```as3
+static function contains(value : TValue, comparer : Function = null)
+```
 
 _value_ is the value to compare
 

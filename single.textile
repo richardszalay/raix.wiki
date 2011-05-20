@@ -1,6 +1,8 @@
 ﻿Emits the first value from a source sequence as long it is the only value in the sequence.
 
-pre. function single() : IObservable.<T>
+```as3
+function single() : IObservable.<T>
+```
 
 h3. Remarks
 

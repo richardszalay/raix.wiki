@@ -1,7 +1,9 @@
 ﻿Defers selection of one of two sequences until the sequence is subscribed to 
 
-pre. function ifElse(predicate : Function, 
+```as3
+function ifElse(predicate : Function, 
     ifTrue : IObservable.<TResult>, ifFalse : IObservable.<TResult>) : IObservable.<TResult>
+```
 
 Where _predicate_ is @function () : Boolean@
 

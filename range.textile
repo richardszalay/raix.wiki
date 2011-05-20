@@ -1,6 +1,8 @@
 Creates a sequence of integers starting at _start_ and incrementing for _count_ values (including _start_).
 
-pre. static function range(start : int, count : uint, scheduler : IScheduler = null)
+```as3
+static function range(start : int, count : uint, scheduler : IScheduler = null)
+```
 
 h3. Remarks
 
@@ -13,6 +15,7 @@ h3. Marble Diagrams
 ```
 ────o──────────o──────────o────────────────o──/
   start     start+1    start+2  ...   start+count─1
+```
 
 h3. Scheduling
 

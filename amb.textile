@@ -1,6 +1,8 @@
 ﻿Takes multiple source sequences and returns values from the first sequence to emit a value. That is, it resolves a set of _ambiguous_ sequences.
 
-pre. static function amb(sources : Array.< IObservable.<T> >) : IObservable.<T>
+```as3
+static function amb(sources : Array.< IObservable.<T> >) : IObservable.<T>
+```
 
 h2. Remarks
 

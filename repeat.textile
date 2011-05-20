@@ -1,6 +1,8 @@
-﻿Repeats a source sequence, by resubscribing to it when it completed.
+﻿Repeats a source sequence by resubscribing to it when it completes.
 
-@function repeat(repeatCount : uint = 0) : IObservable.<T>@
+```as3
+function repeat(repeatCount : uint = 0) : IObservable.<T>
+```
 
 Where _repeatCount_ is the number of times to repeat (after the initial subscription), or 0 to repeat indefinitely.
 

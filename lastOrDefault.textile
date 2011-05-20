@@ -1,6 +1,8 @@
 ﻿Emits the last value from a source sequence or the default value if the source sequence is empty.
 
-pre. function lastOrDefault() : IObservable.<T>
+```as3
+function lastOrDefault() : IObservable.<T>
+```
 
 h3. Remarks
 

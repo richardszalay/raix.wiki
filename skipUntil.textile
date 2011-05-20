@@ -1,6 +1,8 @@
 ﻿Ignores values from a source sequence until a value is received from another sequence 
 
-pre. function skipUntil(other : IObservable.<*>) : IObservable.<T>
+```as3
+function skipUntil(other : IObservable.<*>) : IObservable.<T>
+```
 
 h3. Remarks
 

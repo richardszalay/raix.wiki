@@ -1,6 +1,8 @@
 ﻿Concatonates multiple sequences by running each sequence as the previous one finishes
 
-pre. function concat(others : Array, scheduler : IScheduler = null) : IObservable.<T>
+```as3
+function concat(others : Array, scheduler : IScheduler = null) : IObservable.<T>
+```
 
 Where _others_ is an array of _IObservable.<T>_ sequences.
 

@@ -1,7 +1,9 @@
 ﻿Ignores values that are followed by another value within a set period of time.
 
-pre. function throttle(dueTimeMs : uint, 
+```as3
+function throttle(dueTimeMs : uint, 
     scheduler : IScheduler = null) : IObservable.<T>
+```
 
 h3. Remarks
 

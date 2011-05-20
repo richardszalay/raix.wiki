@@ -65,4 +65,3 @@ for each(var value : String in filteredAndMapped)
 ```
 
 Enumerable sequences have common operations like map and reduce, but can also be combined with other sequences through join or zip. Have a look at the [[Interactive Operations]] reference or the "raix.interactive livedocs":http://richardszalay.github.com/raix/livedocs/raix/interactive/package-detail.html.
-

@@ -1,6 +1,8 @@
 ﻿Converts all messages, including onError and onComplete, into value messages (of type _raix.reactive.Notification_). To reverse the process, see [dematerialize].
 
-@function materialize() : IObservable.<Notification>@
+```as3
+function materialize() : IObservable.<Notification>
+```
 
 h2. Remarks
 

@@ -1,6 +1,8 @@
 ﻿Creates an unending observable sequence of integers that are incremented at _intervalMs_ (in milliseconds).
 
-pre. static function interval(intervalMs : uint, scheduler : IScheduler = null)
+```as3
+static function interval(intervalMs : uint, scheduler : IScheduler = null)
+```
 
 h3. Remarks
 

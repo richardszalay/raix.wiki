@@ -1,6 +1,8 @@
 ﻿Creates an observable sequence that never emits a value or an error and does not complete.
 
-pre. static function never() : IObservable.<*>
+```as3
+static function never() : IObservable.<*>
+```
 
 h3. Remarks
 

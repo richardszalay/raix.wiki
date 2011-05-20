@@ -1,6 +1,8 @@
 ﻿Takes only the last set number of values from a source sequence
 
-pre. function takeLast(count : uint) : IObservable.<T>
+```as3
+function takeLast(count : uint) : IObservable.<T>
+```
 
 h3. Remarks
 

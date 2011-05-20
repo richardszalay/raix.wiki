@@ -1,7 +1,9 @@
 ﻿Runs calculation functions over every value in the source sequence and emits the value as it is calculated
 
-pre. static function scan(accumulator : Function, initialValue : Object = null, 
+```as3
+static function scan(accumulator : Function, initialValue : Object = null, 
 	useInitialValue : Boolean = false) : IObservable.<valueClass>
+```
 
 Where _accumulator_ is @function (accumulatedValue : TResult, value : T) : TResult@
 

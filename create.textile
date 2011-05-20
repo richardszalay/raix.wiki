@@ -1,6 +1,8 @@
 Creates a custom observable sequence
 
-pre. static function create(subscribeFunc : Function) : IObservable
+```as3
+static function create(subscribeFunc : Function) : IObservable.<*>
+```
 
 Where _subscribeFunc_ is @function (observer : IObserver) : Function@
 

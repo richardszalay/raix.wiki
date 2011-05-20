@@ -39,7 +39,7 @@ ys ──o──o─┼──┼─────┼|
 
 h3. Return Value
 
-@IObservable.<T>@
+@IObservable.< IObservable.<T> >@
 
 h2. Examples
 

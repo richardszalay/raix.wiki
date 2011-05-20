@@ -1,6 +1,8 @@
 ﻿Emits values from the source sequence, excluding consecutive duplicates.
 
-pre. function distinctUntilChanged(comparer : Function = null)
+```as3
+function distinctUntilChanged(comparer : Function = null)
+```
 
 _comparer_ is @function(valueA : T, valueB : T) : Boolean@
 

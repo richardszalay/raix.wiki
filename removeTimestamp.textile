@@ -1,6 +1,8 @@
 Removed the TimeStamped wrapper created by a call to timestamp.
 
-pre. function removeTimestamp() : IObservable.<*>
+```as3
+function removeTimestamp() : IObservable.<*>
+```
 
 h2. Remarks
 

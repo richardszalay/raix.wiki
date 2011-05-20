@@ -1,6 +1,8 @@
 ﻿Retries a source sequence, by resubscribing to it when it errors
 
-@function retry(retryCount : uint = 0) : IObservable.<T>@
+```as3
+function retry(retryCount : uint = 0) : IObservable.<T>
+```
 
 Where _retryCount_ is the number of times to retry (after the first error), or 0 to retry indefinitely.
 

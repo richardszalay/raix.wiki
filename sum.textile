@@ -1,6 +1,8 @@
 ﻿Returns the summed value of all the elements in the source sequence
 
-pre. function sum(): IObservable.<Number>
+```as3
+function sum(): IObservable.<Number>
+```
 
 h2. Remarks
 

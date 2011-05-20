@@ -1,6 +1,8 @@
 ﻿Creates a connectable sequence that can be shared by multiple observers
 
-@function publish() : IConnectableObservable.<T>@
+```as3
+function publish() : IConnectableObservable.<T>
+```
 
 h2. Remarks
 

@@ -1,6 +1,8 @@
 ﻿Returns the number of elements in the source sequence
 
-pre. static function count() : IObservable.<int>
+```as3
+static function count() : IObservable.<int>
+```
 
 h2. Remarks
 

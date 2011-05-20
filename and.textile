@@ -1,3 +1,5 @@
 Creates a pattern, which can then be converted into a plan using [[then]]. The plan can then be used with [[when]].
 
-@function and(right : Array) : Plan@
+```as3
+function and(right : Array) : Plan
+```

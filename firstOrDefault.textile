@@ -1,6 +1,8 @@
 ﻿Emits the first value from a source sequence or the default value if the source sequence is empty.
 
-pre. function firstOrDefault() : IObservable.<T>
+```as3
+function firstOrDefault() : IObservable.<T>
+```
 
 h3. Remarks
 

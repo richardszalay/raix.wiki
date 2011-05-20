@@ -1,6 +1,8 @@
 ﻿Converts a method that returns an _AsyncToken_ into an observable sequence.
 
-pre. static function fromEvent(asyncMethod : Function, args : Array) : IObservable.<*>
+```as3
+static function fromEvent(asyncMethod : Function, args : Array) : IObservable.<*>
+```
 
 Where _asyncMethod_ is @function(... args) : AsyncToken@
 

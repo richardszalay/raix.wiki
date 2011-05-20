@@ -1,6 +1,8 @@
 ﻿Hides the source sequence so it cannot be cast back to it’s concrete implementation. Often used with Subjects to avoid the consumer being able to call on*() on them.
 
-@function asObservable() : IObservable.<T>@
+```as3
+function asObservable() : IObservable.<T>
+```
 
 h2. Remarks
 

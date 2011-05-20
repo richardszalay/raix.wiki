@@ -1,6 +1,8 @@
 Converts a function into an observable sequence
 
-pre. static function start(action : Function, scheduler : IScheduler = null) : IObservable.<TResult>
+```as3
+static function start(action : Function, scheduler : IScheduler = null) : IObservable.<TResult>
+```
 
 Where _action_ is @function() : TResult@
 

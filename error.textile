@@ -1,10 +1,8 @@
 ﻿Creates an observable sequence that immediately raises an error when subscribed to.
 
-pre. static function error(error : Error, 
-    valueClass : Class = null) : IObservable.<valueClass>
-
-Where _valueClass_ is the type of the observable sequence if specified. If not specified, the type will be Object.
-
+```as3
+static function error(error : Error) : IObservable.<*>
+```
 h3. Remarks
 
 The returned sequence does not complete
@@ -19,11 +17,7 @@ h3. Marble Diagrams
 
 h3. Return Value
 
-@IObservable.<valueClass>@
-
-or
-
-@IObservable.<Object>@
+@IObservable.<*>@
 
 h2. Examples
 

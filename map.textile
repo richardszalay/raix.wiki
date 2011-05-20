@@ -1,6 +1,8 @@
 ﻿Maps values from a source sequence through a function and emits the returned values.
 
-pre. function map(valueClass : Class, selector : Function) : IObservable.<TResult>
+```as3
+function map(valueClass : Class, selector : Function) : IObservable.<TResult>
+```
 
 Where _valueClass_ is the output type of _selector_
 

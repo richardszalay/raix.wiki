@@ -1,6 +1,8 @@
 ﻿Converts a sequence of _raix.reactive..Notification_ objects back into a stream of values. 
 
-@function dematerialize() : IObservable.<*>@
+```as3
+function dematerialize() : IObservable.<*>
+```
 
 h2. Remarks
 

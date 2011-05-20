@@ -1,6 +1,8 @@
 ﻿Returns the average value of all the elements in the source sequence
 
-pre. static function average(): IObservable.<Number>
+```as3
+static function average(): IObservable.<Number>
+```
 
 h2. Remarks
 

@@ -1,7 +1,9 @@
 Emits the latest value on a time interval from a source sequence 
 
-pre. function sample(dueTimeMs : uint, 
+```as3
+function sample(dueTimeMs : uint, 
     scheduler : IScheduler = null) : IObservable.<sourceValueClass>
+```
 
 h3. Remarks
 

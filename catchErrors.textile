@@ -1,6 +1,8 @@
 ﻿Runs a specific sequence when an error occurs, and prevents the original error message from being emitted
 
-pre. static function catchErrors(sources : Array.< IObservable.<T> >) : IObservable.<T>
+```as3
+static function catchErrors(sources : Array.< IObservable.<T> >) : IObservable.<T>
+```
 
 h2. Remarks
 

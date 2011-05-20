@@ -1,6 +1,8 @@
 ﻿Subscribes to a second sequence when he source sequence completes or errors
 
-pre. function onErrorResumeNext(second : IObservable.<T>) : IObservable.<T>
+```as3
+function onErrorResumeNext(second : IObservable.<T>) : IObservable.<T>
+```
 
 Where _second_ must have the same valueClass as the source sequence
 

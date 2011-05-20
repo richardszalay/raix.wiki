@@ -1,7 +1,9 @@
-﻿Creates a custom observable sequence that is controlled by methods supplied as arguments.
+﻿Creates a custom observable sequence that is iterates using callback functions.
 
-pre. static function generate(initialState : Object, predicate : Function, 
-    iterate : Function, resultMap : Function, scheduler : IScheduler = null) : IObservable
+```as3
+static function generate(initialState : Object, predicate : Function, 
+    iterate : Function, resultMap : Function, scheduler : IScheduler = null) : IObservable.<TResult>
+```
 
 Where predicate is @function(state : stateClass) : Boolean@
 

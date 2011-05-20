@@ -1,7 +1,9 @@
 ﻿Merges two sequences through a mapping function, using the latest value from either source
 
-pre. function combineLatest(other : IObservable.<TOther>, 
+```as3
+function combineLatest(other : IObservable.<TOther>, 
     selector : Function) : IObservable.<TResult>
+```
 
 Where _selector_ is @function (x : T, y : TOther) : TResult@
 

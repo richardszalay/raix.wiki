@@ -1,6 +1,8 @@
 ﻿Delays values from the source by a specified amount of time.
 
-pre. function delay(delayMs : uint) : IObservable.<T>
+```as3
+function delay(delayMs : uint) : IObservable.<T>
+```
 
 h3. Remarks
 

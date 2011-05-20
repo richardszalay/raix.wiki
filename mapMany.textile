@@ -1,6 +1,8 @@
 ﻿Starts a new sequence for every value in the source sequence and merges their values
 
-pre. function mapMany(selector : Function) : IObservable.<TResult>
+```as3
+function mapMany(selector : Function) : IObservable.<TResult>
+```
 
 Where _selector_ is: @function (value : sourceType) : IObservable.<TResult>@
 

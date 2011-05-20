@@ -1,10 +1,14 @@
 ﻿Emits the values from multiple sources in the order that they arrive
 
-pre. static function merge(sources : Array.<IObservable>, 
+```as3
+static function merge(sources : Array.<IObservable>, 
     scheduler : IScheduler = null) : IObservable.<*>
+```
 
-pre. function merge(sources : Array.<IObservable>, 
+```as3
+function merge(sources : Array.<IObservable>, 
     scheduler : IScheduler = null) : IObservable.<*>
+```
 
 Where _sources_ is an observable sequences of other sequences
 

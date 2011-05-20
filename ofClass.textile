@@ -1,6 +1,8 @@
 ﻿Filters out values that are not instances of a certain type (or a sub-class of that type)
 
-pre. function ofClass(valueClass : Class) : IObservable.<valueClass>
+```as3
+function ofClass(valueClass : Class) : IObservable.<valueClass>
+```
 
 h3. Remarks
 

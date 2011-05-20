@@ -1,6 +1,8 @@
 ﻿Emits sequences that contain values buffered into groups of a particular size. To emit arrays after the count elapsed, see [bufferWithCount]
 
-pre. function windowWithCount(count : uint, skip : uint = 0) : IObservable
+```as3
+function windowWithCount(count : uint, skip : uint = 0) : IObservable
+```
 
 h2. Remarks
 

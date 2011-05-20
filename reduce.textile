@@ -1,7 +1,9 @@
 ﻿Runs calculation functions over every value in the source sequence and emits the final result. To emit the values as they are calculated, see [Scan].
 
-pre. static function reduce(accumulator : Function, initialValue : Object = null, 
+```as3
+static function reduce(accumulator : Function, initialValue : Object = null, 
 	useInitialValue : Boolean = false) : IObservable.<TResult>
+```
 
 Where _accumulator_ is @function (accumulatedValue : TResult, value : T) : TResult@
 

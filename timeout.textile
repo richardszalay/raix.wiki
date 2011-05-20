@@ -46,20 +46,22 @@ h3. Return Value
 h2. Examples
 
 ```as3
-Observable.never()
-    .timeout(1000)
+// Timeout a urlLoader with the default error
+Observable.urlLoader(new URLRequest("http://www.github.com"))
+    .timeout(5000)
     .subscribe(
-        function(x:int) : void { trace(x); },
+        function(data : Object) : void { trace(x); },
         function() : void { trace("Completed"); },
         function(e:Error) : void { trace("Error: " + e.message); }
     );
 
     // Trace output is:
-    // (After 1 second)
+    // (After 1 second, if the request times out)
     // Error: Sequence timed out
 ```
 
 ```as3
+// Timeout with a custom sequence to use instead
 Observable.never()
     .timeout(1000, toObservable([1, 2, 3]))
     .subscribe(

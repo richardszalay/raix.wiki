@@ -1,6 +1,8 @@
 ﻿Emits a set number or values from the start of the source sequence before completing.
 
-pre. function take(count : uint) : IObservable.<T>
+```as3
+function take(count : uint) : IObservable.<T>
+```
 
 h3. Remarks
 

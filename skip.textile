@@ -1,6 +1,8 @@
 ﻿Ignores a set number or values from the start of the source sequence
 
-pre. function skip(count : uint) : IObservable.<T>
+```as3
+function skip(count : uint) : IObservable.<T>
+```
 
 h3. Remarks
 
