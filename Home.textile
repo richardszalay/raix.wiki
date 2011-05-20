@@ -37,7 +37,6 @@ h3. Getting Started
 
 h3. More
 
-* "Live test bed":http://richardszalay.github.com/raix/RxAsTestBed/index.htm
 * "Unit Tests":http://richardszalay.github.com/raix/tests/index.htm
 * [[Feedback]]
 
