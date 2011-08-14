@@ -10,7 +10,7 @@ See [[publish]] for an overview of _raix.reactive.IConnectableObservable_.
 
 Prune is quite often a good choice for situations where a observer may want to subscribe to a hot sequence after it has already completed. Namely, the return of a web request (where there is only one value). In these cases, prune can be used to 'remember' the last value from the source sequence. For an operator that remembers _all_ values in the source sequence, see [[replay]].
 
-Any observers that are subscriving while the source sequence is still live will receive live messages.
+Any observers that are subscribing while the source sequence is still live will receive live messages.
 
 h3. Marble Diagrams
 
