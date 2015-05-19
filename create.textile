@@ -40,7 +40,7 @@ var source : IObservable = Observable.create(
     });
 
 source.subscribe(
-    function(value : int) : void { trace(value; },
+    function(value : int) : void { trace(value); },
     function() : void { trace("Completed!"); }
 );
 
