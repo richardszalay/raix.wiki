@@ -38,9 +38,9 @@ The [[concat]] operator actually contains two marble diagrams, which is not unco
 ```
 ws ─o──o──/
     │  │  │
-xz  │  │  └─o──o──o──/
+xs  │  │  └─o──o──o──/
     │  │    │  │  │  │
-yz  │  │    │  │  │  └───o───o──o──/
+ys  │  │    │  │  │  └───o───o──o──/
     │  │    │  │  │      │   │  │  │
 zs ─o──o────o──o──o──────o───o──o──/
 ```
@@ -52,9 +52,9 @@ When the _concat_ sequence is subscribed to, the operator will subscribe to _ws_
 ```
 ws ─o──o──/
     │  │  │
-xz  │  │  └─o──o──x
+xs  │  │  └─o──o──x
     │  │    │  │  │
-yz  │  │    │  │  │
+ys  │  │    │  │  │
     │  │    │  │  │
 zs ─o──o────o──o──x
 ```
