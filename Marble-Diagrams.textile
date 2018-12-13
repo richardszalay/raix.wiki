@@ -47,7 +47,7 @@ zs ─o──o────o──o──o──────o───o──o─
 
 We can see that this operator accepts multiple input sequences, with this sample diagram shows 3 inputs: ws, xs and ys.
 
-When the _concat_ sequence is subscribed to, the operator will subscribe to _ws_ (the first operator). _ws_ emits three values and then completes. Each of the three values are sent to _concat_'s output, meaning that the subscriber to _concat_ will receive them in _onNext_. After _ws_ completes _concat_ will subscribe to _xz_, the next input sequence. This process will continue until the last sequence, _ys_, completes, at which point _zs_ will complete.
+When the _concat_ sequence is subscribed to, the operator will subscribe to _ws_ (the first operator). _ws_ emits three values and then completes. Each of the three values are sent to _concat_'s output, meaning that the subscriber to _concat_ will receive them in _onNext_. After _ws_ completes _concat_ will subscribe to _xs_, the next input sequence. This process will continue until the last sequence, _ys_, completes, at which point _zs_ will complete.
 
 ```
 ws ─o──o──/
