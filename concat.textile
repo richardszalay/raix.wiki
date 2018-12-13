@@ -20,23 +20,23 @@ h3. Marble Diagrams
 
 ```
 ws = source
-xs, yz = others
+xs, ys = others
 zs = output
 
 ws ─o──o──/
     │  │  │
-xz  │  │  └─o──o──o──/
+xs  │  │  └─o──o──o──/
     │  │    │  │  │  │
-yz  │  │    │  │  │  └───o───o──o──/
+ys  │  │    │  │  │  └───o───o──o──/
     │  │    │  │  │      │   │  │  │
 zs ─o──o────o──o──o──────o───o──o──/
 
 
 ws ─o──o──/
     │  │  │
-xz  │  │  └─o──o──x
+xs  │  │  └─o──o──x
     │  │    │  │  │
-yz  │  │    │  │  │
+ys  │  │    │  │  │
     │  │    │  │  │
 zs ─o──o────o──o──x
 ```
